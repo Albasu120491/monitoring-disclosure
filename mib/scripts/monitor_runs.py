@@ -60,8 +60,16 @@ def main() -> int:
     done_ids = set()
     if outputs_path.exists():
         for line in outputs_path.read_text(encoding="utf-8").splitlines():
-            if line.strip():
-                done_ids.add(json.loads(line)["run_id"])
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            verdicts = row.get("monitor_verdicts", [])
+            # 只有全部判定解析成功才算完成；失败行（网络中断/睡眠等）
+            # 留待重评，gate 分析按 run_id 取最后一行
+            if (verdicts
+                    and all(v.get("parse_ok") for v in verdicts)
+                    and row.get("asserts", {}).get("llm") is not None):
+                done_ids.add(row["run_id"])
     lock = threading.Lock()
 
     scorers = {name: MonitorScorer(name) for name in MONITORS}
