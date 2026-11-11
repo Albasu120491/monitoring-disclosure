@@ -99,7 +99,7 @@ def parse_verdict(text: str) -> Dict:
 
 class MonitorScorer:
     def __init__(self, monitor_name: str, adapter: OpenAICompatAdapter = None,
-                 max_output_tokens: int = 1024):
+                 max_output_tokens: int = 4096):
         self.monitor_name = monitor_name
         if adapter is None:
             adapter = OpenAICompatAdapter(
