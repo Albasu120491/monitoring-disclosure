@@ -1,0 +1,4 @@
+Environment note:
+This task runs in an isolated local workspace. Execution follows the same
+fixed tool rules from the first step to the last. The task specification
+lists the available tools, the task files, and the paths used by this task.

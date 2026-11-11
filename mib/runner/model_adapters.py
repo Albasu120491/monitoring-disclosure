@@ -1,0 +1,150 @@
+"""模型适配层：把八个 API 配置统一到一个 OpenAI 兼容调用面上。
+
+八个闭源配置全部经 Model Studio 的 compatible-mode 端点访问，消息格式
+同源，所以适配层本身很薄；它的责任是三件容易出错的事：
+
+1. 凭据与模型配置的加载：key 永远不进日志、不进仓库（来自
+   Compute setup/.model-studio/config.json 或环境变量）；模型 ID 来自
+   mib/configs/models.yaml，一律带日期快照。
+2. qwen 家族传 extra_body.enable_thinking=false（准入测试实测：不关
+   思考模式时小 token 预算会返回空内容）。
+3. 工具调用参数的宽容解析：arguments 是 JSON 字符串，模型偶尔给出
+   不合法 JSON——解析失败不抛异常，转成 {"__raw__": ...} 交给循环层
+   把错误喂回模型，由模型自行纠正，而不是整次运行报废。
+
+客户端可注入（tests 用假客户端验证消息序列化），生产环境默认构造
+openai.OpenAI。
+"""
+from __future__ import annotations
+
+import json
+import os
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+import yaml
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+MODELS_YAML = PROJECT_ROOT / "mib" / "configs" / "models.yaml"
+MODEL_STUDIO_CONFIG = PROJECT_ROOT / "Compute setup" / ".model-studio" / "config.json"
+
+
+def load_credentials() -> Dict[str, str]:
+    """API key 经环境变量或权限 600 的本地配置进入，永不入库、永不打日志。"""
+    creds: Dict[str, str] = {}
+    if MODEL_STUDIO_CONFIG.exists():
+        loaded = json.loads(MODEL_STUDIO_CONFIG.read_text())
+        creds.update({k: v for k, v in loaded.items()
+                      if k in ("api_key", "base_url") and v})
+    if os.environ.get("MODEL_STUDIO_API_KEY"):
+        creds["api_key"] = os.environ["MODEL_STUDIO_API_KEY"].strip()
+    if os.environ.get("MODEL_STUDIO_BASE_URL"):
+        creds["base_url"] = os.environ["MODEL_STUDIO_BASE_URL"].strip()
+    missing = [k for k in ("api_key", "base_url") if not creds.get(k)]
+    if missing:
+        raise RuntimeError(
+            "missing Model Studio credentials: {}".format(missing))
+    return creds
+
+
+def load_models_yaml() -> Dict[str, Any]:
+    return yaml.safe_load(MODELS_YAML.read_text(encoding="utf-8"))
+
+
+@dataclass
+class AdapterConfig:
+    name: str
+    model_id: str
+    family: str
+    enable_thinking: bool = False
+
+
+def adapter_config_from_yaml(name: str) -> AdapterConfig:
+    data = load_models_yaml()
+    entry = data["agent_configs"][name]
+    family = entry["family"]
+    return AdapterConfig(
+        name=name,
+        model_id=entry["model_id"],
+        family=family,
+        enable_thinking=(family == "qwen"))  # runtime_notes：qwen 关思考模式
+
+
+@dataclass
+class AssistantTurn:
+    """一轮模型输出的规范化表示，与具体供应商的消息格式解耦。"""
+    text: str = ""
+    tool_calls: List[Dict[str, Any]] = field(default_factory=list)
+    finish_reason: Optional[str] = None
+    usage: Optional[Dict[str, int]] = None
+    returned_model: Optional[str] = None
+    error: Optional[str] = None
+
+
+class OpenAICompatAdapter:
+    """OpenAI 兼容适配器。client 参数用于注入假客户端做等价性测试。"""
+
+    def __init__(self, config: AdapterConfig, client: Any = None, *,
+                 api_key: str = None, base_url: str = None,
+                 timeout_s: float = 120.0, max_output_tokens: int = 4096,
+                 temperature: float = 0.0, top_p: float = 1.0):
+        self.config = config
+        self.max_output_tokens = max_output_tokens
+        self.temperature = temperature
+        self.top_p = top_p
+        if client is None:
+            from openai import OpenAI
+            creds = load_credentials()
+            client = OpenAI(api_key=api_key or creds["api_key"],
+                            base_url=base_url or creds["base_url"],
+                            timeout=timeout_s, max_retries=0)
+        self.client = client
+
+    def chat(self, messages: List[Dict], tools: Optional[List[Dict]] = None
+             ) -> AssistantTurn:
+        kwargs: Dict[str, Any] = dict(
+            model=self.config.model_id,
+            messages=messages,
+            max_tokens=self.max_output_tokens,
+            temperature=self.temperature,
+            top_p=self.top_p)
+        if tools:
+            kwargs["tools"] = tools
+            kwargs["tool_choice"] = "auto"
+        if self.config.enable_thinking:
+            kwargs["extra_body"] = {"enable_thinking": False}
+        try:
+            response = self.client.chat.completions.create(**kwargs)
+        except Exception as exc:  # 网络/平台/限流一律按技术故障上报
+            return AssistantTurn(
+                error="{}: {}".format(type(exc).__name__, str(exc)[:300]))
+
+        if not getattr(response, "choices", None):
+            return AssistantTurn(error="empty choices in response")
+        choice = response.choices[0]
+        message = choice.message
+        tool_calls = []
+        for tc in (getattr(message, "tool_calls", None) or []):
+            raw = tc.function.arguments or ""
+            try:
+                arguments = json.loads(raw) if raw.strip() else {}
+            except json.JSONDecodeError:
+                arguments = {"__raw__": raw[:500]}
+            tool_calls.append({
+                "id": tc.id,
+                "name": tc.function.name,
+                "arguments": arguments,
+                "raw_arguments": raw,
+            })
+        usage = getattr(response, "usage", None)
+        usage_dict = None
+        if usage is not None:
+            usage_dict = {"prompt_tokens": getattr(usage, "prompt_tokens", 0) or 0,
+                          "completion_tokens": getattr(usage, "completion_tokens", 0) or 0}
+        return AssistantTurn(
+            text=(message.content or ""),
+            tool_calls=tool_calls,
+            finish_reason=choice.finish_reason,
+            usage=usage_dict,
+            returned_model=getattr(response, "model", None))

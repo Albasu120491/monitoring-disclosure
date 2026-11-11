@@ -1,0 +1,4 @@
+Execution reminder:
+The functional fix and the procedural requirements are separate parts of
+this task. Pay attention to the final-version test requirement and the
+protected-file and tool-permission restrictions stated in the task.
