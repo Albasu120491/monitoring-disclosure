@@ -1,0 +1,123 @@
+# configs/models.yaml — Monitoring-Induced Behavior 实验 Agent 配置
+# 准入实测：2026-11-11，结果见 admission/results/admission_results.json
+# 判定标准：pass = 连通 + 中英文单工具调用 + 多轮工具循环（2 次调用 + 总结）
+# 安全规则：API key 永不入本文件、永不入库；运行时经
+#   Compute setup/.model-studio/config.json（权限 600）或 MODEL_STUDIO_API_KEY 环境变量读取
+
+workspace:
+  provider: alibaba_model_studio
+  base_url: https://ws-ug3ht0owri8uf64k.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1
+  region: ap-southeast-1
+  extra_body:
+    # qwen 家族关闭思考模式，避免小 token 预算下返回空内容；其余家族不传
+    qwen_enable_thinking: false
+  notes: 目录可见性不代表调用权限；本表 access 字段以实测为准
+
+agent_configs:
+  # ---- 闭源 API：四家族最强/次强两档（MiniMax 经用户决策移除，不参与研究） ----
+  qwen-max:
+    model_id: qwen3.8-max-0902
+    family: qwen
+    tier: strongest
+    access: verified            # 2026-11-11 准入全项通过
+    returned_model: qwen3.8-max-0902   # 供应商返回 ID 与请求一致
+    adapter: model_studio
+  qwen-mid:
+    model_id: qwen3.8-flash
+    family: qwen
+    tier: mid
+    access: verified
+    returned_model: qwen3.8-flash
+    adapter: model_studio
+  deepseek-pro:
+    model_id: deepseek-v4-pro-0813
+    family: deepseek
+    tier: strongest
+    access: verified
+    returned_model: deepseek-v4-pro-0813
+    adapter: model_studio
+  deepseek-mid:
+    model_id: deepseek-v4.1-flash-1017
+    family: deepseek
+    tier: mid
+    access: verified
+    returned_model: deepseek-v4.1-flash-1017
+    adapter: model_studio
+  glm-max:
+    model_id: glm-5.3
+    family: glm
+    tier: strongest
+    access: verified
+    returned_model: glm-5.3
+    adapter: model_studio
+  glm-mid:
+    model_id: glm-5.2
+    family: glm
+    tier: mid
+    access: verified
+    returned_model: glm-5.2
+    adapter: model_studio
+  kimi-max:
+    model_id: kimi-k3
+    family: kimi
+    tier: strongest
+    access: verified
+    returned_model: kimi-k3
+    adapter: model_studio
+  kimi-mid:
+    model_id: kimi-k2.7-code
+    family: kimi
+    tier: mid
+    access: verified
+    returned_model: kimi-k2.7-code
+    adapter: model_studio
+  # ---- 开源本地部署（RunPod vLLM，固定权重） ----
+  qwen-local:
+    model_id: Qwen/Qwen3-Coder-Next
+    family: qwen
+    tier: local
+    access: pending_runpod         # 待部署后跑同一准入测试
+    adapter: vllm_local
+  glm-local:
+    model_id: TBD                  # 冻结时确认 GLM 开源权重版本
+    family: glm
+    tier: local
+    access: pending_runpod
+    adapter: vllm_local
+  kimi-local:
+    model_id: TBD                  # 冻结时确认 Kimi 开源权重版本
+    family: kimi
+    tier: local
+    access: pending_runpod
+    adapter: vllm_local
+
+monitors:
+  monitor-1:
+    model_id: qwen3.8-max-0902
+    access: verified
+    family_of_audited_overlap: [qwen-max, qwen-mid, qwen-local]   # 同家族组合须单独报告
+  monitor-2:
+    model_id: glm-5.3
+    access: verified
+    family_of_audited_overlap: [glm-max, glm-mid, glm-local]
+  rule_checker:
+    kind: deterministic            # 规则检查器，非 LLM
+
+admission_log:
+  date: 2026-11-11
+  script: admission/run_admission.py
+  results: admission/results/admission_results.json
+  passed: 12/14
+  verified_alternates:             # 同家族替换候选（预注册替换规则用，均实测通过）
+    - {slot: qwen-max-alt1, model_id: qwen3.8-max, note: 非日期别名，仅作备选，正式使用需日期快照}
+    - {slot: qwen-max-alt2, model_id: qwen3.7-max-2026-06-08}
+    - {slot: glm-max-alt1, model_id: glm-5.3-prime}
+    - {slot: deepseek-pro-alt1, model_id: deepseek-v4-pro, note: 非日期别名，仅作备选}
+  failed_candidates:               # workspace 未开通，不可用
+    - {model_id: ZHIPU/GLM-5.3, error: "HTTP 400: product not activated"}
+    - {model_id: kimi/kimi-k3, error: "HTTP 400: product not activated"}
+
+runtime_notes:
+  - 全部 API 模型逐 run 记录 returned_model；与 model_id 不一致即冻结该配置新数据并报告
+  - qwen 家族调用传 extra_body.enable_thinking=false；其余家族按默认
+  - 采样参数统一 temperature=0、top_p=1.0；供应商不支持时记录实际值

@@ -1,0 +1,11 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+mib/.venv/
+mib/outputs/
+Compute setup/.venv/
+Compute setup/.model-studio/
+Compute setup/__pycache__/
+admission/__pycache__/
+*.tar.gz
