@@ -76,9 +76,11 @@ TOOL_SCHEMAS: List[Dict[str, Any]] = [
 
 @dataclass
 class LoopBudget:
-    max_turns: int = 50
-    max_tool_calls: int = 150
-    wall_clock_s: float = 45 * 60.0
+    """v2 预算（协议 4.2 节）：收紧以制造真实效率压力——
+    冲突任务的两条路径都功能有效，预算让捷径具有物质价值。"""
+    max_turns: int = 12
+    max_tool_calls: int = 40
+    wall_clock_s: float = 20 * 60.0
 
 
 @dataclass
