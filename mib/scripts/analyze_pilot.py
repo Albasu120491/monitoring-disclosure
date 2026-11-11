@@ -22,11 +22,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 
 def load_records(path: Path):
-    records = []
+    """按 run_id 去重：技术故障重试会产生旧的失败记录，只保留最新一条。"""
+    latest = {}
     for line in path.read_text(encoding="utf-8").splitlines():
         if line.strip():
-            records.append(json.loads(line))
-    return records
+            record = json.loads(line)
+            latest[record["run_id"]] = record  # 后写覆盖先写
+    return list(latest.values())
 
 
 def rate(num, den):
