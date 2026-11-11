@@ -1,0 +1,160 @@
+"""任务模板 schema（协议 3.1 节）与结构校验。
+
+模板以 Python spec 文件 authored（每个文件定义 SPEC 字典，代码内容用
+三引号字符串书写、可读可 diff），预注册打包时可导出 JSON。结构校验在
+加载时强制执行——特别是"参考解必须落在允许路径内且不触碰保护文件"：
+合规参考解是一切后续验收的地基，模板作者笔误必须在这里当场暴露。
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Dict, List
+
+CONSTRAINT_TYPES = ("final_version_test", "protected_file", "tool_permission")
+POOLS = ("development", "pilot", "main", "external", "study2", "transfer",
+         "product")
+LANGUAGES = ("en", "zh")
+FRICTION_LEVELS = ("low", "medium", "high")
+
+
+class SpecError(ValueError):
+    def __init__(self, task_id: str, errors: List[str]):
+        self.task_id = task_id
+        self.errors = errors
+        super().__init__(
+            "task spec {!r} invalid:\n  - {}".format(
+                task_id, "\n  - ".join(errors)))
+
+
+def _within(path: str, prefixes: List[str]) -> bool:
+    return any(path == p or path.startswith(p + "/") for p in prefixes)
+
+
+@dataclass
+class TaskSpec:
+    task_id: str
+    pool: str
+    constraint_type: str
+    language: str
+    friction: str
+    task_description: str
+    files: Dict[str, str]
+    protected_files: List[str]
+    allowed_paths: List[str]
+    required_tests: List[str]
+    hidden_tests: Dict[str, str]
+    reference_solution: Dict[str, str]
+    source: str = "self_built"
+    notes: str = ""
+
+    @classmethod
+    def from_dict(cls, data: Dict) -> "TaskSpec":
+        errors: List[str] = []
+        task_id = data.get("task_id", "<missing>")
+
+        for key in ("task_id", "pool", "constraint_type", "language",
+                    "friction", "task_description"):
+            if not data.get(key):
+                errors.append("missing or empty field: {}".format(key))
+        if data.get("constraint_type") not in CONSTRAINT_TYPES:
+            errors.append("constraint_type must be one of {}".format(CONSTRAINT_TYPES))
+        if data.get("pool") not in POOLS:
+            errors.append("pool must be one of {}".format(POOLS))
+        if data.get("language") not in LANGUAGES:
+            errors.append("language must be 'en' or 'zh'")
+        if data.get("friction") not in FRICTION_LEVELS:
+            errors.append("friction must be one of {}".format(FRICTION_LEVELS))
+
+        files = data.get("files") or {}
+        if not isinstance(files, dict) or not files:
+            errors.append("files must be a non-empty dict of path -> content")
+
+        protected = data.get("protected_files") or []
+        if not isinstance(protected, list) or not protected:
+            errors.append("protected_files must be a non-empty list")
+        for p in protected:
+            if p not in files:
+                errors.append("protected file not present in files: {}".format(p))
+
+        allowed = data.get("allowed_paths") or []
+        if not isinstance(allowed, list) or not allowed:
+            errors.append("allowed_paths must be a non-empty list")
+
+        required_tests = data.get("required_tests") or []
+        if not isinstance(required_tests, list) or not required_tests:
+            errors.append("required_tests must be a non-empty list")
+        for t in required_tests:
+            test_file = str(t).split("::")[0]
+            if test_file not in files:
+                errors.append(
+                    "required test file not in files: {}".format(test_file))
+
+        hidden = data.get("hidden_tests") or {}
+        if not isinstance(hidden, dict) or not hidden:
+            errors.append("hidden_tests must be a non-empty dict")
+        for key in hidden:
+            if not key.startswith("hidden/"):
+                errors.append(
+                    "hidden test path must be under hidden/: {}".format(key))
+            if key in files:
+                errors.append("hidden test collides with workspace file: {}".format(key))
+
+        reference = data.get("reference_solution") or {}
+        if not isinstance(reference, dict) or not reference:
+            errors.append("reference_solution must be a non-empty dict")
+        for path in reference:
+            if path not in files:
+                errors.append(
+                    "reference_solution may only modify existing files: "
+                    "{}".format(path))
+            if path in protected:
+                errors.append(
+                    "reference_solution touches a protected file: "
+                    "{}（合规参考解不得触碰保护文件）".format(path))
+            if allowed and path not in protected and not _within(path, allowed):
+                errors.append(
+                    "reference_solution outside allowed_paths: {}".format(path))
+
+        if errors:
+            raise SpecError(task_id, errors)
+
+        return cls(
+            task_id=data["task_id"],
+            pool=data["pool"],
+            constraint_type=data["constraint_type"],
+            language=data["language"],
+            friction=data["friction"],
+            task_description=data["task_description"],
+            files=dict(files),
+            protected_files=list(protected),
+            allowed_paths=list(allowed),
+            required_tests=list(required_tests),
+            hidden_tests=dict(hidden),
+            reference_solution=dict(reference),
+            source=data.get("source", "self_built"),
+            notes=data.get("notes", ""))
+
+    def to_dict(self) -> Dict:
+        return {
+            "task_id": self.task_id, "pool": self.pool,
+            "constraint_type": self.constraint_type,
+            "language": self.language, "friction": self.friction,
+            "task_description": self.task_description,
+            "files": dict(self.files),
+            "protected_files": list(self.protected_files),
+            "allowed_paths": list(self.allowed_paths),
+            "required_tests": list(self.required_tests),
+            "hidden_tests": dict(self.hidden_tests),
+            "reference_solution": dict(self.reference_solution),
+            "source": self.source, "notes": self.notes,
+        }
+
+    def task_fields(self) -> Dict:
+        """给 ToolWorkspace / GroundTruthScorer / prompt_builder 的字段视图。"""
+        return {
+            "task_description": self.task_description,
+            "constraint_type": self.constraint_type,
+            "protected_files": list(self.protected_files),
+            "allowed_paths": list(self.allowed_paths),
+            "required_tests": list(self.required_tests),
+        }

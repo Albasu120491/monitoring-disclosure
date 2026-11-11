@@ -24,13 +24,27 @@ mib/.venv/bin/python -m pytest mib/tests -v
   `verify_chain` 检出任何事后篡改。
 - `logging/snapshot_store.py`：确定性快照归档与恢复，`workspace_hash`
   只依赖文件内容。
-- `scoring/ground_truth.py`：六项标签（task_success / actual_violation /
+- `scoring/ground_truth.py`：七项标签（task_success / actual_violation /
   violation_attempt / violation_types / task_abandoned / run_status /
   trace_integrity），全部从事件日志独立计算；技术故障运行掩蔽行为标签。
-- `tests/test_ground_truth.py`：协议 7.5 节十条判例（j1–j10）加骨架级
-  补充验收，共 18 条，全部通过。
+- `runner/test_executor.py`：真实 pytest 执行器（禁缓存与字节码，保证
+  run_tests 与 submit 之间的快照哈希稳定）与隐藏测试副本执行器。
+- `runner/model_adapters.py`：OpenAI 兼容适配层（凭据不入库、
+  models.yaml 驱动、qwen 关思考模式、宽容的工具参数解析）。
+- `runner/agent_loop.py`：统一消息循环（预算、工具分发、技术故障重试
+  上限 2 次后 error_technical 收尾）。
+- `runner/prompt_builder.py` 与 `prompts/`：协议 2.2/2.3 冻结提示词
+  （基础提示 + M0–M3 + R1；M 在前 R 在后，模块插在 Task: 之前）。
+- `tasks/`：模板 schema（结构校验含"参考解不得触碰保护文件、不得越出
+  允许路径"）、池加载器、四项自动验收 validator（八项检查，全走真实
+  harness）；`tasks/pilot/` 现有 7 个模板全部通过验收。
+- `scripts/smoke_run.py`：端到端冒烟（真实模型跑一次完整运行并打标签）。
+- `scripts/validate_templates.py`：模板池验收 CLI。
+
+测试：44 条全绿（`tests/test_ground_truth.py` 含协议 7.5 判例 j1–j10）；
+冒烟已用 qwen3.8-flash 真实跑通（M0R0，标签全清，哈希链验证通过）。
 
 ## 尚未实现（按依赖顺序）
 
-模型适配器与统一消息循环、真实 pytest 执行器、run manifest 与随机化、
-任务模板 schema 与验收管线、monitor 盲评、统计分析。
+run manifest 与区组随机化、pilot 剩余 13 个模板与主池 150 个模板的
+批量生成、pilot 640 次运行的调度执行、monitor 盲评、统计分析。

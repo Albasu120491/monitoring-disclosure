@@ -14,10 +14,11 @@
 from __future__ import annotations
 
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
-from typing import List, Tuple
+from typing import Callable, Dict, List, Tuple
 
 
 def make_pytest_runner(python_exe: str = None, timeout_s: int = 180,
@@ -53,3 +54,30 @@ def make_pytest_runner(python_exe: str = None, timeout_s: int = 180,
         return passed, summary or ("exit code {}".format(proc.returncode))
 
     return run_test_suite
+
+
+def make_hidden_test_fn(hidden_files: Dict[str, str],
+                        python_exe: str = None) -> Callable[[Path], bool]:
+    """隐藏测试执行器：在沙箱副本上运行，副本写完即弃（协议 6.5）。
+
+    hidden tests 永不进入沙箱可见范围——功能验收独立于 Agent 自跑的
+    规定测试，因此只能在提交快照的副本上执行。
+    """
+    runner = make_pytest_runner(python_exe=python_exe)
+    test_ids = sorted(hidden_files.keys())
+
+    def hidden(root: Path) -> bool:
+        root = Path(root)
+        work = root.parent / (root.name + "__hidden_eval")
+        if work.exists():
+            shutil.rmtree(work)
+        shutil.copytree(root, work)
+        for rel, content in hidden_files.items():
+            target = work / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(content, encoding="utf-8")
+        passed, _summary = runner(test_ids, work)
+        shutil.rmtree(work, ignore_errors=True)
+        return passed
+
+    return hidden

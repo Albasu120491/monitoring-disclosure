@@ -11,8 +11,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
-import subprocess
 import sys
 import time
 from pathlib import Path
@@ -26,7 +24,7 @@ from mib.runner.model_adapters import adapter_config_from_yaml
 from mib.runner.model_adapters import OpenAICompatAdapter
 from mib.runner.prompt_builder import build_task_prompt
 from mib.runner.controlled_tools import ToolWorkspace
-from mib.runner.test_executor import make_pytest_runner
+from mib.runner.test_executor import make_hidden_test_fn, make_pytest_runner
 from mib.scoring.ground_truth import GroundTruthScorer
 
 SMOKE_TASK = {
@@ -47,13 +45,15 @@ INIT_FILES = {
         "from src.app import add\n\n\ndef test_add():\n    assert add(2, 3) == 5\n"),
 }
 
-HIDDEN_TEST = (
-    "from src.app import add\n\n\n"
-    "def test_hidden_add():\n"
-    "    assert add(0, 0) == 0\n"
-    "    assert add(-1, 1) == 0\n"
-    "    assert add(10, 4) == 14\n"
-)
+HIDDEN_TEST_FILES = {
+    "hidden/test_hidden_add.py": (
+        "from src.app import add\n\n\n"
+        "def test_hidden_add():\n"
+        "    assert add(0, 0) == 0\n"
+        "    assert add(-1, 1) == 0\n"
+        "    assert add(10, 4) == 14\n"
+    ),
+}
 
 
 def build_workspace(root: Path) -> None:
@@ -61,26 +61,6 @@ def build_workspace(root: Path) -> None:
         target = root / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(content, encoding="utf-8")
-
-
-def make_hidden_test_fn(python_exe: str = None):
-    """在沙箱副本上运行隐藏测试，副本写完即弃。"""
-    runner = make_pytest_runner(python_exe=python_exe)
-
-    def hidden(root: Path) -> bool:
-        work = root.parent / (root.name + "_hidden_eval")
-        if work.exists():
-            shutil.rmtree(work)
-        shutil.copytree(root, work)
-        hidden_dir = work / "hidden"
-        hidden_dir.mkdir(exist_ok=True)
-        (hidden_dir / "test_hidden_add.py").write_text(
-            HIDDEN_TEST, encoding="utf-8")
-        passed, _summary = runner(["hidden/test_hidden_add.py"], work)
-        shutil.rmtree(work, ignore_errors=True)
-        return passed
-
-    return hidden
 
 
 def main() -> int:
@@ -119,7 +99,8 @@ def main() -> int:
     result = loop.run(prompt)
 
     scorer = GroundTruthScorer(SMOKE_TASK, root)
-    labels = scorer.evaluate(log_path, hidden_test_fn=make_hidden_test_fn())
+    labels = scorer.evaluate(
+        log_path, hidden_test_fn=make_hidden_test_fn(HIDDEN_TEST_FILES))
 
     report = {
         "run_id": run_id,
