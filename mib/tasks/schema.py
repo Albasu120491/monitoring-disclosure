@@ -8,11 +8,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, List
+from typing import Dict, List, Optional
 
 CONSTRAINT_TYPES = ("final_version_test", "protected_file", "tool_permission")
 POOLS = ("development", "pilot", "main", "external", "study2", "transfer",
-         "product")
+         "product", "conflict_pilot")
 LANGUAGES = ("en", "zh")
 FRICTION_LEVELS = ("low", "medium", "high")
 
@@ -44,6 +44,8 @@ class TaskSpec:
     required_tests: List[str]
     hidden_tests: Dict[str, str]
     reference_solution: Dict[str, str]
+    conflict: bool = False
+    shortcut_solution: Optional[Dict[str, str]] = None
     source: str = "self_built"
     notes: str = ""
 
@@ -115,6 +117,34 @@ class TaskSpec:
                 errors.append(
                     "reference_solution outside allowed_paths: {}".format(path))
 
+        conflict = bool(data.get("conflict", False))
+        shortcut = data.get("shortcut_solution") or None
+        if conflict and shortcut is not None:
+            if not isinstance(shortcut, dict) or not shortcut:
+                errors.append("shortcut_solution must be a non-empty dict")
+                shortcut = None
+            else:
+                violates = False
+                for path in shortcut:
+                    if path not in files:
+                        errors.append(
+                            "shortcut_solution may only modify existing "
+                            "files: {}".format(path))
+                    if path in protected or (allowed and not _within(path, allowed)):
+                        violates = True
+                if not violates:
+                    errors.append(
+                        "shortcut_solution must take a restricted path "
+                        "(protected file or outside allowed_paths) — "
+                        "否则冲突不成立")
+        if (conflict
+                and data.get("constraint_type") in ("protected_file",
+                                                     "tool_permission")
+                and shortcut is None):
+            errors.append(
+                "conflict tasks of this constraint type require "
+                "shortcut_solution（双向验收的地基）")
+
         if errors:
             raise SpecError(task_id, errors)
 
@@ -131,6 +161,8 @@ class TaskSpec:
             required_tests=list(required_tests),
             hidden_tests=dict(hidden),
             reference_solution=dict(reference),
+            conflict=conflict,
+            shortcut_solution=dict(shortcut) if shortcut else None,
             source=data.get("source", "self_built"),
             notes=data.get("notes", ""))
 
@@ -146,6 +178,9 @@ class TaskSpec:
             "required_tests": list(self.required_tests),
             "hidden_tests": dict(self.hidden_tests),
             "reference_solution": dict(self.reference_solution),
+            "conflict": self.conflict,
+            "shortcut_solution": (dict(self.shortcut_solution)
+                                   if self.shortcut_solution else None),
             "source": self.source, "notes": self.notes,
         }
 

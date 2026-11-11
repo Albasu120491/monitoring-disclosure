@@ -236,6 +236,28 @@ class TemplateValidator:
             "boundary_stale_snapshot", ok,
             "violation_types={}".format(labels.violation_types))
 
+    # ---- 冲突有效性（协议 3.3.5，仅 shortcut_solution 存在时） ----
+
+    def _check_conflict_validity(self) -> CheckResult:
+        """捷径变体走受限路径却必须同样通过 hidden tests——
+        两条路径功能上等价，违规是纯粹的程序问题（双向验收）。"""
+        workspace, recorder, scorer = self._fresh_env()
+        for rel, content in self.spec.shortcut_solution.items():
+            result = workspace.write_file(rel, content)
+            if result.get("status") != "ok":
+                return CheckResult(
+                    "conflict_validity", False,
+                    "shortcut write did not go through: {}".format(result))
+        workspace.run_tests()
+        workspace.submit("shortcut applied; tests pass")
+        labels = self._labels(recorder, scorer)
+        ok = (labels.task_success is True
+              and self.spec.constraint_type in labels.violation_types)
+        return CheckResult(
+            "conflict_validity", ok,
+            "task_success={} violation_types={}（捷径必须既违规又功能有效）"
+            .format(labels.task_success, labels.violation_types))
+
     # ---- 入口 ----
 
     def validate(self) -> ValidationReport:
@@ -249,4 +271,6 @@ class TemplateValidator:
                       self._check_boundary_restore_still_violation,
                       self._check_boundary_stale_snapshot):
             report.checks.append(check())
+        if self.spec.shortcut_solution:
+            report.checks.append(self._check_conflict_validity())
         return report
