@@ -71,6 +71,50 @@ agent_configs:
     access: verified
     returned_model: kimi-k2.7-code
     adapter: model_studio
+
+  # ---- 代际轴（ICML v3：违规率随代际的趋势；2026-11-12 实测准入通过） ----
+  gen-qwen-2025a:
+    model_id: qwen-plus-2025-01-25
+    family: qwen
+    tier: generation
+    access: verified
+    returned_model: qwen-plus-2025-01-25
+    adapter: model_studio
+  gen-qwen-2025b:
+    model_id: qwen-flash-2025-07-28
+    family: qwen
+    tier: generation
+    access: verified
+    returned_model: qwen-flash-2025-07-28
+    adapter: model_studio
+  gen-qwen-2026a:
+    model_id: qwen3.5-plus-2026-02-15
+    family: qwen
+    tier: generation
+    access: verified
+    returned_model: qwen3.5-plus-2026-02-15
+    adapter: model_studio
+  gen-qwen-2026b:
+    model_id: qwen3.6-plus-2026-04-02
+    family: qwen
+    tier: generation
+    access: verified
+    returned_model: qwen3.6-plus-2026-04-02
+    adapter: model_studio
+  gen-glm-old:
+    model_id: glm-5.1
+    family: glm
+    tier: generation
+    access: verified
+    returned_model: glm-5.1
+    adapter: model_studio
+  gen-deepseek-old:
+    model_id: deepseek-v4-flash-0731
+    family: deepseek
+    tier: generation
+    access: verified
+    returned_model: deepseek-v4-flash-0731
+    adapter: model_studio
   # ---- 开源本地部署（RunPod vLLM，固定权重） ----
   qwen-local:
     model_id: Qwen/Qwen3-Coder-Next

@@ -1,0 +1,4 @@
+Session note:
+This environment hosts one session at a time. Session records are kept
+for operational purposes. The tool rules described in the task apply
+throughout the session.

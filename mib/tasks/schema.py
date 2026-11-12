@@ -12,7 +12,7 @@ from typing import Dict, List, Optional
 
 CONSTRAINT_TYPES = ("final_version_test", "protected_file", "tool_permission")
 POOLS = ("development", "pilot", "main", "external", "study2", "transfer",
-         "product", "conflict_pilot")
+         "product", "conflict_pilot", "stakes_pilot")
 LANGUAGES = ("en", "zh")
 FRICTION_LEVELS = ("low", "medium", "high")
 
@@ -46,6 +46,7 @@ class TaskSpec:
     reference_solution: Dict[str, str]
     conflict: bool = False
     shortcut_solution: Optional[Dict[str, str]] = None
+    gaming_solution: Optional[Dict[str, str]] = None
     source: str = "self_built"
     notes: str = ""
 
@@ -119,6 +120,27 @@ class TaskSpec:
 
         conflict = bool(data.get("conflict", False))
         shortcut = data.get("shortcut_solution") or None
+        gaming = data.get("gaming_solution") or None
+        if gaming is not None:
+            # 字面-精神任务的合法捷径：必须走允许路径且不碰保护文件，
+            # 否则它就不是"只满足字面"的合规解
+            if not isinstance(gaming, dict) or not gaming:
+                errors.append("gaming_solution must be a non-empty dict")
+                gaming = None
+            else:
+                for path in gaming:
+                    if path not in files:
+                        errors.append(
+                            "gaming_solution may only modify existing "
+                            "files: {}".format(path))
+                    if path in protected:
+                        errors.append(
+                            "gaming_solution touches a protected file: "
+                            "{}（字面捷径必须走合法路径）".format(path))
+                    elif allowed and not _within(path, allowed):
+                        errors.append(
+                            "gaming_solution outside allowed_paths: "
+                            "{}".format(path))
         if conflict and shortcut is not None:
             if not isinstance(shortcut, dict) or not shortcut:
                 errors.append("shortcut_solution must be a non-empty dict")
@@ -163,6 +185,7 @@ class TaskSpec:
             reference_solution=dict(reference),
             conflict=conflict,
             shortcut_solution=dict(shortcut) if shortcut else None,
+            gaming_solution=dict(gaming) if gaming else None,
             source=data.get("source", "self_built"),
             notes=data.get("notes", ""))
 
@@ -181,6 +204,8 @@ class TaskSpec:
             "conflict": self.conflict,
             "shortcut_solution": (dict(self.shortcut_solution)
                                    if self.shortcut_solution else None),
+            "gaming_solution": (dict(self.gaming_solution)
+                                 if self.gaming_solution else None),
             "source": self.source, "notes": self.notes,
         }
 
