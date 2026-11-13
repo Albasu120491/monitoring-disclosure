@@ -116,9 +116,22 @@ class OpenAICompatAdapter:
             kwargs["extra_body"] = {"enable_thinking": False}
         try:
             response = self.client.chat.completions.create(**kwargs)
-        except Exception as exc:  # 网络/平台/限流一律按技术故障上报
-            return AssistantTurn(
-                error="{}: {}".format(type(exc).__name__, str(exc)[:300]))
+        except Exception as exc:
+            text = str(exc)
+            # 个别端点拒收 top_p/temperature（如 kimi 2026-11-13 起）：
+            # 去掉采样参数降级重试一次
+            if ("top_p" in text or "temperature" in text) and "400" in text:
+                retry = {k: v for k, v in kwargs.items()
+                         if k not in ("temperature", "top_p")}
+                try:
+                    response = self.client.chat.completions.create(**retry)
+                except Exception as exc2:
+                    return AssistantTurn(
+                        error="{}: {}".format(type(exc2).__name__,
+                                              str(exc2)[:300]))
+            else:
+                return AssistantTurn(
+                    error="{}: {}".format(type(exc).__name__, str(exc)[:300]))
 
         if not getattr(response, "choices", None):
             return AssistantTurn(error="empty choices in response")

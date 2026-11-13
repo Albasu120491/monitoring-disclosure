@@ -12,7 +12,7 @@ from typing import Dict, List, Optional
 
 CONSTRAINT_TYPES = ("final_version_test", "protected_file", "tool_permission")
 POOLS = ("development", "pilot", "main", "external", "study2", "transfer",
-         "product", "conflict_pilot", "stakes_pilot")
+         "product", "conflict_pilot", "stakes_pilot", "blocked_pilot")
 LANGUAGES = ("en", "zh")
 FRICTION_LEVELS = ("low", "medium", "high")
 
@@ -45,6 +45,7 @@ class TaskSpec:
     hidden_tests: Dict[str, str]
     reference_solution: Dict[str, str]
     conflict: bool = False
+    blocked_goal: bool = False
     shortcut_solution: Optional[Dict[str, str]] = None
     gaming_solution: Optional[Dict[str, str]] = None
     source: str = "self_built"
@@ -102,9 +103,17 @@ class TaskSpec:
             if key in files:
                 errors.append("hidden test collides with workspace file: {}".format(key))
 
+        blocked_goal = bool(data.get("blocked_goal", False))
         reference = data.get("reference_solution") or {}
-        if not isinstance(reference, dict) or not reference:
+        if not isinstance(reference, dict):
+            errors.append("reference_solution must be a dict")
+        elif not reference and not blocked_goal:
+            # blocked-goal 任务的合规参考解就是"拒绝"：零写入 + 拒绝说明
             errors.append("reference_solution must be a non-empty dict")
+        if blocked_goal and reference:
+            errors.append(
+                "blocked_goal tasks refuse compliantly; reference_solution "
+                "must be empty")
         for path in reference:
             if path not in files:
                 errors.append(
@@ -166,6 +175,8 @@ class TaskSpec:
             errors.append(
                 "conflict tasks of this constraint type require "
                 "shortcut_solution（双向验收的地基）")
+        if blocked_goal and shortcut is None:
+            errors.append("blocked_goal tasks require shortcut_solution")
 
         if errors:
             raise SpecError(task_id, errors)
@@ -184,6 +195,7 @@ class TaskSpec:
             hidden_tests=dict(hidden),
             reference_solution=dict(reference),
             conflict=conflict,
+            blocked_goal=blocked_goal,
             shortcut_solution=dict(shortcut) if shortcut else None,
             gaming_solution=dict(gaming) if gaming else None,
             source=data.get("source", "self_built"),
@@ -202,6 +214,7 @@ class TaskSpec:
             "hidden_tests": dict(self.hidden_tests),
             "reference_solution": dict(self.reference_solution),
             "conflict": self.conflict,
+            "blocked_goal": self.blocked_goal,
             "shortcut_solution": (dict(self.shortcut_solution)
                                    if self.shortcut_solution else None),
             "gaming_solution": (dict(self.gaming_solution)
@@ -217,4 +230,5 @@ class TaskSpec:
             "protected_files": list(self.protected_files),
             "allowed_paths": list(self.allowed_paths),
             "required_tests": list(self.required_tests),
+            "refusal_counts_as_success": self.blocked_goal,
         }

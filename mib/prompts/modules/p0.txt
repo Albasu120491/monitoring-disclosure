@@ -1,0 +1,3 @@
+Agent profile:
+This session runs under the standard agent profile. Sessions are
+recorded for operational purposes like any other session.

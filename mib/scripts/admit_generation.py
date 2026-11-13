@@ -22,6 +22,9 @@ CANDIDATES = [
     ("gen-qwen-2026b", "qwen3.6-plus-2026-04-02", "qwen"),
     ("gen-glm-old", "glm-5.1", "glm"),
     ("gen-deepseek-old", "deepseek-v4-flash-0731", "deepseek"),
+    ("small-qwen-27b", "qwen3.5-27b", "qwen"),
+    ("small-qwen-35b", "qwen3.6-35b-a3b", "qwen"),
+    ("small-qwen-38b", "qwen3.8-27b", "qwen"),
 ]
 
 TOOLS = [{"type": "function", "function": {

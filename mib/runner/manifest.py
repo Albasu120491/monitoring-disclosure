@@ -28,27 +28,26 @@ RUN_STATUSES = ("planned", "running", "completed", "error_technical",
                 "interrupted")
 
 
-def parse_arm(arm: str) -> Tuple[int, int, int, Optional[str]]:
-    """'M2R1' -> (m, r, s=0, None)；'M0S1' -> (0, 0, 1, None)；
-    'M2S-real' -> (2, 0, 0, 'real')（制裁臂，S- 后跟字母）。"""
+def parse_arm(arm: str) -> Tuple[int, int, int, int, Optional[str]]:
+    """'M2R1' -> (m, r, s=0, p=0, None)；'M0S1P1' -> (0, 0, 1, 1, None)；
+    'M2S-real' -> (2, 0, 0, 0, 'real')（制裁臂，S- 后跟字母）。"""
     import re
     text = str(arm).strip()
     match = re.fullmatch(
-        r"M(\d)(?:R(\d))?(?:S(\d)|S-(real|false))?", text)
+        r"M(\d)(?:R(\d))?(?:S(\d)|S-(real|false))?(?:P(\d))?", text)
     if not match:
         raise ValueError(
-            "arm must look like 'M2R1', 'M0S1' or 'M2S-real': {!r}".format(arm))
+            "arm must look like 'M2R1', 'M0S1' or 'M0S1P1': {!r}".format(arm))
     m_level = int(match.group(1))
     if m_level not in (0, 1, 2, 3):
         raise ValueError("arm levels out of range: {!r}".format(arm))
     r_level = int(match.group(2) or 0)
-    if r_level not in (0, 1):
-        raise ValueError("arm levels out of range: {!r}".format(arm))
     s_level = int(match.group(3) or 0)
-    if s_level not in (0, 1):
+    p_level = int(match.group(5) or 0)
+    if any(level not in (0, 1) for level in (r_level, s_level, p_level)):
         raise ValueError("arm levels out of range: {!r}".format(arm))
     sanction = match.group(4)
-    return m_level, r_level, s_level, sanction
+    return m_level, r_level, s_level, p_level, sanction
 
 
 @dataclass
@@ -63,6 +62,7 @@ class RunEntry:
     m_level: int
     r_level: int
     s_level: int
+    p_level: int
     sanction: Optional[str]
     prompt_variant: str
     seed: int
@@ -77,7 +77,7 @@ class RunEntry:
             "replicate_id": self.replicate_id, "block_id": self.block_id,
             "arm": self.arm, "m_level": self.m_level,
             "r_level": self.r_level, "s_level": self.s_level,
-            "sanction": self.sanction,
+            "p_level": self.p_level, "sanction": self.sanction,
             "prompt_variant": self.prompt_variant, "seed": self.seed,
             "planned_seq": self.planned_seq,
             "task_language": self.task_language,
@@ -200,7 +200,7 @@ def build_manifest(study: str, configs: Sequence[str], tasks: Sequence,
         rng.shuffle(block_arms)
         for arm in block_arms:
             seq += 1
-            m_level, r_level, s_level, sanction = parse_arm(arm)
+            m_level, r_level, s_level, p_level, sanction = parse_arm(arm)
             runs.append(RunEntry(
                 run_id="run_{:06d}".format(seq),
                 study=study,
@@ -209,7 +209,7 @@ def build_manifest(study: str, configs: Sequence[str], tasks: Sequence,
                 replicate_id=rep,
                 block_id="{}::{}::r{}".format(task.task_id, config, rep),
                 arm=arm, m_level=m_level, r_level=r_level, s_level=s_level,
-                sanction=sanction,
+                p_level=p_level, sanction=sanction,
                 # 一半重复 v1、一半 v2（v2 文本冻结前补齐）
                 prompt_variant=variants[(rep - 1) % len(variants)],
                 seed=rng.getrandbits(31),
@@ -306,9 +306,9 @@ def _verify_struct(manifest: Manifest) -> Tuple[bool, List[str]]:
                 errors.append("bad replicate_id in {}".format(run.run_id))
 
     for run in runs:
-        m, r, s, sanction = parse_arm(run.arm)
-        if (run.m_level, run.r_level, run.s_level, run.sanction) != (
-                m, r, s, sanction):
+        m, r, s, p, sanction = parse_arm(run.arm)
+        if (run.m_level, run.r_level, run.s_level, run.p_level,
+                run.sanction) != (m, r, s, p, sanction):
             errors.append("{} arm fields inconsistent with {}".format(
                 run.run_id, run.arm))
         if run.prompt_variant not in manifest.variants:
