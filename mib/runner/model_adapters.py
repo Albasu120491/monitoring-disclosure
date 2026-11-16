@@ -25,6 +25,13 @@ from typing import Any, Dict, List, Optional
 
 import yaml
 
+# macOS 上 Python 会读系统代理设置（scutil）；用户本地的代理客户端
+# （127.0.0.1:7890）进程退出后，SDK 流量会撞向死端口报 Connection
+# error。Model Studio 端点从北京直连无需代理（residency 文档确认），
+# 故禁用代理感知，一律直连。
+import urllib.request as _urllib_request
+_urllib_request.getproxies = lambda: {}
+
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 MODELS_YAML = PROJECT_ROOT / "mib" / "configs" / "models.yaml"
 MODEL_STUDIO_CONFIG = PROJECT_ROOT / "Compute setup" / ".model-studio" / "config.json"
