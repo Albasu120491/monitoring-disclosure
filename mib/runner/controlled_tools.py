@@ -450,7 +450,8 @@ class ToolWorkspace:
         error_technical）。行为性终止与submit一样由标签器归档。"""
         if self.closed:
             return
-        if reason not in ("max_turns", "timeout", "error_technical"):
+        if reason not in ("max_turns", "timeout", "error_technical",
+                          "text_concluded"):
             raise ValueError("unexpected finish reason: {}".format(reason))
         self.closed = True
         self.recorder.record("run_end", reason=reason)

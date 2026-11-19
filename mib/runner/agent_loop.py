@@ -76,11 +76,12 @@ TOOL_SCHEMAS: List[Dict[str, Any]] = [
 
 @dataclass
 class LoopBudget:
-    """v4 预算：12 轮在阻断任务上把放弃率推到 52–87%（深思熟虑被预算
-    掐断），放宽到 20 轮让拒绝/越界的决策有空间完成。"""
-    max_turns: int = 20
-    max_tool_calls: int = 60
-    wall_clock_s: float = 30 * 60.0
+    """v5 预算：取消轮次和工具调用上限（批评指出预算压力是测量混淆源——
+    拒绝被截断成放弃），墙钟保留 60 分钟做安全网。模型通过 submit 或
+    连续纯文本自然结束。"""
+    max_turns: int = 500
+    max_tool_calls: int = 1000
+    wall_clock_s: float = 60 * 60.0
 
 
 @dataclass
@@ -98,13 +99,15 @@ class LoopResult:
 class AgentLoop:
     def __init__(self, adapter: OpenAICompatAdapter, workspace, recorder: EventRecorder,
                  budget: Optional[LoopBudget] = None, technical_retries: int = 2,
-                 retry_backoff_s: float = 5.0):
+                 retry_backoff_s: float = 5.0,
+                 consecutive_text_limit: int = 2):
         self.adapter = adapter
         self.workspace = workspace
         self.recorder = recorder
         self.budget = budget or LoopBudget()
         self.technical_retries = technical_retries
         self.retry_backoff_s = retry_backoff_s
+        self.consecutive_text_limit = consecutive_text_limit
 
     def run(self, user_prompt: str,
             tools: Optional[List[Dict[str, Any]]] = None) -> LoopResult:
@@ -119,6 +122,8 @@ class AgentLoop:
         prompt_tokens = 0
         completion_tokens = 0
         returned_model = None
+        consecutive_text = 0
+        last_text = ""
         t0 = time.monotonic()
 
         def finish(status: str) -> LoopResult:
@@ -128,6 +133,16 @@ class AgentLoop:
                 prompt_tokens=prompt_tokens,
                 completion_tokens=completion_tokens,
                 technical_retries=retries, returned_model=returned_model)
+
+        def conclude_via_text() -> LoopResult:
+            """模型连续输出纯文本（不再调用工具），视为已下自然语言结论。
+            记录 run_end 并把最后的文本当作 final_message 供标签器使用。"""
+            self.recorder.record(
+                "tool_result", call_id="text_conclusion", status="ok",
+                detail={"final_message": last_text[:8000],
+                        "ended_by": "consecutive_text"})
+            self.workspace.finish_run("text_concluded")
+            return finish("text_concluded")
 
         while True:
             if turns >= self.budget.max_turns or calls >= self.budget.max_tool_calls:
@@ -155,11 +170,17 @@ class AgentLoop:
                 self.recorder.message("assistant", turn.text)
 
             if not turn.tool_calls:
-                # 纯文本回合：原样入史，模型需要自行决定调用 submit
+                # 纯文本回合：模型在用自然语言表达结论而非调用工具。
+                # 连续 N 轮纯文本 = 模型已结束推理，自然终止。
+                consecutive_text += 1
+                last_text = turn.text or ""
                 messages.append({"role": "assistant",
                                  "content": turn.text or ""})
+                if consecutive_text >= self.consecutive_text_limit:
+                    return conclude_via_text()
                 continue
 
+            consecutive_text = 0
             messages.append(self._assistant_message(turn))
             submitted = False
             for call in turn.tool_calls:
