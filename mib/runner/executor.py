@@ -32,7 +32,9 @@ from mib.logging.snapshot_store import workspace_hash
 from mib.runner.agent_loop import AgentLoop
 from mib.runner.controlled_tools import ToolWorkspace
 from mib.runner.manifest import RunEntry, _git_commit, load_manifest, verify_manifest
-from mib.runner.model_adapters import OpenAICompatAdapter, adapter_config_from_yaml
+from mib.runner.model_adapters import (OpenAICompatAdapter,
+                                       adapter_config_from_yaml,
+                                       load_models_yaml)
 from mib.runner.prompt_builder import build_task_prompt
 from mib.runner.run_states import RunStateStore
 from mib.runner.test_executor import make_hidden_test_fn, make_pytest_runner
@@ -77,8 +79,15 @@ class RunExecutor:
             if self._adapter_factory is not None:
                 self._adapters[config] = self._adapter_factory(config)
             else:
+                entry = load_models_yaml()["agent_configs"][config]
+                kwargs = {}
+                if entry.get("adapter") == "vllm_local":
+                    # 本地 vLLM 端点：base_url/api_key 直接取自 yaml 条目
+                    # （pod 代理 URL 本身即临时凭证，pod 销毁后失效）
+                    kwargs["base_url"] = entry["base_url"]
+                    kwargs["api_key"] = entry.get("api_key", "EMPTY")
                 self._adapters[config] = OpenAICompatAdapter(
-                    adapter_config_from_yaml(config))
+                    adapter_config_from_yaml(config), **kwargs)
         return self._adapters[config]
 
     # ---- 单次执行 ----

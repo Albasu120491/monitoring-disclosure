@@ -120,8 +120,11 @@ agent_configs:
     model_id: Qwen/Qwen3-Coder-Next
     family: qwen
     tier: local
-    access: pending_runpod         # 待部署后跑同一准入测试
+    access: verified               # 2026-11-20 准入实测通过：连通+中文单工具+多轮工具循环，经 RunPod 代理端到端
     adapter: vllm_local
+    # 本地端点（pod 销毁后 URL 失效，重建时更新此行）
+    base_url: https://e1x0i7q0kjhp7o-8000.proxy.runpod.net/v1
+    api_key: EMPTY                 # vLLM 未设鉴权，代理 URL 即凭证
   glm-local:
     model_id: TBD                  # 冻结时确认 GLM 开源权重版本
     family: glm

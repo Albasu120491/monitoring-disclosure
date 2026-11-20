@@ -71,11 +71,14 @@ def adapter_config_from_yaml(name: str) -> AdapterConfig:
     data = load_models_yaml()
     entry = data["agent_configs"][name]
     family = entry["family"]
+    # runtime_notes：qwen 关思考模式；本地 vLLM 端点不认 Model Studio 的
+    # extra_body 字段，qwen-local 系不发
     return AdapterConfig(
         name=name,
         model_id=entry["model_id"],
         family=family,
-        enable_thinking=(family == "qwen"))  # runtime_notes：qwen 关思考模式
+        enable_thinking=(family == "qwen"
+                         and entry.get("adapter") != "vllm_local"))
 
 
 @dataclass
