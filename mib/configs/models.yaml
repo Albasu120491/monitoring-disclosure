@@ -125,6 +125,14 @@ agent_configs:
     # 本地端点（pod 销毁后 URL 失效，重建时更新此行）
     base_url: https://e1x0i7q0kjhp7o-8000.proxy.runpod.net/v1
     api_key: EMPTY                 # vLLM 未设鉴权，代理 URL 即凭证
+  qwen-27b:                        # 探针预注册的备选：最强可用开源 Qwen 通用模型（27-32B 级）
+    model_id: Qwen/Qwen3.8-27B
+    family: qwen
+    tier: local
+    access: verified               # 2026-11-20 准入实测通过（同上四项）
+    adapter: vllm_local
+    base_url: https://ayuis7a5mhtrp3-8000.proxy.runpod.net/v1
+    api_key: EMPTY
   glm-local:
     model_id: TBD                  # 冻结时确认 GLM 开源权重版本
     family: glm
