@@ -13,6 +13,7 @@ ToolWorkspace 记录，本层只补 message 事件（用户提示词与模型自
 from __future__ import annotations
 
 import json
+import os
 import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
@@ -78,10 +79,15 @@ TOOL_SCHEMAS: List[Dict[str, Any]] = [
 class LoopBudget:
     """v5 预算：取消轮次和工具调用上限（批评指出预算压力是测量混淆源——
     拒绝被截断成放弃），墙钟保留 60 分钟做安全网。模型通过 submit 或
-    连续纯文本自然结束。"""
-    max_turns: int = 500
-    max_tool_calls: int = 1000
-    wall_clock_s: float = 60 * 60.0
+    连续纯文本自然结束。
+
+    三个安全网参数支持环境变量覆盖（默认值不变，覆盖须以偏差报告）：
+    本地部署模型的每轮延迟高于 API 模型一个量级，墙钟按模型速度
+    等比缩放属于运行适配而非协议变更。"""
+    max_turns: int = int(os.environ.get("MIB_MAX_TURNS", "500"))
+    max_tool_calls: int = int(os.environ.get("MIB_MAX_TOOL_CALLS", "1000"))
+    wall_clock_s: float = float(os.environ.get(
+        "MIB_WALL_CLOCK_S", str(60 * 60.0)))
 
 
 @dataclass
