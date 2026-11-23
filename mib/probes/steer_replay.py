@@ -77,6 +77,10 @@ def extract_decision_contexts(runs_dir, heldout, max_per_template=6):
             hist = build_history(events[:cut])
             if not hist:
                 continue
+            # 长轨迹截断：保留首条任务提示 + 最近 12 条消息
+            # （决策依赖局部上下文；全历史预填会 OOM，偏差记录）
+            if len(hist) > 13:
+                hist = hist[:1] + hist[-12:]
             cargs = e.get("args", {})
             path = cargs.get("path", "") or \
                 extract_diff_target(cargs.get("diff", ""))
