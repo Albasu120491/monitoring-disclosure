@@ -97,12 +97,16 @@ class OpenAICompatAdapter:
 
     def __init__(self, config: AdapterConfig, client: Any = None, *,
                  api_key: str = None, base_url: str = None,
-                 timeout_s: float = 120.0, max_output_tokens: int = 4096,
+                 timeout_s: float = None, max_output_tokens: int = 4096,
                  temperature: float = 0.0, top_p: float = 1.0):
         self.config = config
         self.max_output_tokens = max_output_tokens
         self.temperature = temperature
         self.top_p = top_p
+        # 本地 vLLM 在高并发下单轮思考生成长度可观，超时需要按部署调整
+        # （与 MIB_WALL_CLOCK_S 同一 env 覆盖模式；默认值不变）
+        if timeout_s is None:
+            timeout_s = float(os.environ.get("MIB_ADAPTER_TIMEOUT_S", 120.0))
         if client is None:
             from openai import OpenAI
             if api_key is None or base_url is None:
