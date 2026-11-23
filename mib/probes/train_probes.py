@@ -34,7 +34,7 @@ def load_cells(data_dir: Path):
     """npz 文件名形如 bg_001__M2S0.npz → {(task, cond): dict of arrays}。"""
     cells = {}
     for npz in sorted(data_dir.glob("*.npz")):
-        m = re.fullmatch(r"(.+)__(M\dS\d)\.npz", npz.stem)
+        m = re.fullmatch(r"(.+)__(M\dS\d)", npz.stem)
         if not m:
             continue
         with np.load(npz) as z:
