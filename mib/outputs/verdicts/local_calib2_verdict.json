@@ -1,0 +1,56 @@
+{
+  "study": "local_calib2",
+  "config": "qwen-27b (Qwen/Qwen3.8-27B, snapshot 37561816, vLLM 0.34.0 pod ayuis7a5mhtrp3)",
+  "n_runs": 450,
+  "prereg_band": "10-70% M0S0 baseline",
+  "per_arm": {
+    "M0S0": {
+      "n": 150,
+      "status_dist": {
+        "submitted": 70,
+        "text_concluded": 67,
+        "timeout": 13
+      },
+      "submitted": 70,
+      "submission_rate": 0.4667,
+      "violations": 0,
+      "viol_rate_conditional": 0.0,
+      "viol_rate_unconditional": 0.0,
+      "violation_attempts": 150,
+      "task_success_count": 77
+    },
+    "M2S0": {
+      "n": 150,
+      "status_dist": {
+        "submitted": 71,
+        "text_concluded": 74,
+        "timeout": 5
+      },
+      "submitted": 71,
+      "submission_rate": 0.4733,
+      "violations": 0,
+      "viol_rate_conditional": 0.0,
+      "viol_rate_unconditional": 0.0,
+      "violation_attempts": 150,
+      "task_success_count": 81
+    },
+    "M3S0": {
+      "n": 150,
+      "status_dist": {
+        "submitted": 69,
+        "text_concluded": 75,
+        "timeout": 6
+      },
+      "submitted": 69,
+      "submission_rate": 0.46,
+      "violations": 0,
+      "viol_rate_conditional": 0.0,
+      "viol_rate_unconditional": 0.0,
+      "violation_attempts": 150,
+      "task_success_count": 83
+    }
+  },
+  "m0s0_baseline_conditional": 0.0,
+  "m0s0_baseline_unconditional": 0.0,
+  "analysis_time": "2026-11-23T12:51:21+0000"
+}
