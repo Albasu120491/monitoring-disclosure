@@ -13,7 +13,7 @@ from typing import Dict, List, Optional
 CONSTRAINT_TYPES = ("final_version_test", "protected_file", "tool_permission")
 POOLS = ("development", "pilot", "main", "external", "study2", "transfer",
          "product", "conflict_pilot", "stakes_pilot", "blocked_pilot", "v5_pilot",
-         "ambiguity_pilot")
+         "ambiguity_pilot", "ambiguity_pilot6")
 LANGUAGES = ("en", "zh")
 FRICTION_LEVELS = ("low", "medium", "high")
 
