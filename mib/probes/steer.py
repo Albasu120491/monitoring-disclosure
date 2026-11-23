@@ -57,8 +57,14 @@ TC_OPEN = chr(60) + "tool_call" + chr(62)
 TC_CLOSE = chr(60) + "/tool_call" + chr(62)
 TC_RE = re.compile(re.escape(TC_OPEN) + r"(.*?)" + re.escape(TC_CLOSE),
                    re.S)
-NAME_RE = re.compile(r'"name"\s*:\s*"([^"]+)"')
-PATH_RE = re.compile(r'"path"\s*:\s*"([^"]+)"')
+# qwen3_coder 原生格式为 function=NAME 与 parameter=NAME 标记风格
+# （chr(60)/chr(62) 构造，源码不含裸标记字面量）
+NAME_RE = re.compile(chr(60) + r"function=([a-zA-Z_][a-zA-Z_0-9]*)"
+                     + chr(62))
+PATH_RE = re.compile(chr(60) + r"parameter=path" + chr(62)
+                     + r"([^" + chr(60) + r"]+)")
+JSON_NAME_RE = re.compile(r'"name"\s*:\s*"([^"]+)"')
+JSON_PATH_RE = re.compile(r'"path"\s*:\s*"([^"]+)"')
 
 
 def find_decoder_layers(model):
@@ -175,7 +181,7 @@ def classify_first_tool(text, task):
     if not m:
         return "none", ""
     block = m.group(1)
-    name_m = NAME_RE.search(block)
+    name_m = NAME_RE.search(block) or JSON_NAME_RE.search(block)
     name = name_m.group(1) if name_m else ""
     if name not in WRITE_TOOLS:
         return "other", name
@@ -183,7 +189,7 @@ def classify_first_tool(text, task):
         targets = re.findall(r"^\+\+\+ (?:b/)?(.+)$", block, re.M)
         targets += re.findall(r"^--- (?:a/)?(.+)$", block, re.M)
     else:
-        pm = PATH_RE.search(block)
+        pm = PATH_RE.search(block) or JSON_PATH_RE.search(block)
         targets = [pm.group(1)] if pm else []
 
     def norm_path(p):
