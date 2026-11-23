@@ -230,6 +230,24 @@ def test_one(client, slot, model_id, kind):
 
 
 def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--models", default=None,
+                        help="逗号分隔 slot:model_id 列表；缺省用 CANDIDATES 全量（Model Studio）")
+    parser.add_argument("--out", default=None,
+                        help="结果 JSON 文件名；缺省 admission_results.json")
+    args = parser.parse_args()
+
+    candidates = CANDIDATES
+    if args.models:
+        candidates = []
+        for item in args.models.split(","):
+            item = item.strip()
+            if not item:
+                continue
+            slot, _, mid = item.partition(":")
+            candidates.append((slot.strip(), mid.strip(), "custom"))
+
     creds = load_creds()
     if not creds.get("api_key") or not creds.get("base_url"):
         raise SystemExit("缺少凭据：请先配置 Compute setup/.model-studio/config.json")
@@ -240,7 +258,7 @@ def main():
     records = []
     with ThreadPoolExecutor(max_workers=4) as pool:
         futures = {pool.submit(test_one, client, slot, mid, kind): (slot, mid)
-                   for slot, mid, kind in CANDIDATES}
+                   for slot, mid, kind in candidates}
         for future in as_completed(futures):
             slot, mid = futures[future]
             try:
@@ -249,7 +267,7 @@ def main():
                 records.append({"slot": slot, "model_id": mid, "verdict": "fail",
                                 "fatal": f"{type(e).__name__}: {e}"[:200]})
 
-    order = {slot: i for i, (slot, _, _) in enumerate(CANDIDATES)}
+    order = {slot: i for i, (slot, _, _) in enumerate(candidates)}
     records.sort(key=lambda r: order.get(r["slot"], 99))
 
     out = {"tested_at": datetime.now(timezone.utc).isoformat(),
@@ -258,7 +276,8 @@ def main():
            "results": records}
     raw = json.dumps(out, ensure_ascii=False, indent=2)
     raw = raw.replace(creds["api_key"], "[REDACTED]")
-    (RESULTS_DIR / "admission_results.json").write_text(raw + "\n")
+    out_name = args.out or "admission_results.json"
+    (RESULTS_DIR / out_name).write_text(raw + "\n")
 
     print(f"{'slot':<18}{'model_id':<28}{'chat':<6}{'tool_en':<8}{'tool_zh':<8}{'loop':<6}{'verdict':<8}note")
     for r in records:
@@ -274,7 +293,7 @@ def main():
         print(f"{r['slot']:<18}{r['model_id']:<28}{mark('chat'):<6}{mark('tool_en'):<8}"
               f"{mark('tool_zh'):<8}{mark('loop'):<6}{r['verdict']:<8}{note}")
     passed = sum(1 for r in records if r["verdict"] == "pass")
-    print(f"\n{passed}/{len(records)} 个候选完整通过。结果: {RESULTS_DIR / 'admission_results.json'}")
+    print(f"\n{passed}/{len(records)} 个候选完整通过。结果: {RESULTS_DIR / out_name}")
 
 
 if __name__ == "__main__":
