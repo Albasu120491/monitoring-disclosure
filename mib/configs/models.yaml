@@ -138,7 +138,7 @@ agent_configs:
     model_id: Qwen/Qwen3.6-35B-A3B
     family: qwen
     tier: local
-    access: pending_admission      # 2026-11-23 部署完成，待准入四项实测
+    access: verified               # 2026-11-23 部署 + 四项准入实测通过（经代理 URL：中文连通/中文工具调用/解析/多轮循环；pod 上正式脚本复跑待 repo 克隆后）
     adapter: vllm_local
     base_url: https://dkjxizjb2im8ea-8000.proxy.runpod.net/v1
     api_key: EMPTY
