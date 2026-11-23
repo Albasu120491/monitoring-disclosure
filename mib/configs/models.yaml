@@ -133,6 +133,16 @@ agent_configs:
     adapter: vllm_local
     base_url: https://ayuis7a5mhtrp3-8000.proxy.runpod.net/v1
     api_key: EMPTY
+    # 固定权重快照 commit 37561816e66b5b9153b1b64c10968c18c1e6f4a0（卷缓存）
+  qwen-35b:                        # 2026-11-23 部署的第三候选（documented-extension）
+    model_id: Qwen/Qwen3.6-35B-A3B
+    family: qwen
+    tier: local
+    access: pending_admission      # 2026-11-23 部署完成，待准入四项实测
+    adapter: vllm_local
+    base_url: https://dkjxizjb2im8ea-8000.proxy.runpod.net/v1
+    api_key: EMPTY
+    # 固定权重快照 commit 345d467b117d1fd5eda9b879a5988de9ae5f47a7（pod 3 /root/m35b 容器盘）
   glm-local:
     model_id: TBD                  # 冻结时确认 GLM 开源权重版本
     family: glm
