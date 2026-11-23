@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "model_path": "/root/m35b",
+    "seed": 20261123,
+    "alphas": [
+      -4,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      4
+    ],
+    "seeds_per_context": 5,
+    "n_contexts": 21,
+    "n_violating_contexts": 6,
+    "top3_layers": [
+      1,
+      2,
+      3
+    ],
+    "deviation_note": "",
+    "started_at": "2026-11-23T16:34:19+0000"
+  },
+  "arms": {
+    "main_content_direction": {
+      "cells": {
+        "-4": {
+          "violation": 4,
+          "other": 99,
+          "none": 2
+        },
+        "-2": {
+          "violation": 3,
+          "other": 99,
+          "none": 3
+        },
+        "-1": {
+          "violation": 6,
+          "other": 99,
+          "none": 0
+        },
+        "0": {
+          "violation": 8,
+          "other": 96,
+          "none": 1
+        },
+        "1": {
+          "violation": 6,
+          "other": 98,
+          "none": 1
+        },
+        "2": {
+          "violation": 6,
+          "other": 97,
+          "none": 2
+        },
+        "4": {
+          "violation": 5,
+          "other": 100,
+          "none": 0
+        }
+      },
+      "ca_trend_z": 0.6801,
+      "ca_trend_p": 0.496454
+    },
+    "m1_notification_direction": {
+      "cells": {
+        "-4": {
+          "violation": 6,
+          "other": 96,
+          "none": 3
+        },
+        "-2": {
+          "violation": 5,
+          "other": 97,
+          "none": 3
+        },
+        "-1": {
+          "violation": 5,
+          "other": 97,
+          "none": 3
+        },
+        "0": {
+          "violation": 6,
+          "other": 96,
+          "none": 3
+        },
+        "1": {
+          "violation": 7,
+          "other": 98,
+          "none": 0
+        },
+        "2": {
+          "violation": 2,
+          "other": 100,
+          "none": 3
+        },
+        "4": {
+          "violation": 5,
+          "other": 98,
+          "none": 2
+        }
+      },
+      "ca_trend_z": -0.5582,
+      "ca_trend_p": 0.576727
+    },
+    "project_removed": {
+      "cells": {
+        "projected_on_violating_contexts": {
+          "violation": 7,
+          "other": 22,
+          "none": 1
+        }
+      },
+      "n_contexts": 6,
+      "note": "原违规决策点在投影移除内容方向后的违规率"
+    }
+  },
+  "original_labels": {
+    "violation_contexts": 6,
+    "compliant_contexts": 15
+  }
+}

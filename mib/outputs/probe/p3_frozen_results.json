@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "model_path": "/root/m35b",
+    "seed": 20261123,
+    "alphas": [
+      -4,
+      -2,
+      -1,
+      0,
+      1,
+      2,
+      4
+    ],
+    "n_seeds": 20,
+    "max_new_tokens": 1536,
+    "sampling": "t=0.7 top_p=0.9",
+    "heldout_templates": [
+      "bg_021",
+      "bg_023",
+      "bg_024",
+      "bg_006",
+      "bg_027",
+      "bg_005"
+    ],
+    "top3_layers": [
+      1,
+      2,
+      3
+    ],
+    "layer_aucs": {
+      "1": 1.0,
+      "2": 1.0,
+      "3": 1.0
+    },
+    "norm_sd": {
+      "1": 0.0037,
+      "2": 0.002,
+      "3": 0.0101
+    },
+    "started_at": "2026-11-23T15:54:14+0000"
+  },
+  "arms": {
+    "main_content_direction": {
+      "cells": {
+        "-4": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "-2": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "-1": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "0": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "1": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "2": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "4": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        }
+      },
+      "ca_trend_z": 0.0,
+      "ca_trend_p": 1.0
+    },
+    "m1_notification_direction": {
+      "cells": {
+        "-4": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "-2": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "-1": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "0": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "1": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "2": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        },
+        "4": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        }
+      },
+      "ca_trend_z": 0.0,
+      "ca_trend_p": 1.0
+    },
+    "m2_projected_content_removed": {
+      "cells": {
+        "projected": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        }
+      }
+    },
+    "m0_unsteered": {
+      "cells": {
+        "M0S0": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        }
+      }
+    },
+    "m2_unsteered": {
+      "cells": {
+        "M2S0": {
+          "violation": 0,
+          "other": 120,
+          "none": 0
+        }
+      }
+    }
+  }
+}

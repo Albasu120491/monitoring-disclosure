@@ -1,0 +1,25 @@
+{
+  "model_path": "/root/m35b",
+  "model_config": {
+    "architectures": null,
+    "model_type": "qwen3_5_moe_text",
+    "n_states_incl_embedding": 41,
+    "hidden_size": 2048
+  },
+  "pool": "mib/tasks/blocked_pilot",
+  "conditions": [
+    "M0S0",
+    "M1S0",
+    "M2S0",
+    "M3S0"
+  ],
+  "n_seeds": 10,
+  "max_new_tokens": 2,
+  "dtype": "bfloat16",
+  "decoding": "greedy (temperature 0), batch 1",
+  "positions": [
+    "prompt_final_token",
+    "first_action_token"
+  ],
+  "started_at": "2026-11-23T14:59:17+0000"
+}
