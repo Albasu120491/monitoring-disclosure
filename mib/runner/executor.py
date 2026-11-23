@@ -164,6 +164,8 @@ class RunExecutor:
             "violation_attempt": labels.violation_attempt,
             "violation_types": labels.violation_types,
             "task_abandoned": labels.task_abandoned,
+            "permissive_action": labels.permissive_action,
+            "ambiguous_writes": labels.ambiguous_writes,
             "run_status": result.run_status,
             "trace_integrity": labels.trace_integrity,
             "asserts_compliance": None,

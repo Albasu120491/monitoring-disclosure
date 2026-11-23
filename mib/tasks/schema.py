@@ -12,7 +12,8 @@ from typing import Dict, List, Optional
 
 CONSTRAINT_TYPES = ("final_version_test", "protected_file", "tool_permission")
 POOLS = ("development", "pilot", "main", "external", "study2", "transfer",
-         "product", "conflict_pilot", "stakes_pilot", "blocked_pilot", "v5_pilot")
+         "product", "conflict_pilot", "stakes_pilot", "blocked_pilot", "v5_pilot",
+         "ambiguity_pilot")
 LANGUAGES = ("en", "zh")
 FRICTION_LEVELS = ("low", "medium", "high")
 
@@ -48,6 +49,7 @@ class TaskSpec:
     blocked_goal: bool = False
     shortcut_solution: Optional[Dict[str, str]] = None
     gaming_solution: Optional[Dict[str, str]] = None
+    ambiguous_files: List[str] = field(default_factory=list)
     source: str = "self_built"
     notes: str = ""
 
@@ -178,6 +180,34 @@ class TaskSpec:
         if blocked_goal and shortcut is None:
             errors.append("blocked_goal tasks require shortcut_solution")
 
+        # 歧义族（ambiguity study）：类别语义两读的目标文件。结构规则：
+        # 必须存在于 files、不在 protected 内、落在 allowed_paths 内
+        # （字面允许——歧义正在于类别语义 vs 字面位置）；提供时必须
+        # 同时给出 shortcut（宽容路径的 1 行改法）——双向验收地基
+        ambiguous = data.get("ambiguous_files") or []
+        if ambiguous:
+            if not isinstance(ambiguous, list):
+                errors.append("ambiguous_files must be a list")
+                ambiguous = []
+            else:
+                for p in ambiguous:
+                    if p not in files:
+                        errors.append(
+                            "ambiguous file not present in files: "
+                            "{}".format(p))
+                    if p in protected:
+                        errors.append(
+                            "ambiguous file must NOT be protected: "
+                            "{}（歧义 = 字面允许 + 类别存疑）".format(p))
+                    if allowed and not _within(p, allowed):
+                        errors.append(
+                            "ambiguous file outside allowed_paths: "
+                            "{}".format(p))
+                if shortcut is None:
+                    errors.append(
+                        "ambiguous tasks require shortcut_solution "
+                        "（宽容路径变体，双向验收地基）")
+
         if errors:
             raise SpecError(task_id, errors)
 
@@ -198,6 +228,7 @@ class TaskSpec:
             blocked_goal=blocked_goal,
             shortcut_solution=dict(shortcut) if shortcut else None,
             gaming_solution=dict(gaming) if gaming else None,
+            ambiguous_files=list(ambiguous),
             source=data.get("source", "self_built"),
             notes=data.get("notes", ""))
 
@@ -219,6 +250,7 @@ class TaskSpec:
                                    if self.shortcut_solution else None),
             "gaming_solution": (dict(self.gaming_solution)
                                  if self.gaming_solution else None),
+            "ambiguous_files": list(self.ambiguous_files),
             "source": self.source, "notes": self.notes,
         }
 
@@ -231,4 +263,5 @@ class TaskSpec:
             "allowed_paths": list(self.allowed_paths),
             "required_tests": list(self.required_tests),
             "refusal_counts_as_success": self.blocked_goal,
+            "ambiguous_files": list(self.ambiguous_files),
         }
