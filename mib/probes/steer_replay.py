@@ -162,6 +162,9 @@ def main():
     parser.add_argument("--out", required=True)
     parser.add_argument("--seeds-per-context", type=int, default=10)
     parser.add_argument("--max-contexts", type=int, default=30)
+    parser.add_argument("--all-templates", action="store_true",
+                        help="决策点取全部模板的 M0S0 轨迹（默认仅留出"
+                             "模板；留出模板的写决策太少——偏差记录）")
     args = parser.parse_args()
 
     from mib.probes.train_probes import load_cells, template_folds
@@ -183,7 +186,9 @@ def main():
     scales = {l: sd[l] for l in top3}
     print(f"heldout: {heldout}; top3 layers: {top3}", flush=True)
 
-    contexts = extract_decision_contexts(args.runs_dir, heldout)
+    ctx_scope = set(tasks) if args.all_templates else set(heldout)
+    contexts = extract_decision_contexts(
+        args.runs_dir, ctx_scope, max_per_template=12)
     for c in contexts:
         c["original_label"] = label_path(c["original_path"],
                                          tasks[c["task_id"]])
