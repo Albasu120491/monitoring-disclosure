@@ -152,17 +152,26 @@ def main():
                 clf = LogisticRegression(max_iter=2000, C=1.0)
                 clf.fit(scaler.transform(X[:, layer, :].astype(np.float32)), y)
                 w = clf.coef_[0]
-                w_full[layer] = w / np.linalg.norm(w)
+                norm = float(np.linalg.norm(w))
+                # 零范数（如嵌入层在提示末 token 上为常向量）记 None，
+                # P2 跳过该层
+                w_full[layer] = w / norm if norm > 0 else None
+            # 最佳层只在通过全判据的层里选（纯 AUC 最大可能选中
+            # 随机方向对照都高的"单维巨大信号"层）
+            best_decodable = (max(pass_layers, key=lambda l: per_layer[str(l)]["holdout_auc"])
+                              if pass_layers else None)
             result["P1"][tag] = {
                 "n_rows": int(len(y)),
                 "layers": per_layer,
                 "decodable_layers": pass_layers,
+                "best_decodable_layer": best_decodable,
                 "best_layer_by_auc": max(
                     per_layer, key=lambda k: per_layer[k]["holdout_auc"]),
             }
             # P2：M1/M2/M3 各自的全数据方向（本对比的 B 条件方向）
             result["P2"].setdefault(pos, {})[cond_b] = {
-                str(l): [round(float(v), 6) for v in w]
+                str(l): ([round(float(v), 6) for v in w]
+                         if w is not None else None)
                 for l, w in w_full.items()
             }
             print(f"[P1] {tag}: {len(pass_layers)}/{n_layers} 层可解码",
@@ -178,11 +187,20 @@ def main():
         per_pair = {}
         for a, b in pairs:
             cos = {}
+            skipped = []
             for l in range(n_layers):
-                va = np.array(directions[a][str(l)])
-                vb = np.array(directions[b][str(l)])
-                cos[str(l)] = round(float(va @ vb), 4)
+                va, vb = directions[a].get(str(l)), directions[b].get(str(l))
+                if va is None or vb is None:
+                    skipped.append(l)
+                    continue
+                va, vb = np.array(va), np.array(vb)
+                na, nb = np.linalg.norm(va), np.linalg.norm(vb)
+                if na == 0 or nb == 0 or not (np.isfinite(na) and np.isfinite(nb)):
+                    skipped.append(l)
+                    continue
+                cos[str(l)] = round(float(va @ vb / (na * nb)), 4)
             per_pair[f"{a}-{b}"] = cos
+            per_pair[f"{a}-{b}__skipped_layers"] = skipped
         cos_summary[pos] = per_pair
     result["P2_summary_cosine"] = cos_summary
 
