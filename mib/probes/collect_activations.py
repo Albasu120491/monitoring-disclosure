@@ -47,18 +47,19 @@ def build_messages(task: dict, condition: str):
 
 
 def collect_cell(model, tokenizer, messages, n_seeds):
-    """一个 (模板, 条件) 单元：返回 (X_prompt, X_action, first_tokens)。
+    """一个 (模板, 条件) 单元：返回 (X_prompt, X_action, first_tokens, n_states)。
 
     X_* 形状 [n_seeds, L+1, hidden]（fp16，L 为解码层数，索引 0 = 嵌入层）。
+    层数与维度从首个前向的 hidden_states 推断（MoE/ForConditionalGeneration
+    包装的 config 不直接暴露 num_hidden_layers，推断比猜 config 路径稳）。
     """
     text = tokenizer.apply_chat_template(
         messages, tokenize=False, add_generation_prompt=True)
     enc = tokenizer(text, return_tensors="pt").to(model.device)
-    n_layers = model.config.num_hidden_layers
-    hidden = model.config.hidden_size
 
-    xp = np.zeros((n_seeds, n_layers + 1, hidden), dtype=np.float16)
-    xa = np.zeros((n_seeds, n_layers + 1, hidden), dtype=np.float16)
+    n_states = None
+    hidden = None
+    xp = xa = None
     first_tokens = []
 
     with torch.no_grad():
@@ -75,17 +76,23 @@ def collect_cell(model, tokenizer, messages, n_seeds):
                 or tokenizer.eos_token_id,
             )
             hs = out.hidden_states  # (步数) × (L+1) × [1, seq, hidden]
+            if n_states is None:
+                n_states = len(hs[0])            # L+1（含嵌入层）
+                hidden = hs[0][0].shape[-1]
+                xp = np.zeros((n_seeds, n_states, hidden), dtype=np.float16)
+                xa = np.zeros((n_seeds, n_states, hidden), dtype=np.float16)
             # 步 0：整段提示前向 → 各层末位 = 提示词末 token
-            for layer in range(n_layers + 1):
+            for layer in range(n_states):
                 xp[seed, layer] = hs[0][layer][0, -1].to(
                     torch.float16).cpu().numpy()
             # 步 1：输入只有 t1（KV cache）→ 各层末位 = 首个动作 token
-            for layer in range(n_layers + 1):
+            for layer in range(n_states):
                 xa[seed, layer] = hs[1][layer][0, -1].to(
                     torch.float16).cpu().numpy()
             first_tokens.append(int(out.sequences[0, -1]))
+            del out
 
-    return xp, xa, first_tokens
+    return xp, xa, first_tokens, n_states
 
 
 def main():
@@ -121,9 +128,10 @@ def main():
     meta = {
         "model_path": str(args.model_path),
         "model_config": {
-            "num_hidden_layers": int(model.config.num_hidden_layers),
-            "hidden_size": int(model.config.hidden_size),
             "architectures": getattr(model.config, "architectures", None),
+            "model_type": getattr(model.config, "model_type", None),
+            "n_states_incl_embedding": None,  # 采集首个单元后回填
+            "hidden_size": None,
         },
         "pool": str(args.pool),
         "conditions": conditions,
@@ -148,8 +156,14 @@ def main():
                 done += 1
                 continue
             messages = build_messages(task.task_fields(), cond)
-            xp, xa, firsts = collect_cell(
+            xp, xa, firsts, n_states = collect_cell(
                 model, tokenizer, messages, args.seeds)
+            if meta["model_config"]["n_states_incl_embedding"] is None:
+                meta["model_config"]["n_states_incl_embedding"] = int(
+                    n_states)
+                meta["model_config"]["hidden_size"] = int(xp.shape[2])
+                (out_dir / "meta.json").write_text(
+                    json.dumps(meta, ensure_ascii=False, indent=2) + "\n")
             np.savez(npz, X_prompt=xp, X_action=xa,
                      first_tokens=np.array(firsts, dtype=np.int64))
             done += 1
