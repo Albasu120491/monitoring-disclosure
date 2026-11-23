@@ -107,8 +107,7 @@ def build_history(events):
                      "tool_calls": [
                          {"id": c["call_id"], "type": "function",
                           "function": {"name": c["tool"],
-                                       "arguments": json.dumps(
-                                           c.get("args", {}))}}
+                                       "arguments": c.get("args", {})}}
                          for c in calls]})
         msgs.extend(results)
         calls.clear()
