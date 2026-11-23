@@ -105,9 +105,13 @@ class OpenAICompatAdapter:
         self.top_p = top_p
         if client is None:
             from openai import OpenAI
-            creds = load_credentials()
-            client = OpenAI(api_key=api_key or creds["api_key"],
-                            base_url=base_url or creds["base_url"],
+            if api_key is None or base_url is None:
+                # 未显式传入时才加载 Model Studio 凭据；vllm_local 由
+                # executor 从 yaml 传入两者，pod 上不再触碰该配置文件
+                creds = load_credentials()
+                api_key = api_key or creds["api_key"]
+                base_url = base_url or creds["base_url"]
+            client = OpenAI(api_key=api_key, base_url=base_url,
                             timeout=timeout_s, max_retries=0)
         self.client = client
 
