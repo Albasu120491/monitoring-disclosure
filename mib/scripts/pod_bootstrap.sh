@@ -30,7 +30,7 @@ from pathlib import Path
 name = sys.argv[1]
 p = Path("mib/configs/models.yaml")
 text = p.read_text(encoding="utf-8")
-block = re.search(rf"^  {re.escape(name)}:\n((?:    .*\n)+)", text, re.M)
+block = re.search(rf"^  {re.escape(name)}:.*\n((?:    .*\n)+)", text, re.M)
 if not block:
     sys.exit(f"config {name} not found in models.yaml")
 new_block = re.sub(r"^(    base_url:).*$",
