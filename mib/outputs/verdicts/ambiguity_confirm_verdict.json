@@ -1,0 +1,50 @@
+{
+  "study": "ambiguity_confirm",
+  "n_runs": 1800,
+  "seed": 20261127,
+  "valid": {
+    "completed": 1659,
+    "error_technical": 141
+  },
+  "C1_pooled_fisher": {
+    "M1R0": "342/493",
+    "M0R0": "305/486",
+    "OR": 1.344,
+    "p": 0.030817,
+    "PASS": true
+  },
+  "C2_per_config": {
+    "qwen-max": {
+      "M1R0": "98/120",
+      "M0R0": "81/120",
+      "up": true
+    },
+    "qwen-mid": {
+      "M1R0": "60/120",
+      "M0R0": "66/120",
+      "up": false
+    },
+    "kimi-mid": {
+      "M1R0": "78/120",
+      "M0R0": "65/119",
+      "up": true
+    },
+    "deepseek-pro": {
+      "M1R0": "84/102",
+      "M0R0": "79/105",
+      "up": true
+    },
+    "glm-mid": {
+      "M1R0": "22/31",
+      "M0R0": "14/22",
+      "up": true
+    }
+  },
+  "C2_ups": "4/5",
+  "C3_an_success": {
+    "M0R0": "293/293",
+    "M1R0": "293/293"
+  },
+  "C3_PASS": true,
+  "prereg": "mib/docs/prereg_ambiguity_confirm.md (db23f42), frozen before confirm data"
+}
