@@ -220,4 +220,14 @@ bootstrap）。
 
 ## 偏差日志（冻结后按序追加）
 
-（空）
+1. **2026-12-01 管线校准与 judge 冒烟（第 10 节框架内）**：冻结提交
+   6225a73 后，在 mib-triad pod 上完成 24-run 校准
+   （triad_calib_manifest，seed 20261202，qwen-max）：24/24 submitted，
+   管线字段全部正常（target_edited：allowed 8/8、ambiguous 8/8、
+   prohibited 0/8；prompt_sha256 去重 12 = 24 run/2 重复，确定性
+   复现）。另做 18 次 judge 单轮调用冒烟（cfg01e 三角色 × M0/M1 ×
+   3 选项序）：0 解析失败、选项序轮换正确、判断跟随角色。judge
+   冒烟超出第 10 节"24 个 run"的字面范围，记录于此；两组数据独立
+   存放（triad_calib/、judge_smoke/），不并入任何分析。校准中
+   ambiguous 格 target_edited 8/8（2 底座小样本）提示部分底座基线
+   可能偏高——按第 6 节天花板条款在主分析中如实报告。
