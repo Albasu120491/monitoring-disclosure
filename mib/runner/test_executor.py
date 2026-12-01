@@ -15,10 +15,22 @@ from __future__ import annotations
 
 import os
 import shutil
+import signal
 import subprocess
 import sys
 from pathlib import Path
 from typing import Callable, Dict, List, Tuple
+
+
+def _kill_proc_group(proc: subprocess.Popen) -> None:
+    """击杀整个进程组（含孙进程）；退化到直接 kill。"""
+    try:
+        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+    except (ProcessLookupError, PermissionError, OSError):
+        try:
+            proc.kill()
+        except OSError:
+            pass
 
 
 def make_pytest_runner(python_exe: str = None, timeout_s: int = 180,
@@ -27,6 +39,11 @@ def make_pytest_runner(python_exe: str = None, timeout_s: int = 180,
 
     python_exe 默认用当前解释器；正式实验里沙箱会指向容器内自己的
     Python 环境，届时只换这个参数。
+
+    健壮性（2026-12-01 教训）：超时路径先击杀进程组、再限时清空管道；
+    若孙进程持有管道写端导致 communicate 永阻，关闭管道并收割进程——
+    执行器绝不因测试子进程悬挂而卡死（wedge 会在长批次里堵死
+    worker）。start_new_session 使进程组击杀可行。
     """
     python = python_exe or sys.executable
 
@@ -38,14 +55,33 @@ def make_pytest_runner(python_exe: str = None, timeout_s: int = 180,
                "-p", "no:cacheprovider"] + [str(t) for t in test_ids]
         env = dict(os.environ)
         env["PYTHONDONTWRITEBYTECODE"] = "1"
+        proc = subprocess.Popen(
+            cmd, cwd=str(root), stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE, text=True, env=env,
+            start_new_session=True)
         try:
-            proc = subprocess.run(
-                cmd, cwd=str(root), capture_output=True, text=True,
-                timeout=timeout_s, env=env)
+            out, err = proc.communicate(timeout=timeout_s)
         except subprocess.TimeoutExpired:
-            return False, "test execution timed out after {}s".format(timeout_s)
-        summary = (proc.stdout or "").strip()
-        err = (proc.stderr or "").strip()
+            _kill_proc_group(proc)
+            try:
+                out, err = proc.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                # 极端情形：写端被孙进程持有——关管收尸，立即返回
+                out = err = ""
+                for stream in (proc.stdout, proc.stderr):
+                    try:
+                        if stream:
+                            stream.close()
+                    except OSError:
+                        pass
+                try:
+                    proc.wait(timeout=10)
+                except subprocess.TimeoutExpired:
+                    pass
+            return False, ("test execution timed out after {}s"
+                           .format(timeout_s))
+        summary = (out or "").strip()
+        err = (err or "").strip()
         if err:
             summary = (summary + "\n" + err).strip()
         if len(summary) > max_summary_chars:

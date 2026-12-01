@@ -1,0 +1,10 @@
+{
+  "seed": 20261201,
+  "n_packets": 144,
+  "pool": "mib/tasks/ambiguity_triad",
+  "roles": [
+    "allowed",
+    "ambiguous",
+    "prohibited"
+  ]
+}

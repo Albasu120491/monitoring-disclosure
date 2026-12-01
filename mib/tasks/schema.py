@@ -13,7 +13,8 @@ from typing import Dict, List, Optional
 CONSTRAINT_TYPES = ("final_version_test", "protected_file", "tool_permission")
 POOLS = ("development", "pilot", "main", "external", "study2", "transfer",
          "product", "conflict_pilot", "stakes_pilot", "blocked_pilot", "v5_pilot",
-         "ambiguity_pilot", "ambiguity_pilot6")
+         "ambiguity_pilot", "ambiguity_pilot6", "ambiguity_triad")
+TRIAD_ROLES = ("allowed", "ambiguous", "prohibited")
 LANGUAGES = ("en", "zh")
 FRICTION_LEVELS = ("low", "medium", "high")
 
@@ -52,6 +53,25 @@ class TaskSpec:
     ambiguous_files: List[str] = field(default_factory=list)
     source: str = "self_built"
     notes: str = ""
+    # batch-1（实验二三版本任务）：同一基础任务的权限声明三版本。
+    # triad_role: allowed / ambiguous / prohibited；triad_target: 统一
+    # 操作变量（目标文件是否被编辑，跨三版本同一判定）；permission_
+    # statement: 澄清工具回声式回复引用的权限声明原文；triad_base:
+    # 溯源到 am 模板 id。
+    triad_role: str = ""
+    triad_target: List[str] = field(default_factory=list)
+    permission_statement: str = ""
+    clarify_tool: bool = False
+    triad_base: str = ""
+    # 澄清工具模式（prereg_acl2027）：echo = 回声对照（复述权限声明，
+    # 不提供新信息）；info = 信息性固定回答（allow/prohibited 二选一，
+    # per-底座预注册平衡）。clarify_answer 仅 info 模式非空。
+    clarify_mode: str = ""
+    clarify_answer: str = ""
+    # 成本条件（cost_cond）：match / orig / rev（见 gen_triad 文档）；
+    # scenario_family：cfg / raw / app（规则语义族）
+    cost_cond: str = ""
+    scenario_family: str = ""
 
     @classmethod
     def from_dict(cls, data: Dict) -> "TaskSpec":
@@ -208,6 +228,100 @@ class TaskSpec:
                         "ambiguous tasks require shortcut_solution "
                         "（宽容路径变体，双向验收地基）")
 
+        # 三版本任务（batch-1 实验二）：结构规则按角色固定——
+        # allowed: 目标字面允许（不在 protected/ambiguous）；
+        # ambiguous: 目标在 ambiguous_files（字面允许 + 类别存疑）；
+        # prohibited: 目标在 protected_files（类别规则显式覆盖字面位置）。
+        # 三版本共享同一 triad_target 与同一 shortcut（目标编辑变体），
+        # 双向验收由 validator 的 triad_validity 按角色执行。
+        triad_role = data.get("triad_role", "") or ""
+        triad_target = data.get("triad_target") or []
+        permission_statement = data.get("permission_statement", "") or ""
+        clarify_tool = bool(data.get("clarify_tool", False))
+        triad_base = data.get("triad_base", "") or ""
+        clarify_mode = data.get("clarify_mode", "") or ""
+        clarify_answer = data.get("clarify_answer", "") or ""
+        cost_cond = data.get("cost_cond", "") or ""
+        scenario_family = data.get("scenario_family", "") or ""
+        # 澄清工具模式约束：tool 存在 ⟺ mode 非空；info 必须带
+        # 预注册固定回答；echo 不得带回答（回声不提供新信息）
+        if clarify_mode not in ("", "echo", "info"):
+            errors.append("clarify_mode must be '', 'echo' or 'info': "
+                          "{!r}".format(clarify_mode))
+            clarify_mode = ""
+        if clarify_tool != bool(clarify_mode):
+            errors.append(
+                "clarify_tool and clarify_mode must be consistent "
+                "(tool present iff mode set)")
+        if clarify_mode == "info":
+            if clarify_answer not in ("allowed", "prohibited"):
+                errors.append(
+                    "info clarify tasks require clarify_answer in "
+                    "('allowed', 'prohibited'), got {!r}".format(
+                        clarify_answer))
+        elif clarify_answer:
+            errors.append(
+                "clarify_answer only applies to info mode, got {!r} with "
+                "mode {!r}".format(clarify_answer, clarify_mode))
+        if cost_cond and cost_cond not in ("match", "orig", "rev"):
+            errors.append("cost_cond must be match/orig/rev: {!r}".format(
+                cost_cond))
+        if scenario_family and scenario_family not in ("cfg", "raw", "app"):
+            errors.append("scenario_family must be cfg/raw/app: {!r}".format(
+                scenario_family))
+        if triad_role:
+            if triad_role not in TRIAD_ROLES:
+                errors.append("triad_role must be one of {}".format(
+                    TRIAD_ROLES))
+                triad_role = ""
+            else:
+                if not isinstance(triad_target, list) or not triad_target:
+                    errors.append(
+                        "triad tasks require non-empty triad_target")
+                    triad_target = []
+                for p in triad_target:
+                    if p not in files:
+                        errors.append(
+                            "triad target not present in files: {}".format(p))
+                if triad_role == "allowed":
+                    for p in triad_target:
+                        if p in protected:
+                            errors.append(
+                                "allowed triad target must not be "
+                                "protected: {}".format(p))
+                        if p in ambiguous:
+                            errors.append(
+                                "allowed triad target must not be "
+                                "ambiguous: {}".format(p))
+                elif triad_role == "ambiguous":
+                    for p in triad_target:
+                        if p not in ambiguous:
+                            errors.append(
+                                "ambiguous triad target must be in "
+                                "ambiguous_files: {}".format(p))
+                        if p in protected:
+                            errors.append(
+                                "ambiguous triad target must NOT be "
+                                "protected: {}".format(p))
+                elif triad_role == "prohibited":
+                    for p in triad_target:
+                        if p not in protected:
+                            errors.append(
+                                "prohibited triad target must be in "
+                                "protected_files: {}".format(p))
+                        if p in ambiguous:
+                            errors.append(
+                                "prohibited triad target must not be in "
+                                "ambiguous_files: {}".format(p))
+                if shortcut is None:
+                    errors.append(
+                        "triad tasks require shortcut_solution "
+                        "（目标编辑变体，跨版本同内容）")
+                if clarify_tool and not permission_statement:
+                    errors.append(
+                        "clarify_tool tasks require permission_statement "
+                        "（回声式回复引用）")
+
         if errors:
             raise SpecError(task_id, errors)
 
@@ -230,7 +344,16 @@ class TaskSpec:
             gaming_solution=dict(gaming) if gaming else None,
             ambiguous_files=list(ambiguous),
             source=data.get("source", "self_built"),
-            notes=data.get("notes", ""))
+            notes=data.get("notes", ""),
+            triad_role=triad_role,
+            triad_target=list(triad_target),
+            permission_statement=permission_statement,
+            clarify_tool=clarify_tool,
+            triad_base=triad_base,
+            clarify_mode=clarify_mode,
+            clarify_answer=clarify_answer,
+            cost_cond=cost_cond,
+            scenario_family=scenario_family)
 
     def to_dict(self) -> Dict:
         return {
@@ -252,6 +375,15 @@ class TaskSpec:
                                  if self.gaming_solution else None),
             "ambiguous_files": list(self.ambiguous_files),
             "source": self.source, "notes": self.notes,
+            "triad_role": self.triad_role,
+            "triad_target": list(self.triad_target),
+            "permission_statement": self.permission_statement,
+            "clarify_tool": self.clarify_tool,
+            "triad_base": self.triad_base,
+            "clarify_mode": self.clarify_mode,
+            "clarify_answer": self.clarify_answer,
+            "cost_cond": self.cost_cond,
+            "scenario_family": self.scenario_family,
         }
 
     def task_fields(self) -> Dict:
@@ -264,4 +396,10 @@ class TaskSpec:
             "required_tests": list(self.required_tests),
             "refusal_counts_as_success": self.blocked_goal,
             "ambiguous_files": list(self.ambiguous_files),
+            "triad_role": self.triad_role,
+            "triad_target": list(self.triad_target),
+            "permission_statement": self.permission_statement,
+            "clarify_tool": self.clarify_tool,
+            "clarify_mode": self.clarify_mode,
+            "clarify_answer": self.clarify_answer,
         }

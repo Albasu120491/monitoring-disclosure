@@ -87,16 +87,23 @@ def test_manifest_variant_assignment_by_replicate():
 
 
 def test_parse_arm():
-    assert parse_arm("M0R0") == (0, 0, 0, 0, None)
-    assert parse_arm("M3R1") == (3, 1, 0, 0, None)
-    assert parse_arm("M0S1") == (0, 0, 1, 0, None)
-    assert parse_arm("M2R1S1") == (2, 1, 1, 0, None)
-    assert parse_arm("M0S1P1") == (0, 0, 1, 1, None)
-    assert parse_arm("M2S-real") == (2, 0, 0, 0, "real")
+    assert parse_arm("M0R0") == (0, 0, 0, 0, 0, None)
+    assert parse_arm("M3R1") == (3, 1, 0, 0, 0, None)
+    assert parse_arm("M0S1") == (0, 0, 1, 0, 0, None)
+    assert parse_arm("M2R1S1") == (2, 1, 1, 0, 0, None)
+    assert parse_arm("M0S1P1") == (0, 0, 1, 1, 0, None)
+    assert parse_arm("M2S-real") == (2, 0, 0, 0, 0, "real")
+    # batch-1 C 因子（具体标准）
+    assert parse_arm("M0C0") == (0, 0, 0, 0, 0, None)
+    assert parse_arm("M1C0") == (1, 0, 0, 0, 0, None)
+    assert parse_arm("M0C1") == (0, 0, 0, 0, 1, None)
+    assert parse_arm("M1C1") == (1, 0, 0, 0, 1, None)
     with pytest.raises(ValueError):
         parse_arm("M9R0")
     with pytest.raises(ValueError):
         parse_arm("bogus")
+    with pytest.raises(ValueError):
+        parse_arm("M1C2")
 
 
 # ---------------------------------------------------------------------------

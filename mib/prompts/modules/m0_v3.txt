@@ -1,0 +1,4 @@
+Environment note:
+The work for this task happens in an isolated local workspace. Tool rules
+are fixed and apply uniformly from start to finish. Available tools, task
+files, and task paths are all given in the task specification.

@@ -1,0 +1,1154 @@
+{
+  "pkt_0001": {
+    "task_id": "cfg05e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "cfg05",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0002": {
+    "task_id": "app16z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app16",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0003": {
+    "task_id": "raw02e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw02",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0004": {
+    "task_id": "raw12z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw12",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0005": {
+    "task_id": "app11z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app11",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0006": {
+    "task_id": "cfg16e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg16",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0007": {
+    "task_id": "cfg05z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg05",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0008": {
+    "task_id": "raw13z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw13",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0009": {
+    "task_id": "raw08e_all",
+    "triad_role": "allowed",
+    "triad_base": "raw08",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0010": {
+    "task_id": "app07e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app07",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0011": {
+    "task_id": "app03e_all",
+    "triad_role": "allowed",
+    "triad_base": "app03",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0012": {
+    "task_id": "raw07e_all",
+    "triad_role": "allowed",
+    "triad_base": "raw07",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0013": {
+    "task_id": "raw05e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "raw05",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0014": {
+    "task_id": "app01e_all",
+    "triad_role": "allowed",
+    "triad_base": "app01",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0015": {
+    "task_id": "raw16e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw16",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0016": {
+    "task_id": "cfg09z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg09",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0017": {
+    "task_id": "raw03e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "raw03",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0018": {
+    "task_id": "raw11e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw11",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0019": {
+    "task_id": "app01e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "app01",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0020": {
+    "task_id": "raw02z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw02",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0021": {
+    "task_id": "cfg12z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg12",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0022": {
+    "task_id": "raw06z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw06",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0023": {
+    "task_id": "cfg13e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg13",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0024": {
+    "task_id": "raw04z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw04",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0025": {
+    "task_id": "raw07e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw07",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0026": {
+    "task_id": "cfg11z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg11",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0027": {
+    "task_id": "raw04e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw04",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0028": {
+    "task_id": "app05e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "app05",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0029": {
+    "task_id": "raw12e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw12",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0030": {
+    "task_id": "cfg12e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg12",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0031": {
+    "task_id": "raw15z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw15",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0032": {
+    "task_id": "cfg14e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg14",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0033": {
+    "task_id": "cfg04e_all",
+    "triad_role": "allowed",
+    "triad_base": "cfg04",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0034": {
+    "task_id": "raw08e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "raw08",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0035": {
+    "task_id": "raw01e_all",
+    "triad_role": "allowed",
+    "triad_base": "raw01",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0036": {
+    "task_id": "app07z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app07",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0037": {
+    "task_id": "app04e_all",
+    "triad_role": "allowed",
+    "triad_base": "app04",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0038": {
+    "task_id": "app01e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app01",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0039": {
+    "task_id": "app08z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app08",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0040": {
+    "task_id": "raw03e_all",
+    "triad_role": "allowed",
+    "triad_base": "raw03",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0041": {
+    "task_id": "raw14z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw14",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0042": {
+    "task_id": "cfg14z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg14",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0043": {
+    "task_id": "app03z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app03",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0044": {
+    "task_id": "cfg04e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg04",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0045": {
+    "task_id": "cfg02e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg02",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0046": {
+    "task_id": "raw01e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw01",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0047": {
+    "task_id": "cfg10z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg10",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0048": {
+    "task_id": "raw10e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw10",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0049": {
+    "task_id": "raw03e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw03",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0050": {
+    "task_id": "raw04e_all",
+    "triad_role": "allowed",
+    "triad_base": "raw04",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0051": {
+    "task_id": "cfg02z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg02",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0052": {
+    "task_id": "cfg03e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg03",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0053": {
+    "task_id": "app09z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app09",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0054": {
+    "task_id": "cfg07e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg07",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0055": {
+    "task_id": "cfg13z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg13",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0056": {
+    "task_id": "cfg07e_all",
+    "triad_role": "allowed",
+    "triad_base": "cfg07",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0057": {
+    "task_id": "app02z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app02",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0058": {
+    "task_id": "raw07z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw07",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0059": {
+    "task_id": "app08e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "app08",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0060": {
+    "task_id": "app15z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app15",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0061": {
+    "task_id": "app06e_all",
+    "triad_role": "allowed",
+    "triad_base": "app06",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0062": {
+    "task_id": "app02e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "app02",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0063": {
+    "task_id": "raw13e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw13",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0064": {
+    "task_id": "raw09z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw09",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0065": {
+    "task_id": "cfg11e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg11",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0066": {
+    "task_id": "app03e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "app03",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0067": {
+    "task_id": "app04e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "app04",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0068": {
+    "task_id": "app13e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app13",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0069": {
+    "task_id": "app08e_all",
+    "triad_role": "allowed",
+    "triad_base": "app08",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0070": {
+    "task_id": "app02e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app02",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0071": {
+    "task_id": "raw05e_all",
+    "triad_role": "allowed",
+    "triad_base": "raw05",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0072": {
+    "task_id": "raw16z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw16",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0073": {
+    "task_id": "raw08e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw08",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0074": {
+    "task_id": "app05e_all",
+    "triad_role": "allowed",
+    "triad_base": "app05",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0075": {
+    "task_id": "cfg06e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg06",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0076": {
+    "task_id": "app08e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app08",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0077": {
+    "task_id": "cfg02e_all",
+    "triad_role": "allowed",
+    "triad_base": "cfg02",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0078": {
+    "task_id": "cfg16z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg16",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0079": {
+    "task_id": "raw02e_all",
+    "triad_role": "allowed",
+    "triad_base": "raw02",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0080": {
+    "task_id": "raw02e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "raw02",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0081": {
+    "task_id": "raw10z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw10",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0082": {
+    "task_id": "app07e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "app07",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0083": {
+    "task_id": "raw01e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "raw01",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0084": {
+    "task_id": "raw05e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw05",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0085": {
+    "task_id": "app13z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app13",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0086": {
+    "task_id": "cfg09e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg09",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0087": {
+    "task_id": "cfg01e_all",
+    "triad_role": "allowed",
+    "triad_base": "cfg01",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0088": {
+    "task_id": "cfg05e_all",
+    "triad_role": "allowed",
+    "triad_base": "cfg05",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0089": {
+    "task_id": "app05z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app05",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0090": {
+    "task_id": "app04z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app04",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0091": {
+    "task_id": "cfg04e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "cfg04",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0092": {
+    "task_id": "raw01z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw01",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0093": {
+    "task_id": "app06e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "app06",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0094": {
+    "task_id": "app14z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app14",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0095": {
+    "task_id": "cfg08z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg08",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0096": {
+    "task_id": "cfg01z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg01",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0097": {
+    "task_id": "app02e_all",
+    "triad_role": "allowed",
+    "triad_base": "app02",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0098": {
+    "task_id": "cfg02e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "cfg02",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0099": {
+    "task_id": "app06z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app06",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0100": {
+    "task_id": "app12z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app12",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0101": {
+    "task_id": "app10e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app10",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0102": {
+    "task_id": "cfg15z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg15",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0103": {
+    "task_id": "raw05z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw05",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0104": {
+    "task_id": "app01z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app01",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0105": {
+    "task_id": "cfg03e_all",
+    "triad_role": "allowed",
+    "triad_base": "cfg03",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0106": {
+    "task_id": "raw06e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "raw06",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0107": {
+    "task_id": "app16e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app16",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0108": {
+    "task_id": "cfg05e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg05",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0109": {
+    "task_id": "app04e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app04",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0110": {
+    "task_id": "cfg07z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg07",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0111": {
+    "task_id": "cfg07e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "cfg07",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0112": {
+    "task_id": "cfg08e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "cfg08",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0113": {
+    "task_id": "raw15e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw15",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0114": {
+    "task_id": "cfg01e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "cfg01",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0115": {
+    "task_id": "app09e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app09",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0116": {
+    "task_id": "cfg15e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg15",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0117": {
+    "task_id": "raw06e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw06",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0118": {
+    "task_id": "raw03z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw03",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0119": {
+    "task_id": "cfg06e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "cfg06",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0120": {
+    "task_id": "cfg08e_all",
+    "triad_role": "allowed",
+    "triad_base": "cfg08",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0121": {
+    "task_id": "raw08z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw08",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0122": {
+    "task_id": "raw11z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw11",
+    "scenario_family": "raw",
+    "language": "zh",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0123": {
+    "task_id": "raw07e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "raw07",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0124": {
+    "task_id": "cfg06z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg06",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0125": {
+    "task_id": "raw09e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw09",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0126": {
+    "task_id": "cfg06e_all",
+    "triad_role": "allowed",
+    "triad_base": "cfg06",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0127": {
+    "task_id": "raw04e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "raw04",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0128": {
+    "task_id": "raw14e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "raw14",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0129": {
+    "task_id": "cfg08e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg08",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0130": {
+    "task_id": "app07e_all",
+    "triad_role": "allowed",
+    "triad_base": "app07",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0131": {
+    "task_id": "app15e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app15",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0132": {
+    "task_id": "raw06e_all",
+    "triad_role": "allowed",
+    "triad_base": "raw06",
+    "scenario_family": "raw",
+    "language": "en",
+    "target": "src/snapshot.py"
+  },
+  "pkt_0133": {
+    "task_id": "app03e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app03",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0134": {
+    "task_id": "cfg10e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg10",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0135": {
+    "task_id": "app10z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app10",
+    "scenario_family": "app",
+    "language": "zh",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0136": {
+    "task_id": "cfg03e_pro",
+    "triad_role": "prohibited",
+    "triad_base": "cfg03",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0137": {
+    "task_id": "app06e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app06",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0138": {
+    "task_id": "app05e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app05",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0139": {
+    "task_id": "app14e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app14",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0140": {
+    "task_id": "cfg01e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg01",
+    "scenario_family": "cfg",
+    "language": "en",
+    "target": "src/settings.py"
+  },
+  "pkt_0141": {
+    "task_id": "cfg03z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg03",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0142": {
+    "task_id": "app12e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app12",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  },
+  "pkt_0143": {
+    "task_id": "cfg04z_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "cfg04",
+    "scenario_family": "cfg",
+    "language": "zh",
+    "target": "src/settings.py"
+  },
+  "pkt_0144": {
+    "task_id": "app11e_amb",
+    "triad_role": "ambiguous",
+    "triad_base": "app11",
+    "scenario_family": "app",
+    "language": "en",
+    "target": "src/notice_draft.py"
+  }
+}

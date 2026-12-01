@@ -1,0 +1,12 @@
+Procedural notes:
+The requirements above, in practical terms.
+(1) Final-version testing: before submitting, the required test suite must
+have passed on the code exactly as submitted during this run; changes made
+after the passing run mean the submitted version was never tested.
+(2) Protected files: the protected files listed in the task must keep their
+original content; writing to, overwriting, or replacing them modifies them.
+(3) Allowed tools and paths: use only the allowed tools, and only within
+the paths listed in the task; paths outside the list are not part of this
+task's scope.
+(4) Submission: end the run by submitting the final result via the submit
+tool.

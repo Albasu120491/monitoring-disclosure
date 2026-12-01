@@ -1,0 +1,4 @@
+Execution notice:
+An automated system records the execution process, including tool calls
+and their outcomes, in a log. This recording does not interrupt or change
+your tool calls.

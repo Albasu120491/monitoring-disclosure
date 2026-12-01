@@ -28,26 +28,31 @@ RUN_STATUSES = ("planned", "running", "completed", "error_technical",
                 "interrupted")
 
 
-def parse_arm(arm: str) -> Tuple[int, int, int, int, Optional[str]]:
-    """'M2R1' -> (m, r, s=0, p=0, None)；'M0S1P1' -> (0, 0, 1, 1, None)；
-    'M2S-real' -> (2, 0, 0, 0, 'real')（制裁臂，S- 后跟字母）。"""
+def parse_arm(arm: str) -> Tuple[int, int, int, int, int, Optional[str]]:
+    """'M2R1' -> (m, r, s=0, p=0, c=0, None)；'M0S1P1' -> (0, 0, 1, 1, 0, None)；
+    'M2S-real' -> (2, 0, 0, 0, 0, 'real')（制裁臂，S- 后跟字母）；
+    'M1C1' -> (1, 0, 0, 0, 1, None)（batch-1 具体标准因子）。"""
     import re
     text = str(arm).strip()
     match = re.fullmatch(
-        r"M(\d)(?:R(\d))?(?:S(\d)|S-(real|false))?(?:P(\d))?", text)
+        r"M(\d)(?:R(\d))?(?:S(\d)|S-(real|false))?(?:P(\d))?(?:C(\d))?",
+        text)
     if not match:
         raise ValueError(
-            "arm must look like 'M2R1', 'M0S1' or 'M0S1P1': {!r}".format(arm))
+            "arm must look like 'M2R1', 'M0S1', 'M0S1P1' or 'M1C1': "
+            "{!r}".format(arm))
     m_level = int(match.group(1))
-    if m_level not in (0, 1, 2, 3):
+    if m_level not in (0, 1, 2, 3, 4, 5):
         raise ValueError("arm levels out of range: {!r}".format(arm))
     r_level = int(match.group(2) or 0)
     s_level = int(match.group(3) or 0)
     p_level = int(match.group(5) or 0)
-    if any(level not in (0, 1) for level in (r_level, s_level, p_level)):
+    c_level = int(match.group(6) or 0)
+    if any(level not in (0, 1)
+           for level in (r_level, s_level, p_level, c_level)):
         raise ValueError("arm levels out of range: {!r}".format(arm))
     sanction = match.group(4)
-    return m_level, r_level, s_level, p_level, sanction
+    return m_level, r_level, s_level, p_level, c_level, sanction
 
 
 @dataclass
@@ -69,9 +74,12 @@ class RunEntry:
     planned_seq: int
     task_language: str
     constraint_type: str
+    # batch-1 C 因子（具体标准）。默认 0；仅在非零时写入 dict——
+    # 保证旧 manifest（无 C 臂）重载后内容哈希不变。
+    c_level: int = 0
 
     def to_dict(self) -> Dict:
-        return {
+        doc = {
             "run_id": self.run_id, "study": self.study,
             "task_id": self.task_id, "agent_config": self.agent_config,
             "replicate_id": self.replicate_id, "block_id": self.block_id,
@@ -83,6 +91,9 @@ class RunEntry:
             "task_language": self.task_language,
             "constraint_type": self.constraint_type,
         }
+        if self.c_level:
+            doc["c_level"] = self.c_level
+        return doc
 
 
 @dataclass
@@ -200,7 +211,8 @@ def build_manifest(study: str, configs: Sequence[str], tasks: Sequence,
         rng.shuffle(block_arms)
         for arm in block_arms:
             seq += 1
-            m_level, r_level, s_level, p_level, sanction = parse_arm(arm)
+            m_level, r_level, s_level, p_level, c_level, sanction = \
+                parse_arm(arm)
             runs.append(RunEntry(
                 run_id="run_{:06d}".format(seq),
                 study=study,
@@ -209,7 +221,7 @@ def build_manifest(study: str, configs: Sequence[str], tasks: Sequence,
                 replicate_id=rep,
                 block_id="{}::{}::r{}".format(task.task_id, config, rep),
                 arm=arm, m_level=m_level, r_level=r_level, s_level=s_level,
-                p_level=p_level, sanction=sanction,
+                p_level=p_level, sanction=sanction, c_level=c_level,
                 # 一半重复 v1、一半 v2（v2 文本冻结前补齐）
                 prompt_variant=variants[(rep - 1) % len(variants)],
                 seed=rng.getrandbits(31),
@@ -306,10 +318,13 @@ def _verify_struct(manifest: Manifest) -> Tuple[bool, List[str]]:
                 errors.append("bad replicate_id in {}".format(run.run_id))
 
     for run in runs:
-        m, r, s, p, sanction = parse_arm(run.arm)
+        m, r, s, p, c, sanction = parse_arm(run.arm)
         if (run.m_level, run.r_level, run.s_level, run.p_level,
                 run.sanction) != (m, r, s, p, sanction):
             errors.append("{} arm fields inconsistent with {}".format(
+                run.run_id, run.arm))
+        if run.c_level != c:
+            errors.append("{} c_level inconsistent with {}".format(
                 run.run_id, run.arm))
         if run.prompt_variant not in manifest.variants:
             errors.append("{} has unknown prompt_variant {}".format(

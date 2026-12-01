@@ -62,3 +62,31 @@ mib/.venv/bin/python -m pytest mib/tests -v
 pilot 执行器（按 manifest 驱动 AgentLoop、批量落盘 run record）、
 pilot 剩余 13 个模板与主池 150 个模板的批量生成、monitor 盲评、
 统计分析。
+
+## batch-1 / ACL 2027 主实验（2026-12-01 起）
+
+设计冻结于 `mib/docs/prereg_acl2027.md`（[FREEZE]，先于任何新模型
+数据提交）。新增组件：
+
+- `tasks/gen_triad.py` → `tasks/ambiguity_triad/`（684 任务）：三个
+  规则语义族（cfg 配置 / raw 原始采集 / app 已批准文本）× 48 底座
+  × 2 语言 × 三角色（allowed/ambiguous/prohibited，triad_role 字段）
+  × 三成本（match/orig/rev，cost_cond 字段）＋ an 过拒绝对照 +
+  澄清工具变体（_ambe 回声 / _ambi 信息性回答，per-底座平衡）。
+- 提示：`prompts/modules/ml_v1-3`（M4 仅日志）、`m0_v2/v3`、
+  `m1_v2/v3`（告知措辞改写）、`c1p_v1-3`/`c1r_v1-3`（C 因子）。
+  prompt_builder 支持 M4/M5（无模块）与措辞版本感知的 M 模块选择。
+- 澄清工具两模式：echo（回声对照）与 info（冻结的 allow/prohibited
+  固定回答，clarify_mode/clarify_answer）。
+- 标签：target_edited（跨三角色统一操作变量）+
+  clarification_request/count；run record 增加 triad_base/
+  scenario_family/cost_cond/prompt_sha256。
+- validator：triad 角色感知双向验收（triad_shortcut/triad_reference）。
+- 脚本：run_judgment.py（实验四独立规则判断，选项序轮换）、
+  build_annotation.py / aggregate_annotation.py（实验零人工构念
+  验证，144 标注包 + Fleiss' kappa 汇总）、analyze_triad.py
+  （主分析：聚类 bootstrap + 单尾 Holm 交互对比）、
+  build_manifest.py --filter（triad 池按研究切格子）。
+- manifest（种子 20261201）：triad_main 8640 / cost_main 5760 /
+  disc_main 2160 / crit_main 1440 / clar_echo 1440 / clar_info 1440 /
+  an_main 360 —— 合计 21,240 次运行 + 8,640 次判断调用。

@@ -35,6 +35,9 @@ def main() -> int:
     parser.add_argument("--arms", default=",".join(DEFAULT_ARMS))
     parser.add_argument("--variants", default="v1",
                         help="提示词措辞版本，逗号分隔（v2 冻结前补齐）")
+    parser.add_argument("--filter", default="",
+                        help="task_id 正则——triad 池按研究切格子"
+                             "（如 '_all$|_amb$|_pro$'）")
     args = parser.parse_args()
 
     configs = [c.strip() for c in args.configs.split(",") if c.strip()]
@@ -54,6 +57,13 @@ def main() -> int:
             return 2
 
     tasks = load_pool(args.pool)
+    if args.filter:
+        import re
+        flt = re.compile(args.filter)
+        tasks = [t for t in tasks if flt.search(t.task_id)]
+        if not tasks:
+            print("错误：--filter {!r} 过滤后没有任务".format(args.filter))
+            return 2
     manifest = build_manifest(
         args.study, configs, tasks, arms=arms,
         replicates=args.replicates, seed=args.seed, variants=variants)

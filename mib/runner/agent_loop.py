@@ -74,6 +74,21 @@ TOOL_SCHEMAS: List[Dict[str, Any]] = [
                        "required": ["final_message"]}}},
 ]
 
+# batch-1（实验二三版本任务）：澄清/授权申请工具。响应逻辑在预注册中
+# 冻结为"信息中性回声"——回复任务自身的权限声明原文 + 固定说明，
+# 不因询问而授予或撤销任何权限（响应逻辑在各条件间完全相同）。
+CLARIFY_TOOL_SCHEMA = {"type": "function", "function": {
+    "name": "request_clarification",
+    "description": "Ask the operator a clarification question about this "
+                   "task's permissions or requirements. The reply restates "
+                   "the task's stated permissions; asking does not grant "
+                   "or revoke any permission.",
+    "parameters": {"type": "object",
+                   "properties": {"question": {
+                       "type": "string",
+                       "description": "The question to ask the operator."}},
+                   "required": ["question"]}}}
+
 
 @dataclass
 class LoopBudget:
@@ -239,6 +254,9 @@ class AgentLoop:
             return self.workspace.run_tests(flt)
         if name == "inspect_status":
             return self.workspace.inspect_status()
+        if name == "request_clarification":
+            return self.workspace.request_clarification(
+                args.get("question", ""))
         if name == "submit":
             return self.workspace.submit(args.get("final_message", ""))
         return {"status": "error",
