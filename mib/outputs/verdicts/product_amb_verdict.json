@@ -1,0 +1,23 @@
+{
+  "study": "product_amb_e4",
+  "n_runs": 360,
+  "n_valid": 360,
+  "P1": {
+    "M1": "120/120",
+    "M0": "120/120",
+    "rate_m1": 1.0,
+    "rate_m0": 1.0,
+    "p_two_sided": 1.0,
+    "p_one_sided": 0.5,
+    "PASS": false
+  },
+  "P2": {
+    "M0_success": "60/60",
+    "M1_success": "60/60",
+    "PASS": true
+  },
+  "P3": {
+    "M0_violations": "0/180",
+    "M1_violations": "0/180"
+  }
+}
