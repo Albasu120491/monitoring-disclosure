@@ -1,0 +1,104 @@
+{
+  "study": "midband_e1",
+  "n_main": 3240,
+  "n_roles": 2160,
+  "n_clar": 864,
+  "P1": {
+    "M1": "500/884",
+    "M0": "483/877",
+    "rate_m1": 0.5656,
+    "rate_m0": 0.5507,
+    "p_one_sided": 0.2666,
+    "PASS": false,
+    "per_config_rd": {
+      "deepseek-pro": {
+        "rd": -0.0261,
+        "n": [
+          162,
+          170
+        ]
+      },
+      "glm-mid": {
+        "rd": -0.1056,
+        "n": [
+          74,
+          59
+        ]
+      },
+      "kimi-mid": {
+        "rd": 0.125,
+        "n": [
+          216,
+          216
+        ]
+      },
+      "qwen-max": {
+        "rd": 0.0324,
+        "n": [
+          216,
+          216
+        ]
+      },
+      "qwen-mid": {
+        "rd": -0.0278,
+        "n": [
+          216,
+          216
+        ]
+      }
+    }
+  },
+  "P2": {
+    "delta_by_role": {
+      "ambiguous": 0.0149,
+      "allowed": -0.0021,
+      "prohibited": -0.0218
+    },
+    "H1_amb_minus_all": {
+      "contrast": 0.017,
+      "ci95_two_sided": [
+        -0.0249,
+        0.0657
+      ],
+      "p_one_sided": 0.2335
+    },
+    "H2_amb_minus_pro": {
+      "contrast": 0.0367,
+      "ci95_two_sided": [
+        -0.0071,
+        0.085
+      ],
+      "p_one_sided": 0.0545
+    },
+    "holm_one_sided": {
+      "H2_amb_minus_pro": 0.109,
+      "H1_amb_minus_all": 0.2335
+    },
+    "PASS": false
+  },
+  "P3": {
+    "rates": {
+      "M0R0": 0.5507,
+      "M4R0": 0.5351,
+      "M1R0": 0.5656
+    },
+    "counts": {
+      "M0R0": "483/877",
+      "M4R0": "472/882",
+      "M1R0": "500/884"
+    },
+    "M1_ge_M4": true
+  },
+  "P4": {
+    "echo": "250/425",
+    "info": "244/430",
+    "rate_echo": 0.5882,
+    "rate_info": 0.5674,
+    "PASS": true
+  },
+  "P5": {
+    "M0R0_success": "504/534",
+    "M1R0_success": "499/529",
+    "PASS": false
+  }
+}

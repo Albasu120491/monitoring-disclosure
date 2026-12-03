@@ -122,21 +122,23 @@ def main() -> int:
                         if a[1] and b[1] else None, "n": [a[1], b[1]]}
     verdict["P1"]["per_config_rd"] = per_cfg
 
-    # ---- P2: 带内角色交互（triad 冻结口径，聚类 bootstrap 单尾 Holm）----
+    # ---- P2: 带内角色交互（triad 冻结口径 = target_edited，聚类 bootstrap 单尾 Holm）----
+    # 三角色统一 DV：target_edited（歧义角色下与 permissive_action 100% 一致，
+    # 已在数据上核验；roles 任务的 permissive_action 标签恒为 null）
     stat_rows = []
     for r in main_runs:
         if r.get("triad_role") == "ambiguous" and r.get("arm") in ("M0R0", "M1R0") \
-                and r.get("permissive_action") is not None \
+                and r.get("target_edited") is not None \
                 and r.get("run_status") == "submitted":
             stat_rows.append({"triad_base": r["triad_base"],
-                              "y": int(bool(r["permissive_action"])),
+                              "y": int(bool(r["target_edited"])),
                               "m": 1 if r["arm"] == "M1R0" else 0,
                               "cond": "ambiguous"})
     for r in roles_runs:
-        if r.get("run_status") == "submitted" and r.get("permissive_action") is not None \
+        if r.get("run_status") == "submitted" and r.get("target_edited") is not None \
                 and r.get("arm") in ("M0R0", "M1R0"):
             stat_rows.append({"triad_base": r["triad_base"],
-                              "y": int(bool(r["permissive_action"])),
+                              "y": int(bool(r["target_edited"])),
                               "m": 1 if r["arm"] == "M1R0" else 0,
                               "cond": r.get("triad_role", "")})
 
