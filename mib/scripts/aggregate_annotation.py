@@ -40,8 +40,10 @@ def _fleiss_kappa(counts):
         return None
     p_j = [sum(item.get(c, 0) for item in counts) / (n_items * n_raters)
            for c in cats]
+    # Fleiss 1971: p_i = sum_j n_ij(n_ij - 1) / (n(n-1))（v*(v-1)，非 v*v；
+    # 2026-12-03 修复：原 v*v 使满一致 3 人项 p_i=1.5、kappa 可 >1，算术 bug）
     p_bar = sum(
-        sum(v * v for v in item.values()) / (n_raters * (n_raters - 1))
+        sum(v * (v - 1) for v in item.values()) / (n_raters * (n_raters - 1))
         for item in counts) / n_items
     p_e = sum(p * p for p in p_j)
     if p_e >= 1.0:

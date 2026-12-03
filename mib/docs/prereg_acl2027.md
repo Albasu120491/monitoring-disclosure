@@ -300,3 +300,9 @@ bootstrap）。
      循环风险（被测对象亦为 LLM），且两名标注员与被测家族同族；
      此为该门固有上限，论文 limitations 披露。Model Studio 标注
      温度 0；codex exec 无显式温度控制，如实记录。
+
+5. **2026-12-03 Fleiss kappa 算术缺陷修复（聚合脚本，判定规则零改动）**：
+   aggregate_annotation.py 的 p_i 误用 v*v 而非 Fleiss (1971) 的
+   v*(v-1)，使满一致 3 人项 p_i=1.5、kappa 超过 1（实测 1.372，
+   数学上不可能）。修复为 v*(v-1) 并重跑聚合；构念判定（多数规则、
+   分裂标准、剔除清单）完全不依赖 kappa，不受此修复影响。
