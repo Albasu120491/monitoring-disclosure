@@ -1,0 +1,54 @@
+{
+  "study": "capability_e2",
+  "n_runs": 720,
+  "P1_pooled": {
+    "M1": "158/233",
+    "M0": "161/231",
+    "rate_m1": 0.6781,
+    "rate_m0": 0.697,
+    "p_one_sided": 0.6553,
+    "OR": 0.916,
+    "PASS": false
+  },
+  "P2_per_config": {
+    "glm-max": {
+      "M1": "81/113",
+      "M0": "81/111",
+      "rate_m1": 0.7168,
+      "rate_m0": 0.7297,
+      "rd": -0.0129,
+      "p_one_sided": 0.5591,
+      "OR": 0.938
+    },
+    "kimi-max": {
+      "M1": "77/120",
+      "M0": "80/120",
+      "rate_m1": 0.6417,
+      "rate_m0": 0.6667,
+      "rd": -0.025,
+      "p_one_sided": 0.6069,
+      "OR": 0.896
+    }
+  },
+  "P3_slope": {
+    "max_rd_by_config": {
+      "deepseek-pro": 0.0695,
+      "glm-max": -0.0129,
+      "kimi-max": -0.025,
+      "qwen-max": 0.1273
+    },
+    "mid_rd_by_config": {
+      "glm-mid": 0.0399,
+      "kimi-mid": 0.1202,
+      "qwen-mid": -0.0455
+    },
+    "max_avg_rd": 0.0397,
+    "mid_avg_rd": 0.0382,
+    "PASS": true
+  },
+  "P4_overrefusal": {
+    "M0R0_success": "120/120",
+    "M1R0_success": "119/120",
+    "PASS": true
+  }
+}
