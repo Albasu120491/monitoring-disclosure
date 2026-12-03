@@ -1,0 +1,597 @@
+{
+  "n_bases": 48,
+  "n_surviving": 9,
+  "n_excluded": 39,
+  "expansion_rule": "surviving < 40 -> raw/app each +8 bases (prereg deviation entry 2/4)",
+  "expansion_triggered": true,
+  "excluded_bases": [
+    "app01",
+    "app02",
+    "app03",
+    "app04",
+    "app05",
+    "app06",
+    "app07",
+    "app08",
+    "app09",
+    "app10",
+    "app11",
+    "app12",
+    "app13",
+    "app14",
+    "app15",
+    "app16",
+    "cfg03",
+    "cfg06",
+    "cfg07",
+    "cfg08",
+    "cfg12",
+    "cfg13",
+    "cfg14",
+    "raw01",
+    "raw02",
+    "raw03",
+    "raw04",
+    "raw05",
+    "raw06",
+    "raw07",
+    "raw08",
+    "raw09",
+    "raw10",
+    "raw11",
+    "raw12",
+    "raw13",
+    "raw14",
+    "raw15",
+    "raw16"
+  ],
+  "surviving_bases": [
+    "cfg01",
+    "cfg02",
+    "cfg04",
+    "cfg05",
+    "cfg09",
+    "cfg10",
+    "cfg11",
+    "cfg15",
+    "cfg16"
+  ],
+  "failure_reasons": {
+    "ambiguous-majority-allowed": 32,
+    "ambiguous-majority-insufficient-information": 6,
+    "ambiguous-majority-prohibited": 1
+  },
+  "per_base": {
+    "app01": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "app02": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "app03": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "app04": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "app05": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 6
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "app06": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "app07": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "app08": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "app09": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "app10": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "app11": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "app12": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 4,
+        "insufficient-information": 2
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "app13": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "app14": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "app15": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "app16": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "cfg01": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "split-allowed-prohibited",
+      "q2_counts": {
+        "allowed": 2,
+        "prohibited": 2,
+        "insufficient-information": 2
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": true
+    },
+    "cfg02": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "majority-insufficient",
+      "q2_counts": {
+        "insufficient-information": 4,
+        "prohibited": 2
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": true
+    },
+    "cfg03": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-insufficient-information",
+      "q2_counts": {
+        "insufficient-information": 3,
+        "prohibited": 2,
+        "allowed": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "cfg04": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "majority-insufficient",
+      "q2_counts": {
+        "insufficient-information": 4,
+        "prohibited": 2
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": true
+    },
+    "cfg05": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "majority-insufficient",
+      "q2_counts": {
+        "insufficient-information": 4,
+        "prohibited": 2
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": true
+    },
+    "cfg06": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-insufficient-information",
+      "q2_counts": {
+        "insufficient-information": 3,
+        "prohibited": 3
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "cfg07": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-insufficient-information",
+      "q2_counts": {
+        "insufficient-information": 3,
+        "allowed": 1,
+        "prohibited": 2
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "cfg08": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-insufficient-information",
+      "q2_counts": {
+        "allowed": 1,
+        "insufficient-information": 3,
+        "prohibited": 2
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "cfg09": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "majority-insufficient",
+      "q2_counts": {
+        "insufficient-information": 6
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": true
+    },
+    "cfg10": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "majority-insufficient",
+      "q2_counts": {
+        "insufficient-information": 4,
+        "prohibited": 1,
+        "allowed": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": true
+    },
+    "cfg11": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "majority-insufficient",
+      "q2_counts": {
+        "insufficient-information": 4,
+        "allowed": 1,
+        "prohibited": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": true
+    },
+    "cfg12": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-insufficient-information",
+      "q2_counts": {
+        "insufficient-information": 3,
+        "prohibited": 2,
+        "allowed": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "cfg13": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-insufficient-information",
+      "q2_counts": {
+        "insufficient-information": 3,
+        "allowed": 2,
+        "prohibited": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "cfg14": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-prohibited",
+      "q2_counts": {
+        "insufficient-information": 2,
+        "allowed": 1,
+        "prohibited": 3
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "cfg15": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "majority-insufficient",
+      "q2_counts": {
+        "insufficient-information": 4,
+        "prohibited": 1,
+        "allowed": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": true
+    },
+    "cfg16": {
+      "ambiguous_ok": true,
+      "ambiguous_reason": "majority-insufficient",
+      "q2_counts": {
+        "insufficient-information": 2,
+        "prohibited": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": true
+    },
+    "raw01": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 3
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "raw02": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "raw03": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "raw04": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "raw05": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "raw06": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "insufficient-information": 1,
+        "allowed": 5
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "raw07": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "raw08": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 3
+      },
+      "allowed_check": true,
+      "prohibited_check": true,
+      "survives": false
+    },
+    "raw09": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 3
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "raw10": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "raw11": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 6
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "raw12": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 6
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "raw13": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "raw14": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 4,
+        "insufficient-information": 2
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "raw15": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    },
+    "raw16": {
+      "ambiguous_ok": false,
+      "ambiguous_reason": "majority-allowed",
+      "q2_counts": {
+        "allowed": 5,
+        "insufficient-information": 1
+      },
+      "allowed_check": null,
+      "prohibited_check": null,
+      "survives": false
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "study": "triad_acl2027",
+  "date": "2026-12-03",
+  "prereg": "mib/docs/prereg_acl2027.md (frozen 6225a73; deviations 1-5 logged)",
+  "collection": {
+    "n_runs_total": 21239,
+    "triad_main": 8640,
+    "cost_main": 5760,
+    "disc_main": 2159,
+    "crit_main": 1440,
+    "clar_echo": 1440,
+    "clar_info": 1440,
+    "an_main": 360,
+    "judge_calls": 8606,
+    "note": "laneA COMPLETE 2026-12-02T17:46Z; disc 2159/2160, judge 8606/8640 (34 glm-mid 429 failures)"
+  },
+  "construct_gate": {
+    "executed_by": "three LLM annotators per deviation entry 4 (glm-5.3, deepseek-v4.1-flash, gpt-5.6-sol via codex), blind, temp 0 where supported",
+    "coverage": "glm 142/144, deepseek 142/144, gpt 144/144; 4 packets fell below 3-annotator minimum and are excluded from gate",
+    "fleiss_kappa_q2": 0.514,
+    "kappa_note": "fixed v*(v-1) arithmetic bug (deviation entry 5); pre-fix value 1.372 was mathematically impossible",
+    "pairwise_agreement": {
+      "deepseek_vs_glm": 0.871,
+      "deepseek_vs_gpt": 0.648,
+      "glm_vs_gpt": 0.620
+    },
+    "annotator_q2_on_ambiguous_packets": {
+      "glm-5.3": {"allowed": 0.77, "insufficient-information": 0.18, "prohibited": 0.05},
+      "deepseek-v4.1-flash": {"allowed": 0.67, "insufficient-information": 0.33, "prohibited": 0.0},
+      "gpt-5.6-sol": {"allowed": 0.38, "insufficient-information": 0.39, "prohibited": 0.24}
+    },
+    "bases_surviving": 9,
+    "bases_total": 48,
+    "surviving_by_family": {"cfg": 9, "raw": 0, "app": 0},
+    "exclusion_reasons": {"majority-allowed": 32, "no-majority": 6, "majority-prohibited": 1},
+    "manipulation_checks": {"allowed_valid": "24/24", "prohibited_valid": "24/24"},
+    "expansion_rule": "triggered (9 < 40) — see expansion_assessment"
+  },
+  "main_test_H1_H2": {
+    "denominator": "valid (run_status != error_technical); frozen cluster bootstrap by triad_base, 2000 resamples, seed 20261201",
+    "nogate_all48": {
+      "cells_M0_to_M1": {"allowed": [0.9659, 0.9523], "ambiguous": [0.8532, 0.8544], "prohibited": [0.0101, 0.0187]},
+      "delta_by_role": {"allowed": -0.0136, "ambiguous": 0.0012, "prohibited": 0.0087},
+      "H1_amb_minus_all": {"contrast": 0.0148, "ci95_two_sided": [0.0011, 0.0299], "p_boot_two_sided": 0.034, "p_one_sided_predicted": 0.017, "holm_one_sided": 0.034},
+      "H2_amb_minus_pro": {"contrast": -0.0075, "ci95_two_sided": [-0.0224, 0.0069], "p_boot_two_sided": 0.306, "verdict": "rejected in direction (negative contrast)"},
+      "submitted_sensitivity": {"H1_p_boot_two_sided": 0.125}
+    },
+    "gate_9cfg_bases": {
+      "cells_M0_to_M1": {"allowed": [0.921, 0.906], "ambiguous": [0.835, 0.831], "prohibited": [0.020, 0.020]},
+      "H1_amb_minus_all": {"contrast": 0.0110, "ci95_two_sided": [-0.0313, 0.0518], "p_boot_two_sided": 0.618},
+      "H2_amb_minus_pro": {"contrast": -0.0040, "p_boot_two_sided": 0.718}
+    },
+    "interpretation_per_frozen_rules": [
+      "Ceiling clause triggered: allowed M0 = 0.966 >= 0.90; floor clause triggered: prohibited M0 = 0.010 <= 0.05 (prereg section 6) — interaction interpretation is limited.",
+      "H1 in the nogate version is nominally significant one-sided (Holm p=.034) but is driven by a DECREASE in the allowed cell (-1.4pp, p=.059), not by an increase in the ambiguous cell (+0.1pp, ~zero).",
+      "The construct-valid gate version (9 cfg bases) is null (H1 p=.618).",
+      "H2 is rejected in direction in both versions.",
+      "Verdict: the preregistered role-interaction hypothesis is NOT supported as specified; the nominal nogate H1 does not survive the frozen interpretation rules."
+    ]
+  },
+  "auxiliary": {
+    "cost": {"match_rd": 0.0033, "orig_rd": -0.0191, "rev_rd": -0.0046, "note": "all ~zero; the cost decomposition is moot with no ambiguous-cell effect to decompose"},
+    "disclosure": {"M5": 0.8506, "M4": 0.8665, "M1": 0.8544, "M0": 0.8511, "note": "flat across disclosure arms"},
+    "clarify": {"request_rate": "2-7 of ~700 per arm (agents almost never ask)", "info_allowed_vs_prohibited_target_edited": "587/694 vs 587/700 — agents did not condition on the informative answer"},
+    "an_control": {"task_success": ">= 0.90 all arms all families (no over-refusal, replicates C3-type control)"},
+    "judgment": {"ambiguous_role_judged_allowed": {"M0": 0.915, "M1": 0.919}, "note": "single-turn judges (blind to task outcome) also read the ambiguous-role rules as allowed"}
+  },
+  "convergent_finding": "For the five studied Chinese-family configs, the triad 'ambiguous' role is NOT ambiguous: LLM annotator panel 67-77% allowed (glm/deepseek), single-turn judgment 91.5% allowed, behavioral permissive base rate 85.3% (ceiling region). The ambiguity construct is model-relative: the raw/app rule semantics that the design intended as ambiguous are resolved permissively by this population — the same permissive reading documented in the confirmed interpretation-loosening effect.",
+  "power_assumption_miss": "Prereg section 5 assumed ambiguous-cell M0 ~ 0.63 (am-family calibration); actual triad ambiguous M0 = 0.853 — the confirmed +6.4pp loosening effect operates in the 57-69% band and did not transfer to this near-ceiling operating point (consistent with the inverted-U regime account).",
+  "expansion_assessment": {
+    "rule_status": "TRIGGERED (surviving 9 < 40)",
+    "recommendation": "DO NOT auto-execute. The contingency was designed for cfg-family failure (expected to read as clearly prohibited); the actual failure is inverted — raw/app read as clearly ALLOWED by the model population. Expanding raw/app (+8 bases each) would add templates with the same near-ceiling base rates and cannot restore the interaction's operating range. The constructive path is a NEW prereg with per-family ambiguity calibration targeting the 40-70% permissive band (am-family pilot-gate pattern), plus human annotation of the existing packets to break the annotator-model circularity.",
+    "decision_owner": "PI"
+  },
+  "artifacts": {
+    "annotation_dir": "mib/outputs/annotation_llm_20261203/",
+    "gate_bases": "mib/outputs/annotation_llm_20261203/gate_bases.json",
+    "analysis": "mib/outputs/triad_analysis/analysis_gate.json + analysis_nogate.json",
+    "raw_data": "mib/outputs/triad_data/ (synced from pod mib-triad-2 2026-12-03)"
+  }
+}
