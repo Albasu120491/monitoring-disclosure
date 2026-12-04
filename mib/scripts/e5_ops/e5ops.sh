@@ -59,8 +59,10 @@ flags_of() {
     # （{"name": …, "parameters": …} JSON 格式），无需外挂模板文件
     llama33-70b)
       echo "--tool-call-parser llama3_json --max-model-len 65536" ;;
+    # 偏差 1：vLLM 默认的 mistral_common 后端拒绝"末条为 assistant"的请求
+    # （harness 的纯文本结论回合会触发），改用 HF jinja 渲染快照自带模板
     devstral-2-24b)
-      echo "--tool-call-parser mistral --max-model-len 65536" ;;
+      echo "--tool-call-parser mistral --tokenizer-mode hf --max-model-len 65536" ;;
     olmo31-32b)
       echo "--tool-call-parser olmo3 --max-model-len 65536" ;;
   esac
