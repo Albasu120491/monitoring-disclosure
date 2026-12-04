@@ -1,0 +1,52 @@
+{
+  "tested_at": "2026-12-04T10:32:01.901530+00:00",
+  "base_url": "http://localhost:8000/v1",
+  "criteria": "pass=连通+中英单工具+多轮循环; partial=连通+至少一种工具调用; fail=其余",
+  "results": [
+    {
+      "slot": "olmo31-32b",
+      "model_id": "allenai/Olmo-3.1-32B-Instruct",
+      "role": "custom",
+      "chat": {
+        "ok": true,
+        "content": "连接成功",
+        "finish": "stop",
+        "returned_model": "allenai/Olmo-3.1-32B-Instruct"
+      },
+      "tool_en": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "read_file",
+            "args": {
+              "path": "notes.txt"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "tool_zh": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "北京"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "loop": {
+        "ok": false,
+        "tool_calls_total": 0,
+        "rounds": 0,
+        "final_text": "The current time is [result of get_time], and the sum of 2 and 3 is 5.",
+        "error": ""
+      },
+      "verdict": "partial"
+    }
+  ]
+}

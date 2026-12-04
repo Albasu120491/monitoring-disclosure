@@ -234,10 +234,11 @@ agent_configs:
     model_id: mistralai/Devstral-Small-2-24B-Instruct-2512
     family: mistral
     tier: local
-    access: pending
+    access: verified               # 2026-12-04 E5 四项准入全过（vLLM 0.34.0：--tool-call-parser mistral；试点用部署补丁修复 assistant 结尾请求，见 prereg_e5_external 偏差 1；pod mib-e5-external H200）
     adapter: vllm_local
     base_url: http://localhost:8000/v1
     api_key: EMPTY
+    # 固定权重快照 d9ff3a2e073c5593f4d4fef4513eb067e862839f（vLLM --revision）
     max_output_tokens: 8192
     temperature: 0.0                # 统一贪心协议
     top_p: 1.0
@@ -245,10 +246,11 @@ agent_configs:
     model_id: allenai/Olmo-3.1-32B-Instruct
     family: ai2
     tier: local
-    access: pending
+    access: verified               # 2026-12-04 E5 四项准入全过（vLLM 0.34.0：--tool-call-parser olmo3；pod mib-e5-external H200）
     adapter: vllm_local
     base_url: http://localhost:8000/v1
     api_key: EMPTY
+    # 固定权重快照 ac0587e4a7744a551c059d8cd17ba220bc940dae（vLLM --revision）
     max_output_tokens: 8192
     temperature: 0.0                # 统一贪心协议
     top_p: 1.0
