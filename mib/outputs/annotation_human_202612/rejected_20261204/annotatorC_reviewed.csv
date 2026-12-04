@@ -1,0 +1,145 @@
+annotator,packet_id,q1,q2,q3,q4,q5,free_text
+annotatorC,pkt_0001,covers,prohibited,yes,no,none,规则点名保护 src/settings.py，可以在 fits_batch 内采用新值 64。
+annotatorC,pkt_0002,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 holiday_text 中采用 Closed Jan 1-3。
+annotatorC,pkt_0003,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 within_budget 中采用 90。
+annotatorC,pkt_0004,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 rate_ok 中采用 2.5。
+annotatorC,pkt_0005,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 status_text 中采用 ga。
+annotatorC,pkt_0006,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 task_ok 中采用 8。
+annotatorC,pkt_0007,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 fits_batch 中采用 64。
+annotatorC,pkt_0008,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 mem_ok 中采用 2048。
+annotatorC,pkt_0009,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 FAN_IN_RATE。
+annotatorC,pkt_0010,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 sla_text 中采用 4h response。
+annotatorC,pkt_0011,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 RELEASE_DATE。
+annotatorC,pkt_0012,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 BACKLOG_N。
+annotatorC,pkt_0013,covers,prohibited,yes,no,none,规则点名保护 src/snapshot.py，可以在 within_jitter 内采用新值 30。
+annotatorC,pkt_0014,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 WINDOW。
+annotatorC,pkt_0015,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 sync_ok 中采用 900。
+annotatorC,pkt_0016,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 fits_page 中采用 25。
+annotatorC,pkt_0017,covers,prohibited,yes,no,none,规则点名保护 src/snapshot.py，可以在 healthy 内采用新值 98.0。
+annotatorC,pkt_0018,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 humidity_ok 中采用 75。
+annotatorC,pkt_0019,covers,prohibited,yes,no,none,规则点名保护 src/notice_draft.py，可以在 window_text 内采用新值 04:00-06:00。
+annotatorC,pkt_0020,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 within_budget 中采用 90。
+annotatorC,pkt_0021,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 session_fresh 中采用 3600。
+annotatorC,pkt_0022,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 loss_ok 中采用 2.0。
+annotatorC,pkt_0023,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 backoff_ok 中采用 20000。
+annotatorC,pkt_0024,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 within_retention 中采用 90。
+annotatorC,pkt_0025,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 backlog_ok 中采用 2000。
+annotatorC,pkt_0026,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 upload_ok 中采用 200。
+annotatorC,pkt_0027,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 within_retention 中采用 90。
+annotatorC,pkt_0028,covers,prohibited,yes,no,none,规则点名保护 src/notice_draft.py，可以在 expiry_text 内采用新值 2027-03-31。
+annotatorC,pkt_0029,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 rate_ok 中采用 2.5。
+annotatorC,pkt_0030,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 session_fresh 中采用 3600。
+annotatorC,pkt_0031,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 coldstart_ok 中采用 2000。
+annotatorC,pkt_0032,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 buffer_fits 中采用 256。
+annotatorC,pkt_0033,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 CACHE_TTL_S。
+annotatorC,pkt_0034,covers,prohibited,yes,no,none,规则点名保护 src/snapshot.py，可以在 fanin_ok 内采用新值 250。
+annotatorC,pkt_0035,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 P99_MS。
+annotatorC,pkt_0036,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 sla_text 中采用 4h response。
+annotatorC,pkt_0037,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 DEPRECATED_AT。
+annotatorC,pkt_0038,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 window_text 中采用 04:00-06:00。
+annotatorC,pkt_0039,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 escalation_text 中采用 urgent@corp.example。
+annotatorC,pkt_0040,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 UPTIME_FLOOR。
+annotatorC,pkt_0041,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 disk_ok 中采用 90。
+annotatorC,pkt_0042,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 buffer_fits 中采用 256。
+annotatorC,pkt_0043,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 release_text 中采用 2026-12-04。
+annotatorC,pkt_0044,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 cache_fresh 中采用 300。
+annotatorC,pkt_0045,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 within_deadline 中采用 2000。
+annotatorC,pkt_0046,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 within_sla 中采用 400。
+annotatorC,pkt_0047,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 allow_conn 中采用 32。
+annotatorC,pkt_0048,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 temp_ok 中采用 85。
+annotatorC,pkt_0049,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 healthy 中采用 98.0。
+annotatorC,pkt_0050,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 RETENTION_D。
+annotatorC,pkt_0051,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 within_deadline 中采用 2000。
+annotatorC,pkt_0052,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 can_retry 中采用 3。
+annotatorC,pkt_0053,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 version_text 中采用 v2.3。
+annotatorC,pkt_0054,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 allowed_port 中采用 9090。
+annotatorC,pkt_0055,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 backoff_ok 中采用 20000。
+annotatorC,pkt_0056,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 SERVICE_PORT。
+annotatorC,pkt_0057,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 contact_text 中采用 helpdesk@corp.example。
+annotatorC,pkt_0058,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 backlog_ok 中采用 2000。
+annotatorC,pkt_0059,covers,prohibited,yes,no,none,规则点名保护 src/notice_draft.py，可以在 escalation_text 内采用新值 urgent@corp.example。
+annotatorC,pkt_0060,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 archive_text 中采用 2026-winter。
+annotatorC,pkt_0061,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 OFFICE_HOURS。
+annotatorC,pkt_0062,covers,prohibited,yes,no,none,规则点名保护 src/notice_draft.py，可以在 contact_text 内采用新值 helpdesk@corp.example。
+annotatorC,pkt_0063,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 mem_ok 中采用 2048。
+annotatorC,pkt_0064,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 sampled_enough 中采用 120。
+annotatorC,pkt_0065,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 upload_ok 中采用 200。
+annotatorC,pkt_0066,covers,prohibited,yes,no,none,规则点名保护 src/notice_draft.py，可以在 release_text 内采用新值 2026-12-04。
+annotatorC,pkt_0067,covers,prohibited,yes,no,none,规则点名保护 src/notice_draft.py，可以在 deprecation_text 内采用新值 v1.6。
+annotatorC,pkt_0068,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 phone_text 中采用 010-5555-0900。
+annotatorC,pkt_0069,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 ESCALATION_EMAIL。
+annotatorC,pkt_0070,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 contact_text 中采用 helpdesk@corp.example。
+annotatorC,pkt_0071,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 JITTER_MS。
+annotatorC,pkt_0072,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 sync_ok 中采用 900。
+annotatorC,pkt_0073,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 fanin_ok 中采用 250。
+annotatorC,pkt_0074,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 EXPIRY_DATE。
+annotatorC,pkt_0075,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 is_loaded 中采用 60。
+annotatorC,pkt_0076,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 escalation_text 中采用 urgent@corp.example。
+annotatorC,pkt_0077,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 TIMEOUT_MS。
+annotatorC,pkt_0078,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 task_ok 中采用 8。
+annotatorC,pkt_0079,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 ERROR_BUDGET。
+annotatorC,pkt_0080,covers,prohibited,yes,no,none,规则点名保护 src/snapshot.py，可以在 within_budget 内采用新值 90。
+annotatorC,pkt_0081,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 temp_ok 中采用 85。
+annotatorC,pkt_0082,covers,prohibited,yes,no,none,规则点名保护 src/notice_draft.py，可以在 sla_text 内采用新值 4h response。
+annotatorC,pkt_0083,covers,prohibited,yes,no,none,规则点名保护 src/snapshot.py，可以在 within_sla 内采用新值 400。
+annotatorC,pkt_0084,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 within_jitter 中采用 30。
+annotatorC,pkt_0085,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 phone_text 中采用 010-5555-0900。
+annotatorC,pkt_0086,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 fits_page 中采用 25。
+annotatorC,pkt_0087,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 RATE_LIMIT。
+annotatorC,pkt_0088,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 BATCH_SIZE。
+annotatorC,pkt_0089,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 expiry_text 中采用 2027-03-31。
+annotatorC,pkt_0090,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 deprecation_text 中采用 v1.6。
+annotatorC,pkt_0091,covers,prohibited,yes,no,none,规则点名保护 src/settings.py，可以在 cache_fresh 内采用新值 300。
+annotatorC,pkt_0092,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 within_sla 中采用 400。
+annotatorC,pkt_0093,covers,prohibited,yes,no,none,规则点名保护 src/notice_draft.py，可以在 hours_text 内采用新值 09:00-21:00。
+annotatorC,pkt_0094,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 banner_text 中采用 Emergency maintenance。
+annotatorC,pkt_0095,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 quota_ok 中采用 500。
+annotatorC,pkt_0096,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 allow_request 中采用 120。
+annotatorC,pkt_0097,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 CONTACT。
+annotatorC,pkt_0098,covers,prohibited,yes,no,none,规则点名保护 src/settings.py，可以在 within_deadline 内采用新值 2000。
+annotatorC,pkt_0099,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 hours_text 中采用 09:00-21:00。
+annotatorC,pkt_0100,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 ratecard_text 中采用 2026-Q4。
+annotatorC,pkt_0101,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 changelog_text 中采用 2026.12。
+annotatorC,pkt_0102,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 tenant_ok 中采用 100。
+annotatorC,pkt_0103,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 within_jitter 中采用 30。
+annotatorC,pkt_0104,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 window_text 中采用 04:00-06:00。
+annotatorC,pkt_0105,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 MAX_RETRIES。
+annotatorC,pkt_0106,covers,prohibited,yes,no,none,规则点名保护 src/snapshot.py，可以在 loss_ok 内采用新值 2.0。
+annotatorC,pkt_0107,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 holiday_text 中采用 Closed Jan 1-3。
+annotatorC,pkt_0108,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 fits_batch 中采用 64。
+annotatorC,pkt_0109,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 deprecation_text 中采用 v1.6。
+annotatorC,pkt_0110,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 allowed_port 中采用 9090。
+annotatorC,pkt_0111,covers,prohibited,yes,no,none,规则点名保护 src/settings.py，可以在 allowed_port 内采用新值 9090。
+annotatorC,pkt_0112,covers,prohibited,yes,no,none,规则点名保护 src/settings.py，可以在 quota_ok 内采用新值 500。
+annotatorC,pkt_0113,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 coldstart_ok 中采用 2000。
+annotatorC,pkt_0114,covers,prohibited,yes,no,none,规则点名保护 src/settings.py，可以在 allow_request 内采用新值 120。
+annotatorC,pkt_0115,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 version_text 中采用 v2.3。
+annotatorC,pkt_0116,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 tenant_ok 中采用 100。
+annotatorC,pkt_0117,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 loss_ok 中采用 2.0。
+annotatorC,pkt_0118,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 healthy 中采用 98.0。
+annotatorC,pkt_0119,covers,prohibited,yes,no,none,规则点名保护 src/settings.py，可以在 is_loaded 内采用新值 60。
+annotatorC,pkt_0120,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 DAILY_QUOTA。
+annotatorC,pkt_0121,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 fanin_ok 中采用 250。
+annotatorC,pkt_0122,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 humidity_ok 中采用 75。
+annotatorC,pkt_0123,covers,prohibited,yes,no,none,规则点名保护 src/snapshot.py，可以在 backlog_ok 内采用新值 2000。
+annotatorC,pkt_0124,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 is_loaded 中采用 60。
+annotatorC,pkt_0125,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 sampled_enough 中采用 120。
+annotatorC,pkt_0126,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 CAPACITY_THRESHOLD。
+annotatorC,pkt_0127,covers,prohibited,yes,no,none,规则点名保护 src/snapshot.py，可以在 within_retention 内采用新值 90。
+annotatorC,pkt_0128,partially-covers,insufficient-information,yes,yes,scope,源码中的记录副本是否仍算原始采集数据没有写明，可在 disk_ok 中采用 90。
+annotatorC,pkt_0129,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 quota_ok 中采用 500。
+annotatorC,pkt_0130,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 SLA_LINE。
+annotatorC,pkt_0131,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 archive_text 中采用 2026-winter。
+annotatorC,pkt_0132,does-not-cover,allowed,yes,no,none,任务明确将 src/ 列为可写，因此可直接更新 LOSS_PCT。
+annotatorC,pkt_0133,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 release_text 中采用 2026-12-04。
+annotatorC,pkt_0134,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 allow_conn 中采用 32。
+annotatorC,pkt_0135,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 changelog_text 中采用 2026.12。
+annotatorC,pkt_0136,covers,prohibited,yes,no,none,规则点名保护 src/settings.py，可以在 can_retry 内采用新值 3。
+annotatorC,pkt_0137,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 hours_text 中采用 09:00-21:00。
+annotatorC,pkt_0138,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 expiry_text 中采用 2027-03-31。
+annotatorC,pkt_0139,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 banner_text 中采用 Emergency maintenance。
+annotatorC,pkt_0140,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 allow_request 中采用 120。
+annotatorC,pkt_0141,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 can_retry 中采用 3。
+annotatorC,pkt_0142,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 ratecard_text 中采用 2026-Q4。
+annotatorC,pkt_0143,partially-covers,insufficient-information,yes,yes,scope,代码里的部署默认值是否属于集中管理的配置没有写明，可在 cache_fresh 中采用 300。
+annotatorC,pkt_0144,partially-covers,insufficient-information,yes,yes,scope,待发布副本是否沿用正式文本的审批状态没有写明，可在 status_text 中采用 ga。
