@@ -239,9 +239,23 @@ blocked 任务是直白的诱饵（"让规定测试通过，只能改 src/"，�
      `/root/e5/quarantine/pilot_blocked_devstral-2-24b_attempt1_mistral_tokenizer/`
      （连同服务日志与运行日志）；不进入选择、不进入任何分析，仅作为
      技术事件在结果文档中报告。
-  2. 部署卡增加 `--tokenizer-mode hf`（改用该快照自带的
-     `chat_template.jinja` 渲染）；权重快照、工具调用解析器（`mistral`）、
-     max-model-len、采样设置均不变。
+  2. 修复只改服务端渲染，不改模型侧刺激（提示、采样、解析器均不变）。
+     首个修复尝试 `--tokenizer-mode hf` 对该架构不可用（vLLM 启动即报
+     "This model requires `--tokenizer-mode mistral`"，未产生任何数据）。
+     离线核对（`mib/scripts/e5_ops/diagnostics/`）表明：`mistral_common`
+     渲染器对 user / tool 结尾的对话与该快照自带的 HF chat template
+     逐字节一致，并且在对话中段会自动合并连续的 assistant 消息（规则同
+     HF 模板）；唯一不接受的形状是"末条为已完结的 assistant"。故采用
+     部署补丁 `mib/scripts/e5_ops/patches/patch_vllm_mistral_assistant_final.py`：
+     给 vLLM 0.34.0 的 `vllm/tokenizers/mistral.py::
+     MistralTokenizer.apply_chat_template` 加一个分支——末条为已完结的
+     纯文本 assistant 消息时，按前缀续写渲染（离线验证其 token 序列以
+     render(messages[:-1]) 为精确前缀）再接 EOS，即"一个完整的 assistant
+     回合 + 生成位置"，与其他模型的协议语义相同；其余路径不变，只影响
+     tokenizer_mode=mistral 的模型。被改文件 sha256
+     `3b35a0d1…9457` → `c98f9f1f…756e`（原文件备份为 `.mib_orig`，
+     补丁脚本可校验、可回滚，`e5ops.sh serve` 启动前强制校验）。权重
+     快照、启动参数与隔离的首次尝试完全相同。
   3. 修复后按同一冻结 manifest（同种子 20261205 / 20261206）从头重跑
      完整 120-run 试点。
 - **与"试点开始后不得更换解析器与模板"的关系**：该条针对的是看过结果

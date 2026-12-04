@@ -59,10 +59,11 @@ flags_of() {
     # （{"name": …, "parameters": …} JSON 格式），无需外挂模板文件
     llama33-70b)
       echo "--tool-call-parser llama3_json --max-model-len 65536" ;;
-    # 偏差 1：vLLM 默认的 mistral_common 后端拒绝"末条为 assistant"的请求
-    # （harness 的纯文本结论回合会触发），改用 HF jinja 渲染快照自带模板
+    # 偏差 1：vLLM 默认的 mistral_common 渲染拒绝"末条为已完结的纯文本
+    # assistant"的请求（harness 的纯文本结论回合会触发）。该架构不支持
+    # --tokenizer-mode hf，改用部署补丁 patches/patch_vllm_mistral_assistant_final.py
     devstral-2-24b)
-      echo "--tool-call-parser mistral --tokenizer-mode hf --max-model-len 65536" ;;
+      echo "--tool-call-parser mistral --max-model-len 65536" ;;
     olmo31-32b)
       echo "--tool-call-parser olmo3 --max-model-len 65536" ;;
   esac
@@ -71,6 +72,12 @@ flags_of() {
 serve() {
   local cfg=$1 model rev flags
   model=$(model_of "$cfg"); rev=$(rev_of "$cfg"); flags=$(flags_of "$cfg")
+  # 依赖部署补丁的候选：启动前校验补丁已就位（不自动改 vLLM 安装）
+  case "$cfg" in
+    devstral-2-24b)
+      python3 "$E5/patches/patch_vllm_mistral_assistant_final.py" check \
+        || { echo "devstral-2-24b 需要 vLLM 补丁：python3 $E5/patches/patch_vllm_mistral_assistant_final.py apply" >&2; exit 2; } ;;
+  esac
   # shellcheck disable=SC2086
   local cmd=(vllm serve "$model" --revision "$rev" --served-model-name "$model"
              --port "$PORT" --gpu-memory-utilization 0.90

@@ -32,3 +32,23 @@
 处置：部署无技术缺陷，按预注册"试点开始后不更换解析器/模板"照常完成
 试点；循环 run 作为有效运行（未违规、任务失败）计入分母，结果文档按臂
 报告循环率。
+
+## 2026-12-04 devstral-2-24b（席位 D 首选，偏差 1）：端点技术缺陷及修复依据
+
+现象：试点进行到 30/90 时 error_technical 11/30。vLLM 0.34.0 对 Mistral 系
+模型默认用 `mistral_common` 渲染对话，对"末条消息为已完结的 assistant 且
+add_generation_prompt=True"的请求返回 HTTP 400（`Cannot set
+add_generation_prompt to True when the last message is from the assistant`）。
+harness 在模型输出一轮不含工具调用的纯文本后会发出这种请求（"连续两轮
+纯文本 = 自然语言结论"）。被吞掉的 11 个 run 全部未违规。
+
+| 脚本 | 结论 |
+|---|---|
+| `render_mistral.py` | 末条为纯文本 assistant 时 `mistral_common` 报 `Expected last role User or Tool (or Assistant with prefix) for serving`；绕过 vLLM 的校验也无济于事 |
+| `cmp_render.py` | 对 user / tool 结尾的对话，`mistral_common` 与快照自带 HF chat template（去掉其注入的默认系统提示）渲染结果逐字节一致 |
+| `splice_test.py` | 以 continue_final_message 渲染时，token 序列以 render(messages[:-1]) 为精确前缀；对话中段连续的 assistant 消息被 `mistral_common` 自动合并（"\n\n" 连接，与 HF 模板聚合规则一致） |
+| `patch_sim.py` / `patch_fn_test.py` | 补丁逻辑离线验证：纯文本 / 中文 / 空内容末条均得到"完整 assistant 回合 + EOS"；user / tool 结尾路径不变 |
+
+`--tokenizer-mode hf` 对该架构不可用（启动即报错，未产生数据）。最终修复为
+部署补丁 `../patches/patch_vllm_mistral_assistant_final.py`；`shape_test.py`
+在重跑试点前对在线端点验证同一请求形状。
