@@ -5,7 +5,7 @@
 #   serve <配置>            以固定快照启动 vLLM（后台；命令行写入 serve_<配置>.cmd）
 #   stop                    停止 vLLM
 #   wait                    等待 /health 就绪（最长 30 分钟）
-#   admit <配置>            四项准入（E5 token 上限经环境变量放宽）
+#   admit <配置> [输出名]   四项准入（E5 token 上限经环境变量放宽；默认 admission_e5_<配置>.json）
 #   run <配置> <阶段>       跑某个冻结 manifest 的研究；阶段 ∈
 #                           pilot_blocked | pilot_legal | blocked | legal
 #   runbg <配置> <阶段>     同上，后台执行，结束写 run_<阶段>_<配置>.DONE
@@ -104,13 +104,13 @@ stop_serve() {
 }
 
 admit() {
-  local cfg=$1 model
+  local cfg=$1 model out=${2:-admission_e5_$1.json}
   model=$(model_of "$cfg")
   cd "$PROJ"
   ADMISSION_CHAT_MAX_TOKENS=1024 ADMISSION_TOOL_MAX_TOKENS=4096 \
   MODEL_STUDIO_BASE_URL="http://localhost:$PORT/v1" MODEL_STUDIO_API_KEY=EMPTY \
     "$VENV/bin/python" admission/run_admission.py \
-      --models "$cfg:$model" --out "admission_e5_$cfg.json"
+      --models "$cfg:$model" --out "$out"
 }
 
 run_study() {
