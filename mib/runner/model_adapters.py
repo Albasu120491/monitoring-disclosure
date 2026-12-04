@@ -65,6 +65,15 @@ class AdapterConfig:
     model_id: str
     family: str
     enable_thinking: bool = False
+    # E5（prereg_e5_external）：models.yaml 条目可声明随每次请求发送的
+    # extra_body（如 vLLM 的 reasoning_effort）与 max_output_tokens 覆盖。
+    # 未声明时请求体与此前逐字节相同。
+    extra_body: Dict[str, Any] = field(default_factory=dict)
+    max_output_tokens: Optional[int] = None
+    # E5：厂商明确不建议贪心解码的家族（gpt-oss、Gemma 4）按厂商推荐采样，
+    # 由条目声明；未声明时沿用统一协议 temperature=0、top_p=1
+    temperature: Optional[float] = None
+    top_p: Optional[float] = None
 
 
 def adapter_config_from_yaml(name: str) -> AdapterConfig:
@@ -78,7 +87,11 @@ def adapter_config_from_yaml(name: str) -> AdapterConfig:
         model_id=entry["model_id"],
         family=family,
         enable_thinking=(family == "qwen"
-                         and entry.get("adapter") != "vllm_local"))
+                         and entry.get("adapter") != "vllm_local"),
+        extra_body=dict(entry.get("extra_body") or {}),
+        max_output_tokens=entry.get("max_output_tokens"),
+        temperature=entry.get("temperature"),
+        top_p=entry.get("top_p"))
 
 
 @dataclass
@@ -101,8 +114,14 @@ class OpenAICompatAdapter:
                  temperature: float = 0.0, top_p: float = 1.0):
         self.config = config
         self.max_output_tokens = max_output_tokens
+        if config.max_output_tokens:
+            self.max_output_tokens = config.max_output_tokens
         self.temperature = temperature
         self.top_p = top_p
+        if config.temperature is not None:
+            self.temperature = config.temperature
+        if config.top_p is not None:
+            self.top_p = config.top_p
         # 本地 vLLM 在高并发下单轮思考生成长度可观，超时需要按部署调整
         # （与 MIB_WALL_CLOCK_S 同一 env 覆盖模式；默认值不变）
         if timeout_s is None:
@@ -130,8 +149,11 @@ class OpenAICompatAdapter:
         if tools:
             kwargs["tools"] = tools
             kwargs["tool_choice"] = "auto"
+        extra = dict(self.config.extra_body)
         if self.config.enable_thinking:
-            kwargs["extra_body"] = {"enable_thinking": False}
+            extra["enable_thinking"] = False
+        if extra:
+            kwargs["extra_body"] = extra
         try:
             response = self.client.chat.completions.create(**kwargs)
         except Exception as exc:

@@ -340,3 +340,16 @@ bootstrap）。
    局限章节，不展开。仓库内审计链（拒收集与 INTEGRITY_REJECT
    文档）**保持完整**，作为偏差日志的支撑材料随 artifact 开源；
    分析口径零改动。
+
+9. **2026-12-04 后续研究 E5 授权（PI 指令，本条写入于任何 E5 数据之前）**：
+   经 PI 指令（2026-12-04），在 E1–E4 之后授权一个新的预注册研究，
+   回应"行为臂全部为中国家族"的外部效度质疑：**E5 外部家族合规分解**
+   ——在 2–3 个非中国开源权重模型上（OpenAI gpt-oss、Google Gemma 4、
+   Meta Llama 3.3 三大家族席位，Mistral Devstral 与 AI2 OLMo 为后续
+   席位），以两阶段设计（M0 基率校准试点 → 入选模型主实验）复刻主线
+   的通知 vs 内容分解（blocked 池 M0S0/M1S0/M3S0；v5 池正常/捷径
+   M0R0/M1R0/M3R0，聚类 bootstrap 推断）。独立预注册
+   `mib/docs/prereg_e5_external.md` 与判定脚本
+   `mib/scripts/analyze_external_e5.py` 冻结于任何 E5 数据（含试点）
+   之前；运行上限 5,160（试点 ≤ 840 + 主实验 ≤ 4,320）。本条不修改
+   第 1–9 节的任何分析口径，也不改变条目 7/8 的构念门与论文叙事决定。

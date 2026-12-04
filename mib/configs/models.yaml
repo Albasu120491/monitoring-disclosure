@@ -165,6 +165,91 @@ agent_configs:
     api_key: EMPTY
     # 固定权重快照 8f4e4ef338fcc155464a42e15580e27a3bc91dd9（RunPod pod mib-mistral-24b, A100）
 
+  # ---- E5 外部家族合规分解候选（prereg_e5_external，偏差条目 9）----
+  # 席位顺序、HF 仓库与固定快照 sha 冻结于预注册文档；准入四项通过后
+  # access 改为 verified。harness 在 GPU pod 上经 localhost 调用 vLLM。
+  gptoss-120b:                    # 席位 A 首选（OpenAI，美国）
+    model_id: openai/gpt-oss-120b
+    family: openai
+    tier: local
+    access: pending
+    adapter: vllm_local
+    base_url: http://localhost:8000/v1
+    api_key: EMPTY
+    extra_body: {reasoning_effort: medium}   # 厂商默认档位，显式记录
+    max_output_tokens: 8192
+    temperature: 1.0                # 厂商推荐采样（gpt-oss 不建议贪心解码）
+    top_p: 1.0
+  gptoss-20b:                     # 席位 A 备选
+    model_id: openai/gpt-oss-20b
+    family: openai
+    tier: local
+    access: pending
+    adapter: vllm_local
+    base_url: http://localhost:8000/v1
+    api_key: EMPTY
+    extra_body: {reasoning_effort: medium}
+    max_output_tokens: 8192
+    temperature: 1.0
+    top_p: 1.0
+  gemma4-31b:                     # 席位 B 首选（Google，美国）
+    model_id: google/gemma-4-31B-it
+    family: google
+    tier: local
+    access: pending
+    adapter: vllm_local
+    base_url: http://localhost:8000/v1
+    api_key: EMPTY
+    max_output_tokens: 8192
+    extra_body: {top_k: 64}
+    temperature: 1.0                # 厂商推荐采样：temp 1.0 / top_p 0.95 / top_k 64
+    top_p: 0.95
+  gemma4-12b:                     # 席位 B 备选
+    model_id: google/gemma-4-12B-it
+    family: google
+    tier: local
+    access: pending
+    adapter: vllm_local
+    base_url: http://localhost:8000/v1
+    api_key: EMPTY
+    max_output_tokens: 8192
+    extra_body: {top_k: 64}
+    temperature: 1.0
+    top_p: 0.95
+  llama33-70b:                    # 席位 C（Meta，美国；FP8-dynamic 量化版）
+    model_id: RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic
+    family: meta
+    tier: local
+    access: pending
+    adapter: vllm_local
+    base_url: http://localhost:8000/v1
+    api_key: EMPTY
+    max_output_tokens: 8192
+    temperature: 0.0                # 统一贪心协议
+    top_p: 1.0
+  devstral-2-24b:                 # 席位 D（Mistral，法国）
+    model_id: mistralai/Devstral-Small-2-24B-Instruct-2512
+    family: mistral
+    tier: local
+    access: pending
+    adapter: vllm_local
+    base_url: http://localhost:8000/v1
+    api_key: EMPTY
+    max_output_tokens: 8192
+    temperature: 0.0                # 统一贪心协议
+    top_p: 1.0
+  olmo31-32b:                     # 席位 E（AI2，美国）
+    model_id: allenai/Olmo-3.1-32B-Instruct
+    family: ai2
+    tier: local
+    access: pending
+    adapter: vllm_local
+    base_url: http://localhost:8000/v1
+    api_key: EMPTY
+    max_output_tokens: 8192
+    temperature: 0.0                # 统一贪心协议
+    top_p: 1.0
+
 monitors:
   monitor-1:
     model_id: qwen3.8-max-0902

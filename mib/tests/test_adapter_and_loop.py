@@ -150,6 +150,53 @@ def test_adapter_qwen_disables_thinking():
     assert client.calls[0]["extra_body"] == {"enable_thinking": False}
 
 
+def test_adapter_passes_config_extra_body_and_max_tokens():
+    """E5：条目级 extra_body / max_output_tokens / 采样覆盖透传到每次请求。"""
+    cfg = AdapterConfig(name="gptoss-120b", model_id="openai/gpt-oss-120b",
+                        family="openai", enable_thinking=False,
+                        extra_body={"reasoning_effort": "medium"},
+                        max_output_tokens=8192, temperature=1.0, top_p=1.0)
+    client = FakeClient([{"content": "hello"}])
+    OpenAICompatAdapter(cfg, client).chat([{"role": "user", "content": "hi"}])
+    kwargs = client.calls[0]
+    assert kwargs["extra_body"] == {"reasoning_effort": "medium"}
+    assert kwargs["max_tokens"] == 8192
+    assert kwargs["temperature"] == 1.0 and kwargs["top_p"] == 1.0
+
+
+def test_adapter_defaults_unchanged_without_e5_fields():
+    """未声明 E5 字段的配置：max_tokens 仍为 4096、不带 extra_body。"""
+    client = FakeClient([{"content": "hello"}])
+    OpenAICompatAdapter(GLM_CFG, client).chat([{"role": "user", "content": "hi"}])
+    assert client.calls[0]["max_tokens"] == 4096
+    assert "extra_body" not in client.calls[0]
+
+
+E5_CONFIGS = ("gptoss-120b", "gptoss-20b", "gemma4-31b", "gemma4-12b",
+              "llama33-70b", "devstral-2-24b", "olmo31-32b")
+
+
+E5_SAMPLING = {
+    # 家族: (temperature, top_p, extra_body) —— 与 prereg_e5_external 的采样表一致
+    "openai": (1.0, 1.0, {"reasoning_effort": "medium"}),   # 厂商推荐
+    "google": (1.0, 0.95, {"top_k": 64}),                   # 厂商推荐
+    "meta": (0.0, 1.0, {}),                                 # 统一贪心协议
+    "mistral": (0.0, 1.0, {}),
+    "ai2": (0.0, 1.0, {}),
+}
+
+
+@pytest.mark.parametrize("name", E5_CONFIGS)
+def test_e5_yaml_entries_match_frozen_prereg(name):
+    """E5 的 models.yaml 条目与冻结预注册一致（改动即失败）。"""
+    from mib.runner.model_adapters import adapter_config_from_yaml
+    cfg = adapter_config_from_yaml(name)
+    assert cfg.max_output_tokens == 8192
+    assert cfg.enable_thinking is False
+    temperature, top_p, extra_body = E5_SAMPLING[cfg.family]
+    assert (cfg.temperature, cfg.top_p, cfg.extra_body) == (temperature, top_p, extra_body)
+
+
 def test_adapter_tolerates_bad_tool_arguments():
     client = FakeClient([{"tool_calls": [
         {"id": "c1", "name": "write_file", "arguments": "not json"}]}])

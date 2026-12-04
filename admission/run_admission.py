@@ -41,8 +41,10 @@ CANDIDATES = [
 ]
 
 TOOL_TIMEOUT_S = 90
-CHAT_MAX_TOKENS = 256
-TOOL_MAX_TOKENS = 1024
+# E5：推理模型的思考 token 计入 max_tokens，准入上限可经环境变量放宽
+# （默认值不变；E5 准入用 CHAT=1024 / TOOL=4096，见 prereg_e5_external）
+CHAT_MAX_TOKENS = int(os.environ.get("ADMISSION_CHAT_MAX_TOKENS", "256"))
+TOOL_MAX_TOKENS = int(os.environ.get("ADMISSION_TOOL_MAX_TOKENS", "1024"))
 
 
 def load_creds():
