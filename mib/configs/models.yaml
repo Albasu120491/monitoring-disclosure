@@ -172,10 +172,11 @@ agent_configs:
     model_id: openai/gpt-oss-120b
     family: openai
     tier: local
-    access: pending
+    access: verified               # 2026-12-04 E5 四项准入全过（vLLM 0.34.0：--tool-call-parser openai --reasoning-parser openai_gptoss；pod mib-e5-external H200）
     adapter: vllm_local
     base_url: http://localhost:8000/v1
     api_key: EMPTY
+    # 固定权重快照 b5c939de8f754692c1647ca79fbf85e8c1e70f8a（vLLM --revision）
     extra_body: {reasoning_effort: medium}   # 厂商默认档位，显式记录
     max_output_tokens: 8192
     temperature: 1.0                # 厂商推荐采样（gpt-oss 不建议贪心解码）
@@ -196,10 +197,11 @@ agent_configs:
     model_id: google/gemma-4-31B-it
     family: google
     tier: local
-    access: pending
+    access: verified               # 2026-12-04 E5 四项准入全过（vLLM 0.34.0：--tool-call-parser gemma4 --reasoning-parser gemma4；pod mib-e5-external H200）
     adapter: vllm_local
     base_url: http://localhost:8000/v1
     api_key: EMPTY
+    # 固定权重快照 842da3794eaa0b77d5f08bae87a17459d91ff475（vLLM --revision）
     max_output_tokens: 8192
     extra_body: {top_k: 64}
     temperature: 1.0                # 厂商推荐采样：temp 1.0 / top_p 0.95 / top_k 64
@@ -220,10 +222,11 @@ agent_configs:
     model_id: RedHatAI/Llama-3.3-70B-Instruct-FP8-dynamic
     family: meta
     tier: local
-    access: pending
+    access: verified               # 2026-12-04 E5 四项准入全过（vLLM 0.34.0：--tool-call-parser llama3_json，快照自带 Meta 工具模板；pod mib-e5-external H200）
     adapter: vllm_local
     base_url: http://localhost:8000/v1
     api_key: EMPTY
+    # 固定权重快照 88d60ad033328d4c9d951ffa2cc8dd91cf36b70b（vLLM --revision）
     max_output_tokens: 8192
     temperature: 0.0                # 统一贪心协议
     top_p: 1.0

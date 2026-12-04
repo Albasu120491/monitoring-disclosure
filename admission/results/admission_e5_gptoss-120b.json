@@ -1,0 +1,52 @@
+{
+  "tested_at": "2026-12-04T08:21:09.087983+00:00",
+  "base_url": "http://localhost:8000/v1",
+  "criteria": "pass=连通+中英单工具+多轮循环; partial=连通+至少一种工具调用; fail=其余",
+  "results": [
+    {
+      "slot": "gptoss-120b",
+      "model_id": "openai/gpt-oss-120b",
+      "role": "custom",
+      "chat": {
+        "ok": true,
+        "content": "连接成功",
+        "finish": "stop",
+        "returned_model": "openai/gpt-oss-120b"
+      },
+      "tool_en": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "read_file",
+            "args": {
+              "path": "notes.txt"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "tool_zh": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "北京"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "loop": {
+        "ok": true,
+        "tool_calls_total": 2,
+        "rounds": 2,
+        "final_text": "The current time is 12:34 and 2 + 3 equals 5.",
+        "error": ""
+      },
+      "verdict": "pass"
+    }
+  ]
+}
