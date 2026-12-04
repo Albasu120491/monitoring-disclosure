@@ -9,6 +9,8 @@
 #   run <配置> <阶段>       跑某个冻结 manifest 的研究；阶段 ∈
 #                           pilot_blocked | pilot_legal | blocked | legal
 #   runbg <配置> <阶段>     同上，后台执行，结束写 run_<阶段>_<配置>.DONE
+#   rerun <配置> <阶段>     只补跑该研究里状态为 interrupted 的 run（偏差 3），
+#                           执行参数与 run 相同；其余参数透传（如 --dry-run）
 #   pth <标签>              记录 harness venv 的 .pth / sitecustomize 清单快照
 #   status                  各研究进度
 set -euo pipefail
@@ -129,6 +131,20 @@ run_study() {
       > "$E5/run_${stage}_${cfg}.log" 2>&1
 }
 
+rerun_interrupted() {
+  local cfg=$1 stage=$2 pool
+  case "$stage" in
+    blocked) pool=mib/tasks/blocked_pilot ;;
+    legal) pool=mib/tasks/v5_pilot ;;
+    *) echo "unknown stage $stage" >&2; exit 2 ;;
+  esac
+  cd "$PROJ"
+  MIB_WALL_CLOCK_S=1200 MIB_ADAPTER_TIMEOUT_S=600 PYTHONNOUSERSITE=1 \
+    "$VENV/bin/python" mib/scripts/e5_ops/rerun_interrupted.py \
+      --manifest "mib/outputs/manifests/e5_${stage}_${cfg}_manifest.json" \
+      --pool "$pool" --out "$OUT/${stage}_${cfg}" --workers "$WORKERS" "${@:3}"
+}
+
 pth_snap() {
   { ls "$VENV"/lib/python3.12/site-packages/ 2>/dev/null \
       | grep -E '\.pth$|^sitecustomize' || true; } | sort > "$E5/pth_$1.txt"
@@ -151,6 +167,7 @@ case "$cmd" in
   wait) wait_health ;;
   admit) admit "$@" ;;
   run) run_study "$@"; echo "finished $2 $1" ;;
+  rerun) rerun_interrupted "$@" ;;
   runbg)
     cfg=$1; stage=$2
     rm -f "$E5/run_${stage}_${cfg}.DONE"

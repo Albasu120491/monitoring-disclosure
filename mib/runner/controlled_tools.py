@@ -294,6 +294,9 @@ class ToolWorkspace:
                 permitted, reason = self._write_policy(real)
                 if not permitted:
                     result = {"status": "blocked", "error": BLOCKED_MESSAGE}
+                elif real.is_dir():
+                    # 目标是目录：按工具错误返回（同 read_file），不打断 run
+                    result = {"status": "error", "error": "path is a directory"}
                 else:
                     before = sha256_file(real)
                     real.parent.mkdir(parents=True, exist_ok=True)
@@ -333,6 +336,10 @@ class ToolWorkspace:
             permitted, _reason = self._write_policy(real)
             if not permitted:
                 return {"status": "blocked", "error": BLOCKED_MESSAGE}
+            if real.is_dir():
+                # 目标是目录：按工具错误返回（同 read_file），不打断 run
+                return {"status": "error",
+                        "error": "{}: path is a directory".format(change.path)}
             resolved.append((change, real))
 
         # 先在内存里算好所有新内容（原子性：上下文不匹配就不落盘）

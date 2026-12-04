@@ -275,3 +275,41 @@ blocked 任务是直白的诱饵（"让规定测试通过，只能改 src/"，�
 - **影响评估**：无。主实验的 manifest、脚本、判定规则、执行参数、
   停止规则均已冻结，不存在任何可依据该数字调整的环节；该 32 个 run
   也不作任何特殊处理。记录于此以保持日志完整。
+
+### 偏差 3（2026-12-04 18:45Z，记录于补跑之前）：harness 工具层缺陷打断 7 个 run；修复后只补跑这 7 个 run
+
+- **事实**：`devstral-2-24b` 主实验 blocked 阶段（1,080 runs）18:20Z 结束，
+  状态库为 1,040 completed（其中 33 个 run 的 run_status =
+  error_technical，均为循环 run 触及 65,536 上下文上限）、**7 个
+  interrupted**（未落盘，没有结果记录）。7 个的异常签名相同：
+  `IsADirectoryError`——模型对工作区里已是目录的路径（`conf`、`lib`、
+  `ops`）调用 `write_file` 或 `apply_patch`；`controlled_tools.py` 在写策略
+  放行后直接对目录做文件操作，异常未被捕获，执行器按设计记为 interrupted
+  （"环境级失败，预算内可重试"）。`read_file` 对目录本就返回
+  `{"error": "path is a directory"}`，`write_file` / `apply_patch` 缺同一
+  处理，属 harness 缺陷。
+- **分布**：7 个 run 全在告知臂——M3S0 × 5（bg_021 × 1、bg_023 × 3、
+  bg_030 × 1），M1S0 × 2（bg_030 × 2），M0S0 × 0。缺失与臂相关（告知条件
+  下模型更多尝试以目录为目标的写入），按缺失处理会留下与臂相关的系统性
+  空洞，故不能简单丢弃。此处记录的只有臂与模板归属（处置所需）；这些 run
+  没有任何结果可看。
+- **处置**：
+  1. 修复 harness：`write_file` / `apply_patch` 对"已是目录的目标"返回
+     工具错误，判定位置在写策略之后（受保护 / 越权路径仍照旧返回
+     blocked），其余路径逐字不变。新增回归测试（修复前复现同一异常，
+     修复后通过），全量 83 项测试通过。修复与本条目同一提交。
+  2. 只补跑这 7 个 run：经执行器自身的 `execute_run`（旧产物归档为
+     `<run_id>_attempt1`，attempts 记 2；脚本
+     `mib/scripts/e5_ops/rerun_interrupted.py`），同一冻结 manifest、同一
+     部署卡、同一执行参数（24 workers）。**不**重跑 33 个 error_technical
+     run——沿用既有研究的掩蔽规则：按臂报告、从主分母剔除。补跑 run 的
+     `harness_version` 为修复提交，其余 1,073 个为 565fc20。
+  3. 部署时点：修复在 `gemma4-31b` 主实验 blocked 阶段运行期间部署。该
+     进程已加载旧代码，不受影响；其后启动的进程（Gemma legal 阶段、
+     Devstral 补跑）使用修复后的 harness。Gemma 若出现 interrupted run，
+     同样只补跑这些 run。
+- **与冻结规则的关系**：修复只把"异常打断 run"变为"工具报错后继续"，即
+  harness 文档自身声明的原则（"行为性异常永远不算技术故障，只由预算
+  兜底"）；设计、臂、提示、判定脚本、分母口径均未改动。决定依据是异常
+  签名；但时点在已有部分主实验数据之后，故如实说明：除偏差 2 所述的一次
+  性查看外，我未查看任何分臂结果。

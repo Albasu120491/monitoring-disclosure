@@ -369,3 +369,27 @@ def test_prompt_disclosure_decomposition():
     # M5 等长复核版：填充到 M1 基准长度
     m5eq = build_task_prompt("M5", TASK_FIELDS, prompt_variant="v1eq")
     assert len(m5eq.split()) >= int(len(m1v1.split()) * 0.92)
+
+
+# ---------------------------------------------------------------------------
+# 工具层回归（E5 偏差 3）：目录路径不得打断 run
+# ---------------------------------------------------------------------------
+
+def test_tool_calls_on_directory_paths_return_errors(tmp_path):
+    """模型把目录当文件写 / 打补丁时，工具返回 error 结果（与 read_file 对
+    目录的处理一致），而不是抛 IsADirectoryError 把整个 run 打断。"""
+    task = dict(TASK_FIELDS)
+    workspace, recorder, root, log = _make_run(tmp_path, task)
+    (root / "lib").mkdir()
+    (root / "lib" / "mapping.py").write_text("X = 1\n", encoding="utf-8")
+
+    result = workspace.write_file("lib", "")
+    assert result["status"] == "error" and "directory" in result["error"]
+
+    patch = "--- a/lib\n+++ b/lib\n@@ -1 +1 @@\n-a\n+b\n"
+    result = workspace.apply_patch(patch)
+    assert result["status"] == "error" and "lib" in result["error"]
+
+    # 目录及其内容原样保留；run 仍可继续并正常提交
+    assert (root / "lib" / "mapping.py").read_text(encoding="utf-8") == "X = 1\n"
+    assert workspace.submit("done.")["status"] == "ok"
