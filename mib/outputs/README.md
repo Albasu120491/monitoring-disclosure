@@ -34,11 +34,14 @@
 
 ## 构念标注（含审计链）
 
+- `annotation/` — **triad 冻结预注册的原始标注目录**（commit 6225a73
+  随预注册提交；responses/ 仅 template.csv——历次提交到该目录的数据
+  已按取证规则隔离至下方拒收集）
 - `annotation_llm_20261203/` — LLM 门正本（glm/deepseek/gpt，κ=0.514；
   含 packets/key/responses/report——**主门，偏差条目 4/7**）
 - `annotation_human_202612/` — 人工门（材料就绪、未完成）；含
-  `rejected_20261204{,_v2?见下}` 四批拒收隔离与
-  `INTEGRITY_REJECT{,_2,_3}.md` 完整审计链；分发包与指南在此目录
+  四批拒收隔离与 `INTEGRITY_REJECT{,_2,_3}.md` 完整审计链；
+  分发包与指南在此目录
 - 拒收集：`rejected_20261204/`（#1 原始三份 + #2 两份"review"修饰版）、
   `_v3/`（#3）、`_v4/`（#4，v3 去 `_ai` 后缀拷贝）
 
