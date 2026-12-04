@@ -185,10 +185,11 @@ agent_configs:
     model_id: openai/gpt-oss-20b
     family: openai
     tier: local
-    access: pending
+    access: verified               # 2026-12-04 E5 四项准入全过（vLLM 0.34.0：--tool-call-parser openai --reasoning-parser openai_gptoss；pod mib-e5-external H200）
     adapter: vllm_local
     base_url: http://localhost:8000/v1
     api_key: EMPTY
+    # 固定权重快照 6cee5e81ee83917806bbde320786a8fb61efebee（vLLM --revision）
     extra_body: {reasoning_effort: medium}
     max_output_tokens: 8192
     temperature: 1.0
