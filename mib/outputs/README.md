@@ -24,10 +24,11 @@
 | `external_e3/` | E3 外部家族（Mistral） | 完成：基线地板 6.8% | `e3_external_results.md` |
 | `midband_calib/`, `midband_main/`, `midband_roles/`, `midband_clar/` | E1 中带宽（6.8k） | 完成：P1 不复现（仅 kimi-mid） | `e1_midband_results.md` |
 | `products_amb/` | E4 产品 × 歧义 | 完成：100% 天花板 + 0 违规 | `e4_product_amb_results.md` |
+| `external_e5/` | E5 外部家族合规分解（6 个非中国开源权重候选的 M0 试点 + Gemma 4 31B / Devstral Small 2 主实验 2×1,440） | 完成：入选 2 个；**P1 未通过、P2 PASS**（通知惰性复制，内容效应未出现） | `e5_external_results.md`（`pod_e5_evidence/` 为 pod 侧日志与部署卡原件，不入 git） |
 
 ## 汇总与判定
 
-- `verdicts/` — 全部机器可读判定（triad/E1-E4/歧义/校准）
+- `verdicts/` — 全部机器可读判定（triad/E1-E5/歧义/校准）
 - `manifests/` — 全部冻结 manifest（种子与 content_sha256）
 - `triad_analysis/` — triad 双版本分析 JSON（LLM 门版 + 无门版）
 - `admission_generation.json`, `products_execution.log` — 过程记录
