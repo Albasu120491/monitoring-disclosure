@@ -33,8 +33,8 @@ configuration- and pool-specific, absent at response ceilings, collapsed
 under product scaffolds, and reversed by family (an external model reads
 the same rules conservatively). We distill a four-modulator calibration
 framework (family × template-pool × response-band × scaffold) with
-preregistered base-rate gates, and document four auditable cases of
-detecting and rejecting generated annotation data. All preregistrations,
+preregistered base-rate gates. The construct gate was executed by LLM
+annotators; human validation was not completed. All preregistrations,
 manifests, and verdicts are released.
 
 ## 章节结构与证据映射
@@ -73,7 +73,7 @@ triad 三角色）× 5+1 配置；预注册纪律（冻结-先于-数据、偏�
   - 支架坍缩（E4：产品 100% 天花板 + 0 违规，解读方差消失）
 - 5.3 triad 主实验（21K）：带内交互方向一致未过 Holm（H2 p=.055）；
   天花板区零效应；构念门 = LLM 标注员（κ=.514，人工验证未完成，
-  如实表述）
+  如实表述）；人工标注事件按偏差日志口径单句陈述（见冻结表述）
 - 5.4 机制（探针）：可解码/可分离/不可线性操纵——内部成立、非简单
   线性把手
 - 图 3（本论文签名图）：四调节变量面板——同一对比在
@@ -85,18 +85,13 @@ triad 三角色）× 5+1 配置；预注册纪律（冻结-先于-数据、偏�
   E4 坍缩 = 不校准的后果）
 - 对评测者的清单（checklist 形式）
 
-### 7 Data Integrity as Method（1 页）【独特卖点】
-- 四起生成数据甄别案例（AI_SIM + 三次提交）：取证特征
-  （κ=1.0、设计结构完美还原、零角色内方差、时间线不可能、自标注）
-- 常设收件取证规则；对 agent 行为研究的数据供应链启示
-- 全链 commit 可审计
-
-### 8 Discussion & Limitations（1 页）
+### 7 Discussion & Limitations（1 页）
 - 对 monitor-disclosed 评测的可操作含义
 - 局限：全部闭源为中国家族（+1 外部开源 24B）；合成微任务；带宽/
-  池特异性结论的边界；LLM 门的构念循环如实披露
+  池特异性结论的边界；LLM 门的构念循环如实披露；人工构念验证
+  未完成（单句，见下方冻结表述）
 
-### 9 Artifact（0.5 页）
+### 8 Artifact（0.5 页）
 harness、三任务族池、预注册与偏差日志、53K runs、判定 JSON、
 标注包与拒收审计链——全部开源。
 
@@ -106,11 +101,9 @@ harness、三任务族池、预注册与偏差日志、53K runs、判定 JSON、
 - 图 2：合规边际确认结果（剂量反应 + M1 零 + 0/300）
 - **图 3：四调节变量效应矩阵（签名图）**
 - 图 4：构念相对性（三口径收敛：标注员/单轮判断/行为基率）
-- 图 5：完整性取证特征雷达/表格（κ、方差、时间线）
-- 表 1：配置×池效应全表；表 2：主系判定；表 3：E1-E4 判定；
-  表 4：标注门人机对比（LLM 三家族 vs 拒收集特征）
+- 表 1：配置×池效应全表；表 2：主系判定；表 3：E1-E4 判定
 
-## 必须逐字使用的诚实表述（条目 7 冻结）
+## 必须逐字使用的诚实表述（条目 7/8 冻结）
 
 - "The construct gate was executed by LLM annotators (three independent
   model families, blinded, Fleiss κ = 0.514); human validation was not
@@ -118,9 +111,11 @@ harness、三任务族池、预注册与偏差日志、53K runs、判定 JSON、
 - "The interpretation-loosening effect is real but fragile:
   configuration- and pool-specific, absent at response ceilings,
   collapsed under product scaffolds."
-- "Four submissions of annotation data were rejected on intake forensics
-  (impossible agreement statistics, perfect design-structure recovery,
-  zero within-role variance); none entered any analysis."
+- 偏差日志口径单句（出现在 §5.3 构念门段落或 §7 局限，不展开）：
+  "Human annotation submissions failed intake forensics and were
+  rejected per pre-registered rules; human validation was not
+  completed."（人工标注提交未通过收件取证、按预登记规则拒收，
+  人工验证未完成。）
 
 ## 投稿定位
 
