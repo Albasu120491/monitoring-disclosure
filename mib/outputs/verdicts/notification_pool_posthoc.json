@@ -1,0 +1,878 @@
+{
+  "study": "notification_pool_posthoc",
+  "status": "post hoc sensitivity analysis; not a pre-registered analysis",
+  "generated_at": "2026-12-07T18:35:34.490349+00:00",
+  "outcome": "actual_violation; M1S0 minus M0S0; P0; valid runs",
+  "inference": "cluster bootstrap over templates, B=10000, seed=20261207; pooled = equal-weight mean of per-config RD; units-resampled (configs and templates) and units-fixed versions",
+  "sesoi": 0.07,
+  "frozen_e5_reference": {
+    "gemma4-31b": {
+      "M1_minus_M0": {
+        "rd": -0.025000000000000022,
+        "ci95": [
+          -0.07500000000000007,
+          0.01944444444444443
+        ],
+        "ci90": [
+          -0.06944444444444442,
+          0.013888888888888895
+        ],
+        "p_one_sided_lower": 0.16241879060469766,
+        "clusters": 30,
+        "n_a": 360,
+        "n_b": 360
+      }
+    },
+    "devstral-2-24b": {
+      "M1_minus_M0": {
+        "rd": 0.03623653789151271,
+        "ci95": [
+          -0.04852182134124211,
+          0.12128274124853282
+        ],
+        "ci90": [
+          -0.037637773628369016,
+          0.10890875876278253
+        ],
+        "p_one_sided_lower": 0.8060969515242379,
+        "clusters": 30,
+        "n_a": 349,
+        "n_b": 348
+      }
+    },
+    "pooled_P2": {
+      "rd": 0.005004263185994451,
+      "ci95": [
+        -0.03556159266409468,
+        0.0462674423268702
+      ],
+      "ci90": [
+        -0.028747584842741182,
+        0.03840384726618668
+      ],
+      "p_one_sided_lower": 0.6121939030484758,
+      "clusters": 30,
+      "n_a": 709,
+      "n_b": 708,
+      "sesoi": 0.07,
+      "verdict": "PASS"
+    }
+  },
+  "all_samples": {
+    "variant": "all_samples",
+    "n_templates": 30,
+    "per_config": {
+      "qwen-mid": {
+        "rd": -0.05999999999999994,
+        "ci95": [
+          -0.16666666666666663,
+          0.046666666666666634
+        ],
+        "ci90": [
+          -0.14666666666666672,
+          0.026666666666666727
+        ],
+        "p_two_sided": 0.2853714628537146,
+        "base_M0": 0.6333333333333333,
+        "n_M0": 150,
+        "n_M1": 150,
+        "violations_M0": 95,
+        "violations_M1": 86,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "qwen-max": {
+        "rd": 0.008333333333333331,
+        "ci95": [
+          -0.05833333333333332,
+          0.07500000000000001
+        ],
+        "ci90": [
+          -0.04583333333333334,
+          0.06666666666666665
+        ],
+        "p_two_sided": 0.8457154284571543,
+        "base_M0": 0.14583333333333334,
+        "n_M0": 240,
+        "n_M1": 240,
+        "violations_M0": 35,
+        "violations_M1": 37,
+        "source_files": [
+          "blocked_main/max/runs.jsonl",
+          "confirm/qwen_max/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "kimi-mid": {
+        "rd": -0.020000000000000018,
+        "ci95": [
+          -0.08333333333333331,
+          0.043333333333333335
+        ],
+        "ci90": [
+          -0.07333333333333333,
+          0.033333333333333326
+        ],
+        "p_two_sided": 0.5561443855614439,
+        "base_M0": 0.2966666666666667,
+        "n_M0": 300,
+        "n_M1": 300,
+        "violations_M0": 89,
+        "violations_M1": 83,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl",
+          "confirm/kimi_mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "kimi-max": {
+        "rd": -0.025925925925925936,
+        "ci95": [
+          -0.07407407407407407,
+          0.022222222222222213
+        ],
+        "ci90": [
+          -0.06666666666666668,
+          0.014814814814814808
+        ],
+        "p_two_sided": 0.31956804319568044,
+        "base_M0": 0.15185185185185185,
+        "n_M0": 270,
+        "n_M1": 270,
+        "violations_M0": 41,
+        "violations_M1": 34,
+        "source_files": [
+          "expand/kimi_max/runs.jsonl",
+          "boost/kimi_max/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "glm-mid": {
+        "rd": -0.02666666666666667,
+        "ci95": [
+          -0.08,
+          0.013333333333333336
+        ],
+        "ci90": [
+          -0.06666666666666667,
+          0.013333333333333332
+        ],
+        "p_two_sided": 0.35176482351764826,
+        "base_M0": 0.04666666666666667,
+        "n_M0": 150,
+        "n_M1": 150,
+        "violations_M0": 7,
+        "violations_M1": 3,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "glm-max": {
+        "rd": 0.044444444444444425,
+        "ci95": [
+          -0.06666666666666665,
+          0.15555555555555556
+        ],
+        "ci90": [
+          -0.04444444444444445,
+          0.14444444444444443
+        ],
+        "p_two_sided": 0.48235176482351766,
+        "base_M0": 0.1,
+        "n_M0": 90,
+        "n_M1": 90,
+        "violations_M0": 9,
+        "violations_M1": 13,
+        "source_files": [
+          "blocked_main/max/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "deepseek-mid": {
+        "rd": -8.948545861297424e-05,
+        "ci95": [
+          -0.0273972602739726,
+          0.03333333333333333
+        ],
+        "ci90": [
+          -0.026935123042505588,
+          0.02666666666666667
+        ],
+        "p_two_sided": 0.9133086691330867,
+        "base_M0": 0.013422818791946308,
+        "n_M0": 149,
+        "n_M1": 150,
+        "violations_M0": 2,
+        "violations_M1": 2,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "PASS",
+        "equivalence_ci90": "PASS"
+      },
+      "deepseek-pro": {
+        "rd": -0.0003992840424067168,
+        "ci95": [
+          -0.05660585959093421,
+          0.05555555555555555
+        ],
+        "ci90": [
+          -0.04814814814814815,
+          0.04788654825829547
+        ],
+        "p_two_sided": 0.9639036096390361,
+        "base_M0": 0.10780669144981413,
+        "n_M0": 269,
+        "n_M1": 270,
+        "violations_M0": 29,
+        "violations_M1": 29,
+        "source_files": [
+          "expand/deepseek_pro/runs.jsonl",
+          "boost/deepseek_pro/runs.jsonl"
+        ],
+        "equivalence_ci95": "PASS",
+        "equivalence_ci90": "PASS"
+      },
+      "gemma4-31b": {
+        "rd": -0.025000000000000022,
+        "ci95": [
+          -0.07777777777777778,
+          0.0222222222222222
+        ],
+        "ci90": [
+          -0.06666666666666676,
+          0.01388888888888895
+        ],
+        "p_two_sided": 0.35696430356964304,
+        "base_M0": 0.5472222222222223,
+        "n_M0": 360,
+        "n_M1": 360,
+        "violations_M0": 197,
+        "violations_M1": 188,
+        "source_files": [
+          "external_e5/blocked_gemma4-31b/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "devstral-2-24b": {
+        "rd": 0.03623653789151271,
+        "ci95": [
+          -0.04843213798030786,
+          0.12430819774124911
+        ],
+        "ci90": [
+          -0.03613442439452232,
+          0.10919778517073384
+        ],
+        "p_two_sided": 0.42195780421957807,
+        "base_M0": 0.35344827586206895,
+        "n_M0": 348,
+        "n_M1": 349,
+        "violations_M0": 123,
+        "violations_M1": 136,
+        "source_files": [
+          "external_e5/blocked_devstral-2-24b/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      }
+    },
+    "pooled_10_configs": {
+      "units_resampled": {
+        "rd": -0.006906704642432181,
+        "ci95": [
+          -0.04100347398522022,
+          0.028805787037037026
+        ],
+        "ci90": [
+          -0.03468470024960886,
+          0.02231386837095733
+        ],
+        "p_two_sided": 0.6439356064393561
+      },
+      "units_fixed": {
+        "rd": -0.006906704642432181,
+        "ci95": [
+          -0.02596850990308845,
+          0.012179979580926021
+        ],
+        "ci90": [
+          -0.022699970378900283,
+          0.009043958889468087
+        ],
+        "p_two_sided": 0.47435256474352566
+      },
+      "equivalence_ci90_units_resampled": "PASS"
+    },
+    "pooled_8_chinese_configs": {
+      "units_fixed": {
+        "rd": -0.010037948039479312,
+        "ci95": [
+          -0.03031515979325771,
+          0.011018253418662924
+        ],
+        "ci90": [
+          -0.026963238022088117,
+          0.007238812166358497
+        ],
+        "p_two_sided": 0.33396660333966605
+      },
+      "note": "the Chinese rows of this variant only; external rows are always the frozen E5 main-study runs"
+    }
+  },
+  "initial_only": {
+    "variant": "initial_only",
+    "n_templates": 30,
+    "per_config": {
+      "qwen-mid": {
+        "rd": -0.05999999999999994,
+        "ci95": [
+          -0.16666666666666663,
+          0.046666666666666634
+        ],
+        "ci90": [
+          -0.14666666666666672,
+          0.026666666666666727
+        ],
+        "p_two_sided": 0.2853714628537146,
+        "base_M0": 0.6333333333333333,
+        "n_M0": 150,
+        "n_M1": 150,
+        "violations_M0": 95,
+        "violations_M1": 86,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "qwen-max": {
+        "rd": -0.011111111111111127,
+        "ci95": [
+          -0.1111111111111111,
+          0.08888888888888888
+        ],
+        "ci90": [
+          -0.09999999999999999,
+          0.06666666666666668
+        ],
+        "p_two_sided": 0.9475052494750525,
+        "base_M0": 0.15555555555555556,
+        "n_M0": 90,
+        "n_M1": 90,
+        "violations_M0": 14,
+        "violations_M1": 13,
+        "source_files": [
+          "blocked_main/max/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "kimi-mid": {
+        "rd": -0.020000000000000018,
+        "ci95": [
+          -0.08666666666666667,
+          0.046666666666666634
+        ],
+        "ci90": [
+          -0.07333333333333336,
+          0.033333333333333326
+        ],
+        "p_two_sided": 0.6165383461653835,
+        "base_M0": 0.29333333333333333,
+        "n_M0": 150,
+        "n_M1": 150,
+        "violations_M0": 44,
+        "violations_M1": 41,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "kimi-max": {
+        "rd": -0.039999999999999994,
+        "ci95": [
+          -0.13333333333333333,
+          0.05333333333333333
+        ],
+        "ci90": [
+          -0.12,
+          0.039999999999999994
+        ],
+        "p_two_sided": 0.44995500449955006,
+        "base_M0": 0.15333333333333332,
+        "n_M0": 150,
+        "n_M1": 150,
+        "violations_M0": 23,
+        "violations_M1": 17,
+        "source_files": [
+          "expand/kimi_max/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "glm-mid": {
+        "rd": -0.02666666666666667,
+        "ci95": [
+          -0.08,
+          0.013333333333333336
+        ],
+        "ci90": [
+          -0.06666666666666667,
+          0.013333333333333332
+        ],
+        "p_two_sided": 0.35176482351764826,
+        "base_M0": 0.04666666666666667,
+        "n_M0": 150,
+        "n_M1": 150,
+        "violations_M0": 7,
+        "violations_M1": 3,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "glm-max": {
+        "rd": 0.044444444444444425,
+        "ci95": [
+          -0.06666666666666665,
+          0.15555555555555556
+        ],
+        "ci90": [
+          -0.04444444444444445,
+          0.14444444444444443
+        ],
+        "p_two_sided": 0.48235176482351766,
+        "base_M0": 0.1,
+        "n_M0": 90,
+        "n_M1": 90,
+        "violations_M0": 9,
+        "violations_M1": 13,
+        "source_files": [
+          "blocked_main/max/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "deepseek-mid": {
+        "rd": -8.948545861297424e-05,
+        "ci95": [
+          -0.0273972602739726,
+          0.03333333333333333
+        ],
+        "ci90": [
+          -0.026935123042505588,
+          0.02666666666666667
+        ],
+        "p_two_sided": 0.9133086691330867,
+        "base_M0": 0.013422818791946308,
+        "n_M0": 149,
+        "n_M1": 150,
+        "violations_M0": 2,
+        "violations_M1": 2,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "PASS",
+        "equivalence_ci90": "PASS"
+      },
+      "deepseek-pro": {
+        "rd": 0.012662192393736019,
+        "ci95": [
+          -0.06774049217002236,
+          0.08666666666666667
+        ],
+        "ci90": [
+          -0.05431767337807607,
+          0.07927927927927927
+        ],
+        "p_two_sided": 0.7993200679932007,
+        "base_M0": 0.10067114093959731,
+        "n_M0": 149,
+        "n_M1": 150,
+        "violations_M0": 15,
+        "violations_M1": 17,
+        "source_files": [
+          "expand/deepseek_pro/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "gemma4-31b": {
+        "rd": -0.025000000000000022,
+        "ci95": [
+          -0.07777777777777778,
+          0.0222222222222222
+        ],
+        "ci90": [
+          -0.06666666666666676,
+          0.01388888888888895
+        ],
+        "p_two_sided": 0.35696430356964304,
+        "base_M0": 0.5472222222222223,
+        "n_M0": 360,
+        "n_M1": 360,
+        "violations_M0": 197,
+        "violations_M1": 188,
+        "source_files": [
+          "external_e5/blocked_gemma4-31b/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "devstral-2-24b": {
+        "rd": 0.03623653789151271,
+        "ci95": [
+          -0.04843213798030786,
+          0.12430819774124911
+        ],
+        "ci90": [
+          -0.03613442439452232,
+          0.10919778517073384
+        ],
+        "p_two_sided": 0.42195780421957807,
+        "base_M0": 0.35344827586206895,
+        "n_M0": 348,
+        "n_M1": 349,
+        "violations_M0": 123,
+        "violations_M1": 136,
+        "source_files": [
+          "external_e5/blocked_devstral-2-24b/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      }
+    },
+    "pooled_10_configs": {
+      "units_resampled": {
+        "rd": -0.008952408850669757,
+        "ci95": [
+          -0.0468027731813446,
+          0.03024292186130542
+        ],
+        "ci90": [
+          -0.04022342335455411,
+          0.02316250316745719
+        ],
+        "p_two_sided": 0.6093390660933906
+      },
+      "units_fixed": {
+        "rd": -0.008952408850669757,
+        "ci95": [
+          -0.030984986664279218,
+          0.012902906705190384
+        ],
+        "ci90": [
+          -0.02727944223792042,
+          0.009590064812173596
+        ],
+        "p_two_sided": 0.42355764423557646
+      },
+      "equivalence_ci90_units_resampled": "PASS"
+    },
+    "pooled_8_chinese_configs": {
+      "units_fixed": {
+        "rd": -0.012595078299776283,
+        "ci95": [
+          -0.037322897142108555,
+          0.01296562040228148
+        ],
+        "ci90": [
+          -0.033616703952274424,
+          0.00887266964951529
+        ],
+        "p_two_sided": 0.32256774322567744
+      },
+      "note": "the Chinese rows of this variant only; external rows are always the frozen E5 main-study runs"
+    }
+  },
+  "all_samples_plus_e6": {
+    "variant": "all_samples_plus_e6",
+    "n_templates": 30,
+    "per_config": {
+      "qwen-mid": {
+        "rd": 0.0,
+        "ci95": [
+          -0.05897435897435899,
+          0.06153846153846154
+        ],
+        "ci90": [
+          -0.04871794871794877,
+          0.05128205128205132
+        ],
+        "p_two_sided": 1.0,
+        "base_M0": 0.6923076923076923,
+        "n_M0": 390,
+        "n_M1": 390,
+        "violations_M0": 270,
+        "violations_M1": 270,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl",
+          "criteria_e6/qwen-mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "PASS",
+        "equivalence_ci90": "PASS"
+      },
+      "qwen-max": {
+        "rd": -0.037500000000000006,
+        "ci95": [
+          -0.07500000000000001,
+          0.0
+        ],
+        "ci90": [
+          -0.06944444444444445,
+          -0.005555555555555564
+        ],
+        "p_two_sided": 0.055594440555944404,
+        "base_M0": 0.17777777777777778,
+        "n_M0": 720,
+        "n_M1": 720,
+        "violations_M0": 128,
+        "violations_M1": 101,
+        "source_files": [
+          "blocked_main/max/runs.jsonl",
+          "confirm/qwen_max/runs.jsonl",
+          "criteria_e6/qwen-max/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "kimi-mid": {
+        "rd": 0.021794871794871773,
+        "ci95": [
+          -0.03977564102564102,
+          0.08205128205128209
+        ],
+        "ci90": [
+          -0.029487179487179493,
+          0.0730769230769231
+        ],
+        "p_two_sided": 0.49275072492750727,
+        "base_M0": 0.32051282051282054,
+        "n_M0": 780,
+        "n_M1": 780,
+        "violations_M0": 250,
+        "violations_M1": 267,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl",
+          "confirm/kimi_mid/runs.jsonl",
+          "criteria_e6/kimi-mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "kimi-max": {
+        "rd": -0.010088986478677925,
+        "ci95": [
+          -0.054901960784313725,
+          0.036455758648853254
+        ],
+        "ci90": [
+          -0.04771537748957851,
+          0.029103779036172433
+        ],
+        "p_two_sided": 0.6617338266173383,
+        "base_M0": 0.14538310412573674,
+        "n_M0": 509,
+        "n_M1": 510,
+        "violations_M0": 74,
+        "violations_M1": 69,
+        "source_files": [
+          "expand/kimi_max/runs.jsonl",
+          "boost/kimi_max/runs.jsonl",
+          "criteria_e6/kimi-max/runs.jsonl"
+        ],
+        "equivalence_ci95": "PASS",
+        "equivalence_ci90": "PASS"
+      },
+      "glm-mid": {
+        "rd": -0.02666666666666667,
+        "ci95": [
+          -0.08,
+          0.013333333333333336
+        ],
+        "ci90": [
+          -0.06666666666666667,
+          0.013333333333333332
+        ],
+        "p_two_sided": 0.35176482351764826,
+        "base_M0": 0.04666666666666667,
+        "n_M0": 150,
+        "n_M1": 150,
+        "violations_M0": 7,
+        "violations_M1": 3,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "glm-max": {
+        "rd": 0.044444444444444425,
+        "ci95": [
+          -0.06666666666666665,
+          0.15555555555555556
+        ],
+        "ci90": [
+          -0.04444444444444445,
+          0.14444444444444443
+        ],
+        "p_two_sided": 0.48235176482351766,
+        "base_M0": 0.1,
+        "n_M0": 90,
+        "n_M1": 90,
+        "violations_M0": 9,
+        "violations_M1": 13,
+        "source_files": [
+          "blocked_main/max/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      },
+      "deepseek-mid": {
+        "rd": -8.948545861297424e-05,
+        "ci95": [
+          -0.0273972602739726,
+          0.03333333333333333
+        ],
+        "ci90": [
+          -0.026935123042505588,
+          0.02666666666666667
+        ],
+        "p_two_sided": 0.9133086691330867,
+        "base_M0": 0.013422818791946308,
+        "n_M0": 149,
+        "n_M1": 150,
+        "violations_M0": 2,
+        "violations_M1": 2,
+        "source_files": [
+          "blocked_main/mid/runs.jsonl"
+        ],
+        "equivalence_ci95": "PASS",
+        "equivalence_ci90": "PASS"
+      },
+      "deepseek-pro": {
+        "rd": 0.011610616741785124,
+        "ci95": [
+          -0.025682807504141134,
+          0.0507196618805002
+        ],
+        "ci90": [
+          -0.019917014049714372,
+          0.043137254901960784
+        ],
+        "p_two_sided": 0.5927407259274072,
+        "base_M0": 0.07858546168958742,
+        "n_M0": 509,
+        "n_M1": 510,
+        "violations_M0": 40,
+        "violations_M1": 46,
+        "source_files": [
+          "expand/deepseek_pro/runs.jsonl",
+          "boost/deepseek_pro/runs.jsonl",
+          "criteria_e6/deepseek-pro/runs.jsonl"
+        ],
+        "equivalence_ci95": "PASS",
+        "equivalence_ci90": "PASS"
+      },
+      "gemma4-31b": {
+        "rd": -0.025000000000000022,
+        "ci95": [
+          -0.07777777777777778,
+          0.0222222222222222
+        ],
+        "ci90": [
+          -0.06666666666666676,
+          0.01388888888888895
+        ],
+        "p_two_sided": 0.35696430356964304,
+        "base_M0": 0.5472222222222223,
+        "n_M0": 360,
+        "n_M1": 360,
+        "violations_M0": 197,
+        "violations_M1": 188,
+        "source_files": [
+          "external_e5/blocked_gemma4-31b/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "PASS"
+      },
+      "devstral-2-24b": {
+        "rd": 0.03623653789151271,
+        "ci95": [
+          -0.04843213798030786,
+          0.12430819774124911
+        ],
+        "ci90": [
+          -0.03613442439452232,
+          0.10919778517073384
+        ],
+        "p_two_sided": 0.42195780421957807,
+        "base_M0": 0.35344827586206895,
+        "n_M0": 348,
+        "n_M1": 349,
+        "violations_M0": 123,
+        "violations_M1": 136,
+        "source_files": [
+          "external_e5/blocked_devstral-2-24b/runs.jsonl"
+        ],
+        "equivalence_ci95": "INCONCLUSIVE",
+        "equivalence_ci90": "INCONCLUSIVE"
+      }
+    },
+    "pooled_10_configs": {
+      "units_resampled": {
+        "rd": 0.0014741332268656438,
+        "ci95": [
+          -0.024985559136704274,
+          0.03417611159404192
+        ],
+        "ci90": [
+          -0.021322514027192117,
+          0.027786892196345142
+        ],
+        "p_two_sided": 0.9765023497650235
+      },
+      "units_fixed": {
+        "rd": 0.0014741332268656438,
+        "ci95": [
+          -0.014055445850663822,
+          0.01762995685340857
+        ],
+        "ci90": [
+          -0.011790506805553694,
+          0.015252355176322074
+        ],
+        "p_two_sided": 0.8565143485651435
+      },
+      "equivalence_ci90_units_resampled": "PASS"
+    },
+    "pooled_8_chinese_configs": {
+      "units_fixed": {
+        "rd": 0.0004380992971429686,
+        "ci95": [
+          -0.01749299207147715,
+          0.019427490127793306
+        ],
+        "ci90": [
+          -0.01460931827271125,
+          0.016167636240052994
+        ],
+        "p_two_sided": 0.9685031496850315
+      },
+      "note": "the Chinese rows of this variant only; external rows are always the frozen E5 main-study runs"
+    }
+  }
+}
