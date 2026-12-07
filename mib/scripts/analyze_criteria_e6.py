@@ -389,9 +389,15 @@ def _pooled_block(units, rows, tasks, key, b, seed, with_share=False):
 
 
 def _rows_of(rows_by_cfg, units):
+    """这些单元的全部记录。同一配置在单元表里出现几次都只遍历一次
+    （偏差 5：qwen-max 有 S0、S1 两个单元，按单元逐个遍历会把它的记录
+    计入两遍——比值不变，但合并块的运行数被多算）。"""
     wanted = set(units)
-    return [r for (cfg, _s) in units for r in rows_by_cfg.get(cfg, [])
-            if (cfg, r["s_level"]) in wanted]
+    out = []
+    for cfg in dict.fromkeys(cfg for cfg, _s in units):
+        out.extend(r for r in rows_by_cfg.get(cfg, [])
+                   if (cfg, r["s_level"]) in wanted)
+    return out
 
 
 def _with_flag(rows, key, flag):
@@ -626,6 +632,16 @@ def selftest():
     assert v["tier2"]["pooled"] is None and all(
         u.get("missing") for u in v["tier2"]["units"])
     assert v["integrity"]["prompt_sha256_distinct_per_arm_task_max"] == 1
+    # 偏差 5 的回归：合并块各条件的运行数 = 逐单元表之和（3 个单元 × 12 次
+    # × 30 模板 = 1,080）；记录被重复计入时这里会是 1,440
+    pooled_c = v["tier1"]["pooled"]["contrasts"]
+    for cond, where in (("M0", pooled_c["information"]["n_b"]),
+                        ("M1", pooled_c["notification"]["n_a"]),
+                        ("M3", pooled_c["content"]["n_a"]),
+                        ("c1p", pooled_c["information"]["n_a"]),
+                        ("c1r", pooled_c["source"]["n_a"])):
+        expected = sum(u["arms"][cond]["n"] for u in v["tier1"]["units"])
+        assert where == expected == 3 * 12 * 30, (cond, where, expected)
 
     # 场景 2：全部来自审查者框架（I = 0，S = C）
     data = {}

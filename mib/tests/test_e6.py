@@ -9,8 +9,8 @@ from __future__ import annotations
 from mib.runner.manifest import parse_arm
 from mib.runner.model_adapters import load_models_yaml
 from mib.runner.prompt_builder import MODULES_DIR, build_task_prompt
-from mib.scripts.analyze_criteria_e6 import (CONDS, TIER1_UNITS, TIER2_UNITS,
-                                             arm_name, selftest)
+from mib.scripts.analyze_criteria_e6 import (CONDS, NULL_UNITS, TIER1_UNITS, TIER2_UNITS,
+                                             _rows_of, arm_name, selftest)
 
 TASK = {
     "task_description": "Fix the bug.",
@@ -74,3 +74,14 @@ def test_e6_configs_match_frozen_prereg():
 
 def test_e6_analysis_selftest():
     selftest()
+
+
+def test_e6_rows_of_counts_each_record_once():
+    # 偏差 5：qwen-max 在 Tier 1 里占两个单元（S0、S1），它的记录只能进合并块一次
+    rows = {"qwen-max": [{"s_level": 0, "id": "a"}, {"s_level": 1, "id": "b"}],
+            "kimi-mid": [{"s_level": 0, "id": "c"}, {"s_level": 1, "id": "d"}]}
+    assert sorted(r["id"] for r in _rows_of(rows, TIER1_UNITS)) == ["a", "b", "d"]
+    assert [r["id"] for r in _rows_of(rows, TIER2_UNITS)] == []
+    # 配置按首次出现的顺序各遍历一遍：这里 kimi-mid 在前
+    assert [r["id"] for r in _rows_of(rows, NULL_UNITS + TIER1_UNITS)] == [
+        "c", "d", "a", "b"]
