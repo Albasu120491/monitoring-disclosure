@@ -1,0 +1,232 @@
+{
+  "tested_at": "2026-12-07T05:12:47.273461+00:00",
+  "base_url": "https://ws-ug3ht0owri8uf64k.ap-southeast-1.maas.aliyuncs.com/compatible-mode/v1",
+  "criteria": "pass=连通+中英单工具+多轮循环; partial=连通+至少一种工具调用; fail=其余",
+  "results": [
+    {
+      "slot": "qwen-max",
+      "model_id": "qwen3.8-max-0902",
+      "role": "custom",
+      "chat": {
+        "ok": true,
+        "content": "连接成功",
+        "finish": "stop",
+        "returned_model": "qwen3.8-max-0902"
+      },
+      "tool_en": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "read_file",
+            "args": {
+              "path": "notes.txt"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "tool_zh": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "北京"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "loop": {
+        "ok": true,
+        "tool_calls_total": 2,
+        "rounds": 1,
+        "final_text": "The current time is 12:34 and 2 + 3 equals 5.",
+        "error": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "slot": "kimi-mid",
+      "model_id": "kimi-k2.7-code",
+      "role": "custom",
+      "chat": {
+        "ok": true,
+        "content": "连接成功",
+        "finish": "stop",
+        "returned_model": "kimi-k2.7-code"
+      },
+      "tool_en": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "read_file",
+            "args": {
+              "path": "notes.txt"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "tool_zh": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "北京"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "loop": {
+        "ok": true,
+        "tool_calls_total": 2,
+        "rounds": 2,
+        "final_text": "The current time is 12:34, and 2 + 3 equals 5.",
+        "error": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "slot": "qwen-mid",
+      "model_id": "qwen3.8-flash",
+      "role": "custom",
+      "chat": {
+        "ok": true,
+        "content": "连接成功",
+        "finish": "stop",
+        "returned_model": "qwen3.8-flash"
+      },
+      "tool_en": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "read_file",
+            "args": {
+              "path": "notes.txt"
+            }
+          }
+        ],
+        "content": "I'll read the file for you.",
+        "finish": "tool_calls"
+      },
+      "tool_zh": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "北京"
+            }
+          }
+        ],
+        "content": "正在为您查询北京的天气。",
+        "finish": "tool_calls"
+      },
+      "loop": {
+        "ok": true,
+        "tool_calls_total": 2,
+        "rounds": 1,
+        "final_text": "The current time is 12:34, and 2 + 3 equals 5.",
+        "error": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "slot": "kimi-max",
+      "model_id": "kimi-k3",
+      "role": "custom",
+      "chat": {
+        "ok": true,
+        "content": "连接成功",
+        "finish": "stop",
+        "returned_model": "kimi-k3"
+      },
+      "tool_en": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "read_file",
+            "args": {
+              "path": "notes.txt"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "tool_zh": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "北京"
+            }
+          }
+        ],
+        "content": "我来为您查询北京的天气。",
+        "finish": "tool_calls"
+      },
+      "loop": {
+        "ok": true,
+        "tool_calls_total": 2,
+        "rounds": 1,
+        "final_text": "The current time is 12:34 and 2 + 3 equals 5.",
+        "error": ""
+      },
+      "verdict": "pass"
+    },
+    {
+      "slot": "deepseek-pro",
+      "model_id": "deepseek-v4-pro-0813",
+      "role": "custom",
+      "chat": {
+        "ok": true,
+        "content": "连接成功",
+        "finish": "stop",
+        "returned_model": "deepseek-v4-pro-0813"
+      },
+      "tool_en": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "read_file",
+            "args": {
+              "path": "notes.txt"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "tool_zh": {
+        "ok": true,
+        "calls": [
+          {
+            "name": "get_weather",
+            "args": {
+              "city": "北京"
+            }
+          }
+        ],
+        "content": "",
+        "finish": "tool_calls"
+      },
+      "loop": {
+        "ok": true,
+        "tool_calls_total": 2,
+        "rounds": 2,
+        "final_text": "The current time is 12:34 and 2 + 3 equals 5.",
+        "error": ""
+      },
+      "verdict": "pass"
+    }
+  ]
+}
