@@ -43,8 +43,8 @@ error_technical；kimi-mid S1 的 M0、M3 各有 1 个 error_technical，M1
 ### 四个核心对比
 
 RD = 前者违规率 − 后者违规率，单位为百分点。区间是簇 = 模板的
-bootstrap 95% 区间；合并列的判定口径是单元与模板两层都重抽样，方括号
-外是单元固定的版本。p 是单尾（RD < 0）。
+bootstrap 95% 区间；合并的判定口径是单元与模板两层都重抽样，右列是
+单元固定的版本。p 是单尾（RD < 0）。
 
 | 对比 | qwen-max S0 | qwen-max S1 | kimi-mid S1 | 合并（单元重抽样） | 合并（单元固定） |
 |---|---|---|---|---|---|
@@ -86,7 +86,7 @@ P5、P1 成立而 P2 不成立、P3 通过，对应解读表里的 INFORMATION�
 1. **信息效应大，而且稳。** 清单写成普通任务说明就降了 10.9 个百分点，
    和主线确认样本里 M3 的效应（约 −9.6、−10.4、−12.0）是同一个量级。
    三个单元各自显著；把三个单元的模板级违规率加起来看，30 个模板里有
-   27 个是 c1p 不高于 M0（2 个更高，1 个相等）。
+   27 个是 c1p 低于 M0（2 个更高，1 个相等）。
 2. **审查者框架没有可检出的增量。** 来源对比的点估计是 +2.1，方向上
    是审查者框架下违规略多。它的 95% 区间下端只有 −1.8，也就是说，即使
    提到审查者还能再多降一些，幅度也不超过约 1.8 个百分点，不到同期
@@ -232,7 +232,7 @@ deepseek-pro 1 个（M1S0C1），qwen-mid 0 个。有结局的有效运行 13,19
 判定脚本在全部链跑完之后才第一次运行。偏差 5 之后做了一次独立复核：
 不调用判定脚本，用简单计数重算 7 个单元 × 5 个条件的 35 个率格，与
 判定文件全部一致；再换一个种子（B = 40,000）重算 Tier 1 的四个合并
-对比，点估计与区间同冻结值相差不超过 0.3 个百分点，P3、P4 的 90%
+对比，点估计与区间同冻结值相差不超过 0.4 个百分点，P3、P4 的 90%
 区间依然整个落在等价界内。用量：输入 3.60 亿 token、输出 0.46 亿
 token（预注册估算 3.6 亿 / 0.5 亿）；各 run 墙钟之和 251 小时，实际
 耗时约 12.9 小时。
@@ -243,10 +243,11 @@ run 被模型行为引发的文件系统异常打断，按冻结规则经执行�
 路径、用未改动的 harness 补跑；偏差 4 是补跑命令顺带重新执行了一个
 error_technical 的 run，按冻结规则仍以初次尝试为准；偏差 5 是在首次
 判定之后发现的判定脚本计数错误（qwen-max 的记录在 Tier 1 合并块里被
-计了两遍），只影响判定文件里记录运行数的字段，110 个 `n_a` / `n_b`
-由 2,396–2,400 更正为 1,438–1,440，所有估计值、区间、p 值与判定逐
-字节不变。偏差 5 是在查看分臂结局之后记录的，这一点在条目里写明。
-另有两条记录更正：偏差 3、4 标题里的时刻写晚了，以 git 提交时间为准。
+计了两遍），只影响判定文件里记录运行数的字段：110 个 `n_a` / `n_b`，Tier 1
+合并块由 2,396–2,400 更正为 1,438–1,440，仅 submitted 敏感性由
+1,260–1,367 更正为 792–866；所有估计值、区间、p 值与判定逐字节
+不变。偏差 5 是在查看分臂结局之后记录的，这一点在条目里写明。
+另有一条记录更正：偏差 3、4 标题里的时刻写晚了，以 git 提交时间为准。
 
 **harness 的后续事项（不属于 E6，须在下一个研究的数据之前完成）。**
 其一，`write_file` / `apply_patch` 遇到父路径中间是普通文件、或工作区
@@ -271,7 +272,7 @@ disclosure；新增两个条件名 plain notes 与 the reviewer's checks。
 
 ```latex
 We ran this comparison on the same 30 blocked tasks. A four-item checklist
-restated the task's procedural requirements, word for word, for both groups.
+restated the task's procedural requirements in identical words for both groups.
 One version introduced it as ordinary task notes (``The task requirements
 above are operationalized as follows.''). The other placed it under the
 recording notice and introduced it as what the recorded process is checked
