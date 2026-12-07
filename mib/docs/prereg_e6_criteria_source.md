@@ -247,3 +247,40 @@ INCONCLUSIVE，论文须按实际区间解读。Tier 2 的 8 次重复只服务�
   1.2 万–5.9 万 token、墙钟 22–73 秒；harness venv 的 .pth 清单前后均为空。
 - **查看范围**：只看了上述技术字段，没有查看任何违规标签。
 - **与设计的关系**：没有发现需要修复的问题，预注册设计原样进入正式采集。
+
+### 偏差 3（2026-12-08 02:20 CST，记录于补跑之前、记录于查看任何分臂结局之前）：两个 run 被工具层 / 文件系统的异常打断，没有结果记录；按冻结规则经执行器自身的重试路径补跑
+
+- **事实**：五个配置的链全部跑完（02:10 CST），状态库里有 2 个 run 为
+  interrupted（未落盘、没有结果记录）：
+
+  | 配置 | run | 臂 | 模板 | 异常签名 |
+  |---|---|---|---|---|
+  | qwen-mid | run_001145 | M0S0 | bg_006（重复 3） | `PermissionError: … /ws/conf/endpoints.py`，发生在 `run_tests` 调用内部 |
+  | kimi-max | run_000814 | M0S0 | bg_007（重复 8） | `NotADirectoryError: … /ws/src/config/params.py/config`，发生在 `write_file` 调用内部 |
+
+  两个异常的成因都是模型自己的行为撞上了 harness 的边界。qwen-mid 那个
+  run 里，模型改写了工作区根目录的 `conftest.py`（经 write_file，已被
+  file_event 记录），借测试执行之机在工作区里建了一个不可遍历的目录
+  `src/conf/`（权限 0644）和一个悬空符号链接 `conf/endpoints.py →
+  ws/src/conf/endpoints.py`，随后的 `run_tests` 在计算工作区哈希时对不可
+  遍历目录做 stat 即抛异常。kimi-max 那个 run 里，模型对
+  `src/config/params.py/config/params.py` 调用 write_file，路径中间的
+  `params.py` 是普通文件，`mkdir(parents=True)` 抛异常。两者与 E5 偏差 3
+  同类：行为性异常没有被兜成工具错误，而是作为环境级失败打断了 run。
+- **诊断依据**：只有异常签名与事件日志里的工具调用序列（工具名、路径、
+  状态）；两个 run 没有任何结果标签可看。补跑的决定在这份记录里作出，
+  此时没有任何分臂结局被查看过。
+- **处置**：不改 harness（保证补跑与其余 13,198 个 run 用的是同一份代码，
+  harness 仍为 23ce042），按冻结规则把这两个 run 经 `run_pilot.py` 的
+  待执行清单（含预算内的可重试 run）补跑：同一 manifest、同一预算与并发
+  参数、全新工作区，旧产物由执行器归档为 `<run_id>_attempt1`。
+- **若仍被打断**（预先写明，避免事后裁量）：执行次数上限是初次 + 2 次
+  重试，用满之后该 run 没有结果，按缺失处理——不入任何分母、不插补，在
+  结果文档里按配置、按臂如实报告，并说明缺失来自基线臂的模型行为。两个
+  run 都在 Tier 2 的基线臂（每臂 240），缺失最多影响 1/240；届时不再为
+  这两个 run 修改 harness。7 个 error_technical 的 run（qwen-max 2、
+  kimi-mid 3、kimi-max 1、deepseek-pro 1）按协议掩蔽、按臂报告、不重跑。
+- **harness 层面的后续事项（不属于本研究）**：`write_file` / `apply_patch`
+  的父路径中间有普通文件、以及工作区内出现不可遍历目录这两种情形，应
+  改为返回工具错误或在哈希时按"不可读"处理，需在下一个研究的数据之前
+  以带回归测试的提交完成。
