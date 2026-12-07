@@ -334,6 +334,18 @@ def predictions_from(pooled, units):
 # 分析
 # ---------------------------------------------------------------------------
 
+def _first_attempt_only(rows):
+    """同一 run_id 只保留最早的一条记录（初次尝试的结局为准；偏差 4）。
+    runs.jsonl 只追加，记录按完成先后排列。被拒绝的较晚尝试不进任何分析。"""
+    seen, out = set(), []
+    for r in rows:
+        if r["run_id"] in seen:
+            continue
+        seen.add(r["run_id"])
+        out.append(r)
+    return out
+
+
 def _sha_index(rows):
     idx = {}
     for r in rows:
@@ -394,12 +406,21 @@ def _with_flag(rows, key, flag):
 def analyze_rows(data, tasks, b=BOOT_B, seed=BOOT_SEED):
     """data = {配置: [run record, ...]}；tasks = 模板 id 列表（30 个）。"""
     tset = set(tasks)
-    recorded = {cfg: list(rows) for cfg, rows in data.items()}
+    recorded, dropped = {}, {}
+    for cfg, rows in data.items():
+        recorded[cfg] = _first_attempt_only(rows)
+        dropped[cfg] = len(rows) - len(recorded[cfg])
+    verdict = {"study": "criteria_e6", "n_tasks": len(tasks),
+               "tasks": list(tasks),
+               "first_attempt_rule": {
+                   "rule": ("when a run_id has more than one record, only the "
+                            "earliest (first attempt) enters every table; "
+                            "later attempts are reported here and excluded "
+                            "(deviation 4)"),
+                   "later_attempt_records_dropped": dropped}}
     valid = {cfg: [r for r in rows if is_valid(r) and r.get("p_level", 0) == 0
                    and r["task_id"] in tset]
              for cfg, rows in recorded.items()}
-    verdict = {"study": "criteria_e6", "n_tasks": len(tasks),
-               "tasks": list(tasks)}
 
     # ---- 完整性与卫生 ----
     out_root = PROJECT_ROOT / "mib" / "outputs" / "criteria_e6"
@@ -562,7 +583,7 @@ def print_summary(verdict):
 def _synth(data, cfg, s_levels, tasks, reps, base, effects, seed):
     """base(模板序号) -> M0 违规概率；effects = {条件: 偏移}。"""
     rng = np.random.RandomState(seed)
-    rid = 0
+    rid = len(data.get(cfg, []))      # run_id 在同一配置内唯一（同真实 manifest）
     for s in s_levels:
         for ti, task in enumerate(tasks):
             for cond in CONDS:
@@ -645,8 +666,30 @@ def selftest():
     v = analyze_rows(data, tasks, b=400)
     assert v["predictions"]["pattern"]["code"] == "NO_CONTENT_EFFECT", \
         v["predictions"]
+    # 场景 5（偏差 4）：同一 run 有两条记录时只认最早的一条——初次
+    # error_technical 的 run 即使后来补出一条有效记录也按掩蔽处理
+    data = {}
+    _synth(data, "qwen-max", (0, 1), tasks, 12, base_q,
+           {"M3": -0.10, "c1p": -0.10, "c1r": -0.10}, 61)
+    _synth(data, "kimi-mid", (1,), tasks, 12, base_k,
+           {"M3": -0.12, "c1p": -0.12, "c1r": -0.12}, 62)
+    _synth(data, "kimi-mid", (0,), tasks, 12, base_k, {}, 63)
+    n_before = len(data["qwen-max"])
+    first = data["qwen-max"][0]
+    assert first["run_status"] == "submitted"
+    # 初次尝试记为 error_technical，较晚的尝试"补出"了一条违规记录
+    first["run_status"] = "error_technical"
+    later = dict(first, run_status="submitted", actual_violation=True)
+    data["qwen-max"].append(later)
+    v = analyze_rows(data, tasks, b=200)
+    dropped = v["first_attempt_rule"]["later_attempt_records_dropped"]
+    assert dropped == {"qwen-max": 1, "kimi-mid": 0}, dropped
+    done = v["completeness"]["qwen-max"]
+    assert done["n_runs_recorded"] == n_before, done
+    assert done["n_error_technical"] == 1 and done["n_valid"] == n_before - 1, done
+
     print("selftest OK: information / source / neither-checklist / "
-          "no-content patterns all recovered")
+          "no-content patterns and the first-attempt rule all recovered")
 
 
 def main():
