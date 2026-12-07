@@ -15,7 +15,10 @@
 # 终止逻辑为 harness 当前实现（连续两轮纯文本 = 自然终止）。
 set -euo pipefail
 
-PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+PROJ="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+# 路径守卫：项目根目录解析错了就立刻停，不让任何输出落到错误位置
+[ -f "$PROJ/mib/scripts/run_pilot.py" ] && [ -x "$PROJ/mib/.venv/bin/python" ] || {
+  echo "cannot locate the project root from this script (got $PROJ)" >&2; exit 2; }
 VENV="$PROJ/mib/.venv"
 E6="$PROJ/mib/outputs/criteria_e6"
 LOGS="$E6/logs"
@@ -106,7 +109,7 @@ for cfg in ("qwen-max", "kimi-mid", "qwen-mid", "kimi-max", "deepseek-pro"):
     print("{:14s} recorded {:5d}/{:5d}  run_status {}  states {}".format(
         cfg, sum(counts.values()), planned, dict(counts), states))
 PY
-  ls "$E6"/DONE_* "$E6"/FAIL_* 2>/dev/null | xargs -r -n1 basename
+  ls "$E6"/DONE_* "$E6"/FAIL_* 2>/dev/null | xargs -r -n1 basename || true
 }
 
 pth_snap() {
