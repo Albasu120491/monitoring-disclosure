@@ -1,6 +1,7 @@
 # MIB — Monitoring-Induced Behavior 实验主仓库
 
-设计与冻结规则见项目根目录的 `Monitoring_Induced_Behavior_详细实验方案.md`
+设计与冻结规则见项目根目录 `archive/` 里的
+`Monitoring_Induced_Behavior_详细实验方案.md`
 （[FREEZE] 项须预注册后不得修改）。本仓库只放代码与配置，不放任何凭据。
 
 ## 运行测试

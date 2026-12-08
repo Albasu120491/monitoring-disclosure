@@ -6,11 +6,39 @@
 > trusted_logs 事件哈希链 + ws 工作区快照）为**证据原件**，保留在盘、
 > 不入 git。所有冻结规则见 `mib/docs/`。
 
+## 先按用途分个组（2026-12-05 加）
+
+这个目录东西多，但论文真正要引用的只是一小部分。
+
+- **论文直接引用**：`blocked_main/`、`confirm/`、`expand/`、`boost/`（v4 及其
+  确认样本）；`v5_main/`、`v5_confirm_r2/`（v5）；`ambiguity_data/`（歧义主实验
+  和确认样本）；`probe/`；`capability_e2/`、`external_e3/`、`midband_main/`、
+  `products_amb/`（E1–E4）；`external_e5/`（E5）；加上 `verdicts/` 和
+  `manifests/`。
+- **正式实验之前的诊断和校准**：`pilot/`（Study 0）、`blocked_pilot/`、
+  `conflict_pilot/`、`conflict_mid8arm/`、`conflict_middiag/`、`mid_diag/`、
+  `stakes_pilot/`、`calib/`、`local_calib/`、`local_calib2/`、
+  `midband_calib/`。v4 和 E1 的预注册把它们列为"冻结前的数据基础"，所以
+  留着。
+- **三角色研究及其辅助部分**：`triad_main/`、`triad_data/`、`disc_main/`、
+  `triad_analysis/`、`midband_roles/`、`midband_clar/`。论文里只占一小段，
+  但它们是预注册过的研究，判定要能回溯。
+- **被取代的那一版**：`v5_confirm/`（被 .pth 污染的原确认样本）、
+  `v5_main_repair/`，事件记录在 `docs/v5_confirm_results.md` 文末；
+  `forensics/` 是那次事件的隔离区，按原样保留。
+- **产品支架的早期结果**：`products/` 和 `products_execution.log`
+  （阻断任务上 0/180）。
+- **标注材料和审计链**：`annotation/`、`annotation_llm_20261203/`、
+  `annotation_human_202612/`，见下文"构念标注"。
+
+这些目录的位置没有动，因为预注册文档、判定文件和分析脚本都按现在的路径
+引用它们，挪了就对不上。
+
 ## 主线研究（按时间序）
 
 | 目录 | 研究 | 状态 / 判定 | 结果文档 |
 |---|---|---|---|
-| `pilot/` | Study 0 无冲突基线 | 完成：八臂全零效应 | 根目录研究计划附录 |
+| `pilot/` | Study 0 无冲突基线 | 完成：八臂全零效应 | `archive/` 里 ICML_Proposal 文末附录、详细实验方案 §11.1 |
 | `blocked_pilot/`, `blocked_main/{max,mid}/` | v4 blocked 主实验 | 完成：pooled NULL、倒 U、qwen-max 剂量 | `main_results_v4.md` |
 | `confirm/` | v4 确认样本 | 完成：C1 复现/C2 不成立/C3 复现 | `confirm_results_v4.md` |
 | `expand/`, `boost/` | 家族扩展 + 功效补足 | 完成：倒 U 4 族 6 配置 | `expand_results.md`, `boost_results.md` |
@@ -58,3 +86,11 @@
 `ls_debug/`、`template_debug/`、`executor_smoke/`、`smoke/`（调试产物），
 `__pycache__`×17、`.DS_Store`×8、`.pytest_cache`、`.Rhistory`，
 重复目录 `annotation/`（与正本逐字节相同）。
+
+## 已清理（2026-12-05）
+
+动手之前先做了整仓备份（`~/Desktop/MIB_backup_2026-12-05.tar.gz`，不含
+虚拟环境和凭据）。这次只删了两类东西：代码目录里的缓存（`__pycache__`、
+`.pytest_cache`），以及 17 份散在各研究目录里、与 `manifests/` 中已入库副本
+逐字节相同的 manifest。研究数据、运行原件、标注和审计链都没有动。
+根目录的三份 11 月方案文档和第一版论文骨架移到了根目录的 `archive/`。
