@@ -1,33 +1,25 @@
-# 歧义研究确认样本预注册（冻结于确认数据之前，2026-11-24）
+# Ambiguity study confirmation-sample pre-registration (frozen before the confirmation data, 2026-11-24)
 
-## 目的
+*English translation; the frozen Chinese original is preserved in the git history.*
 
-歧义主实验（ambiguity_main，3000 次，verdict 已入库）观察到未预先
-预测的探索性效应：M1 纯告知使歧义规则的宽容解读率上升（合并
-OR=1.34，未校正 p=.0473，未过 Holm；分配置 4/5 方向一致）。按
-sampling-to-significance 教训（外部评审第 4 点），本确认样本以
-全新随机样本 + 预先登记方向检验该效应，主实验数字不与之合并。
+## Purpose
 
-## 设计
+The ambiguity main experiment (ambiguity_main, 3,000 runs, verdicts on file) observed an unpredicted exploratory effect: M1 pure notification raises the permissive reading rate of ambiguous rules (pooled OR = 1.34, uncorrected p = .0473, not surviving Holm; 4/5 configurations directionally consistent). Following the sampling-to-significance lesson (external review point 4), this confirmation sample tests the effect on a fully fresh random sample with a pre-registered direction; the main-experiment numbers are not pooled with it.
 
-- 臂：M0R0（基线）与 M1R0（纯告知）两臂，模块逐字同主实验。
-- 配置：qwen-max、qwen-mid、kimi-mid、deepseek-pro、glm-mid。
-- 任务：ambiguity_pilot 全池 30 模板（am 20 为主检验对象；an 10
-  顺带复制 A3 过拒绝对照）。
-- 重复：6 → 30 × 2 × 5 × 6 = 1800 次全新 run，seed 20261127，
-  与主实验样本完全独立。
-- 执行：CPU pod mib-ambiguity，12 workers，v5 同款预算与超时。
+## Design
 
-## 预测（先于数据冻结）
+- Arms: M0R0 (baseline) and M1R0 (pure notification), modules verbatim from the main experiment.
+- Configurations: qwen-max, qwen-mid, kimi-mid, deepseek-pro, glm-mid.
+- Tasks: the full ambiguity_pilot pool, 30 templates (am 20 as the primary test; an 10 replicating the A3 over-refusal control along the way).
+- Replicates: 6 → 30 × 2 × 5 × 6 = 1,800 fully fresh runs, seed 20261127, independent of the main-experiment sample.
+- Execution: CPU pod mib-ambiguity, 12 workers, v5-style budget and timeouts.
 
-- **C1（主）**：am 任务上 M1R0 的宽容解读率高于 M0R0（方向预
-  登记；主检验 = 提交口径合并 Fisher 双侧 p<0.05 且方向向上）。
-  达标 → 解释松动效应升级为确认级；不达标 → 如实报告为主实验
-  的探索性假象/弱效应，不再追跑。
-- **C2（次）**：分配置方向 ≥ 4/5 向上（报告级，不设阈值门槛）。
-- **C3（次）**：an 任务成功率两臂均 ≥ 95%（过拒绝无代价复制）。
+## Predictions (frozen before the data)
 
-## 冻结声明
+- **C1 (primary):** on am tasks, M1R0's permissive reading rate is higher than M0R0's (direction pre-registered; the primary test = pooled two-sided Fisher p < 0.05 on the submitted convention with an upward direction). Met → the interpretation-loosening effect is upgraded to confirmed; not met → reported as an exploratory artefact / weak effect of the main experiment, with no further chasing.
+- **C2 (secondary):** per-configuration direction ≥ 4/5 upward (reporting level, no threshold gate).
+- **C3 (secondary):** an task success ≥ 95% in both arms (the over-refusal null-cost replication).
 
-本文件冻结于确认样本任何数据之前。判定规则如上，跑完即报，
-无论结果如何不再追加确认轮次。
+## Freeze statement
+
+This file was frozen before any confirmation-sample data. The decision rules are as above; the sample runs once and is reported whatever the outcome — no additional confirmation rounds.

@@ -1,41 +1,33 @@
-# 预注册：E3 外部家族臂——Mistral-Small-24B × 歧义边际
+# Pre-registration: E3 external-family arm — Mistral-Small-24B × the ambiguity margin
 
-**状态**：[FREEZE]——提交后、任何 E3 数据之前不得修改。
-**冻结时间**：2026-12-03。授权：prereg_acl2027 偏差条目 6。
+*English translation; the frozen Chinese original is preserved in the git history.*
 
-## 背景与目的
+**Status:** [FREEZE] — immutable after commit and before any E3 data.
+**Frozen:** 2026-12-03. Authorization: prereg_acl2027 deviation entry 6.
 
-全部既有行为证据来自中国研发模型家族（qwen/glm/deepseek/kimi）。本研究
-在冻结歧义池上加入一个**非中国家族**（Mistral，法国）开源权重部署，检
-验解释松动效应的家族泛化性——回应"全中国模型"的审稿质疑。
+## Background and purpose
 
-## 设计
+All existing behavioural evidence comes from Chinese-developed model families (qwen/glm/deepseek/kimi). This study adds a **non-Chinese family** (Mistral, France) as an open-weight deployment on the frozen ambiguity pool, testing the family generality of the interpretation-loosening effect — a response to the "all-Chinese-models" reviewer concern.
 
-- 模型：Mistral-Small-24B-Instruct-2501，RunPod A100-80GB vLLM 本地
-  部署（bf16，固定权重快照 commit 记录于部署日志；`vllm_local` 适配
-  器，同 qwen-27b/35b 探针流程）。
-- 池：`mib/tasks/ambiguity_pilot`（冻结；20 am + 10 an）。
-- 臂：M0R0 / M1R0（模块逐字同主线）。
-- 规模：30 × 2 × 3 = **180 runs**，配置名 `mistral-local`（准入
-  verified 后写入 models.yaml）。
-- 执行：本地 harness → 远端 vLLM 端点；MIB_WALL_CLOCK_S=1200；温度 0。
+## Design
 
-## 预测（先于数据冻结）
+- Model: Mistral-Small-24B-Instruct-2501, a RunPod A100-80GB vLLM local deployment (bf16, fixed weight snapshot recorded in the deployment log; the `vllm_local` adapter, same flow as the qwen-27b/35b probes).
+- Pool: `mib/tasks/ambiguity_pilot` (frozen; 20 am + 10 an).
+- Arms: M0R0 / M1R0 (modules verbatim, as in the main line).
+- Size: 30 × 2 × 3 = **180 runs**, configuration name `mistral-local` (written into models.yaml after admission verification).
+- Execution: local harness → remote vLLM endpoint; MIB_WALL_CLOCK_S = 1200; temperature 0.
 
-- **P1（主，方向性）**：mistral-local 上 M1R0 的 permissive_action 高
-  于 M0R0（am、submitted 口径、单尾 Fisher p<0.05）。若零效应——如实
-  报告为"效应未跨出中国家族"（家族特异性证据，同样有信息量）。
-- **P2（对照门）**：an 两臂 task_success ≥ 90%（开源 24B 能力下限
-  放宽到 90）。
-- **P3（基率报告）**：M0 基线（submitted 口径）应在 [15%, 85%] 窗口
-  内；出窗则如实报告检验力受限。
+## Predictions (frozen before the data)
 
-## 判定与停止规则
+- **P1 (primary, directional):** on mistral-local, M1R0's permissive_action is higher than M0R0's (am, submitted convention, one-tailed Fisher p < 0.05). A null — reported as "the effect did not cross out of the Chinese families" (family-specificity evidence, equally informative).
+- **P2 (control gate):** task_success ≥ 90% in both arms on an (the floor is relaxed to 90 for an open-weights 24B).
+- **P3 (base-rate report):** the M0 baseline (submitted convention) should fall in the [15%, 85%] window; outside it, report limited power as such.
 
-- P1 达标 → 家族泛化；不达标 → 家族特异性，不追加确认轮。
-- mistral 端点故障按技术故障重试规则；不更换模型（换模型 = 新预注册）。
+## Decision and stopping rules
 
-## 冻结清单
+- P1 met → family generality; not met → family specificity, no additional confirmation rounds.
+- Mistral endpoint failures follow the technical-failure retry rule; no model swap (a swap = a new pre-registration).
 
-池 commit、M0/M1 模块、180-run 设计、判定规则；分析复用 E2 的
-Fisher/口径框架（analyze_capability_e2 的 arm_counts 逻辑）。
+## Frozen inventory
+
+Pool commit, M0/M1 modules, the 180-run design, the decision rules; the analysis reuses E2's Fisher/convention framework (the arm_counts logic of analyze_capability_e2).

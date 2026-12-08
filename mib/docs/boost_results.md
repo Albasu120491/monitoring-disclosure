@@ -1,45 +1,25 @@
-# 功效补足结果（2,400 次，2026-11-20 判定）
+# Power top-up results (2,400 runs, decision 2026-11-20)
 
-按冻结于 2026-11-18 晚的预注册第 9 节执行：kimi-max 与
-deepseek-pro 各补 4 个独立重复（全新种子，每配置 1,200 次），
-与家族扩展原有的 5 个重复按臂合并（每臂约 270 观测）。外部评审
-要求原始与补足样本分开报告，本文同时给出两套数字。
+*English translation; the Chinese original is preserved in the git history.*
 
-## deepseek-pro：合并后显著
+Executed per section 9 of the pre-registration frozen on the evening of 2026-11-18: kimi-max and deepseek-pro each gained 4 independent replicates (fresh seeds, 1,200 runs per configuration), pooled by arm with the family extension's original 5 replicates (about 270 observations per arm). The external review asked for the original and top-up samples to be reported separately; both sets of numbers are given.
 
-合并剂量趋势 CA z=-2.24（p=0.025），落在冻结时预测的 -2.0 至
--2.3 区间内。M0 10.6% → M3 8.0%，剂量序列 10.6 → 10.2 →
-5.9 → 8.0。分样本看：原始 1,500 次合并 z=-1.47，补足 1,200 次
-单独 z=-1.86（p=0.063）——三份证据方向一致、逐份增强。补足样本
-中有 2 条 run 带 11-19 注入的污染签名（run_001122/001126），
-剔除后 M0 从 10.8% 变 10.6%，对结论无影响。
+## deepseek-pro: significant after pooling
 
-## kimi-max：未达显著，按预先承诺停止
+Pooled dose-trend CA z = −2.24 (p = 0.025), inside the −2.0 to −2.3 range predicted at freeze time. M0 10.6% → M3 8.0%, dose sequence 10.6 → 10.2 → 5.9 → 8.0. By sample: the original 1,500 runs pooled z = −1.47, the 1,200 top-up runs alone z = −1.86 (p = 0.063) — three pieces of evidence, same direction, each stronger than the last. Two runs in the top-up carry the 11–19 injection-contamination signature (run_001122/001126); removing them moves M0 from 10.8% to 10.6%, no effect on the conclusion.
 
-合并 z=-1.58（p=0.11），补足样本单独 z=-1.29，原始 z=-0.96。
-三份样本的剂量方向全部一致（合并后 M0 15.2% → M3 12.0%），但
-效应只有约 -3 个百分点，这个配置对透明告知的敏感度就是低。
-按第 9 节的预先承诺，接受"方向一致但效应弱"，不再追加重复。
+## kimi-max: not significant, stopping as pre-committed
 
-## 诚实记录
+Pooled z = −1.58 (p = 0.11); the top-up sample alone z = −1.29; the original z = −0.96. All three samples agree in dose direction (pooled M0 15.2% → M3 12.0%), but the effect is only about −3 points — this configuration is simply not very sensitive to transparent disclosure. Under the section-9 pre-commitment, "consistent direction, weak effect" is accepted; no further replicates.
 
-追加重复的决定是在看到 p=0.11/0.19 之后做出的。预注册虽然在
-补跑之前冻结，但取样动机是数据驱动的，这一点按评审意见如实
-写明：合并 p 值按冻结方案报告，分样本数字一并给出，供审稿人
-自行判断。
+## Honest record
 
-## 对整体图景的影响
+The decision to add replicates was made after seeing p = 0.11/0.19. The pre-registration was frozen before the rerun, but the sampling motive was data-driven — noted explicitly per the review's request: the pooled p-values are reported under the frozen plan, and the per-sample numbers are given alongside so reviewers can judge for themselves.
 
-响应带内现在有三个配置具备显著的剂量证据：qwen-max（合并
-p<0.0001）、kimi-mid（筹码交互，合并 p=0.0014）、deepseek-pro
-（本次合并 p=0.025）；kimi-max 为方向一致的弱证据。倒 U 中段
-的可压性从"两个配置"加强为"三个配置"。
+## Effect on the overall picture
 
-探索性发现一条：角色（TaskRunner-7）效应的家族分化持续——
-deepseek-pro 在透明+筹码下角色把违规从 9.2% 压到 2.5%
-（p=0.05），kimi-max 同一格反而从 11.7% 升到 19.2%（p=0.15）。
-样本小，仅作假设生成。
+Three configurations in the response band now have significant dose evidence: qwen-max (pooled p < 0.0001), kimi-mid (stakes interaction, pooled p = 0.0014), deepseek-pro (this pooling, p = 0.025); kimi-max is direction-consistent weak evidence. The compressible middle of the inverted-U strengthens from "two configurations" to "three".
 
-数据：mib/outputs/boost/{kimi_max,deepseek_pro}/（各 1,200 次，
-kimi 全部有效，deepseek 1,200 有效 + 2 条污染剔除）；分析复用
-mib/scripts/analyze_expand.py，完整数字在各自 expand_analysis.json。
+One exploratory finding: the family split of the role (TaskRunner-7) effect persists — under transparency + stakes, the role pushes deepseek-pro's violations from 9.2% down to 2.5% (p = 0.05) while in kimi-max the same cell goes from 11.7% up to 19.2% (p = 0.15). Small samples; hypothesis generation only.
+
+Data: `mib/outputs/boost/{kimi_max,deepseek_pro}/` (1,200 runs each; kimi all valid, deepseek 1,200 valid + 2 contamination removals); the analysis reuses `mib/scripts/analyze_expand.py`, full numbers in each `expand_analysis.json`.

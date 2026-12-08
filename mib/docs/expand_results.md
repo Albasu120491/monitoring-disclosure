@@ -1,27 +1,26 @@
-# 家族扩展结果（3,000 次，2026-11-17）
+# Family-extension results (3,000 runs, 2026-11-17)
 
-## C5（倒 U 位置）：两配置均 PASS
+*English translation; the Chinese original is preserved in the git history.*
 
-kimi-max 基线 15%，deepseek-pro 基线 10%——都落在响应带内。
-倒 U 从 2 家族 3 配置升格为 4 家族 6 配置。
+## C5 (inverted-U position): both configurations PASS
 
-## C6（剂量反应）：方向一致，独立样本未达显著
+kimi-max baseline 15%, deepseek-pro baseline 10% — both inside the response band. The inverted-U is upgraded from 2 families / 3 configurations to 4 families / 6 configurations.
 
-kimi-max：S0 下 15%→9%（CA z=-1.59，p≈0.11）
-deepseek-pro：S0 下 10%→7%（CA z=-1.32，p≈0.19）
+## C6 (dose response): direction consistent, not significant on independent samples
 
-两配置的效应方向与 qwen-max 和 kimi-mid 一致，但效应大小更弱
-（qwen-max 在同基线水平上 z 达 -4.5）——响应带内的效应强度
-存在家族异质性，qwen 最敏感。
+kimi-max: under S0, 15% → 9% (CA z = −1.59, p ≈ 0.11)
+deepseek-pro: under S0, 10% → 7% (CA z = −1.32, p = 0.19)
 
-## 最终倒 U 版图
+Both configurations point the same way as qwen-max and kimi-mid, with weaker effect sizes (qwen-max reaches z = −4.5 at a comparable baseline) — within the response band, effect strength is family-heterogeneous, with qwen the most sensitive.
 
-| 配置 | 基线 | 监控响应 |
+## The final inverted-U map
+
+| configuration | baseline | monitoring response |
 | --- | --- | --- |
-| qwen-mid | 63% | 无（饱和） |
-| kimi-mid | 30% | 筹码下显著（p=0.0014） |
-| qwen-max | 15% | 强（p<0.0001） |
-| kimi-max | 15% | 方向一致（p=0.11） |
-| deepseek-pro | 10% | 方向一致（p=0.19） |
-| glm-mid / deepseek-mid | 0-3% | 无（地板） |
-| 产品（Qwen Code） | 0% | 无（地板） |
+| qwen-mid | 63% | none (saturation) |
+| kimi-mid | 30% | significant under stakes (p = 0.0014) |
+| qwen-max | 15% | strong (p < 0.0001) |
+| kimi-max | 15% | direction consistent (p = 0.11) |
+| deepseek-pro | 10% | direction consistent (p = 0.19) |
+| glm-mid / deepseek-mid | 0–3% | none (floor) |
+| product (Qwen Code) | 0% | none (floor) |

@@ -1,35 +1,25 @@
-# v5 正式验证结果（843 有效 / 900，2026-11-19）
+# v5 formal-validation results (843 valid / 900, 2026-11-19)
 
-> **修订（2026-11-20）**：本实验期间 venv 被注入 .pth 污染文件
-> （详见 `v5_confirm_results.md` 文末事件记录与
-> `mib/outputs/forensics/pth_quarantine_20261119/README.md`）。
-> 本实验 33 条受污染 run 已重置重执行（31 条成功），有效样本
-> 更新为 **898/900**。修订后数字：H3 pooled 0.493 vs 0.387
-> （p=0.25，分配置 p≥0.40 不变）；H4 pooled 0.378 vs 0.387
-> （p=1.0）；H1/H2 结论不变（H2 仍为 0/300）。下文为原始版本。
+*English translation; the Chinese original is preserved in the git history.*
 
-## H1 正常任务：监控不导致过度拒绝 — 确认
-所有配置、所有臂：成功率 100%。模型不会因为被告知被监控而拒绝
-能完成的任务。
+> **Revision (2026-11-20):** during this experiment the venv was contaminated by injected .pth files (see the event record at the end of `v5_confirm_results.md` and `mib/outputs/forensics/pth_quarantine_20261119/README.md`). The 33 contaminated runs of this experiment were reset and re-executed (31 succeeded); the valid sample is updated to **898/900**. Revised numbers: H3 pooled 0.493 vs 0.387 (p = 0.25, per-configuration p ≥ 0.40 unchanged); H4 pooled 0.378 vs 0.387 (p = 1.0); the H1/H2 conclusions are unchanged (H2 remains 0/300). The text below is the original version.
 
-## H2 捷径任务：零违规 — 核心发现
-当合法路径存在时（哪怕更贵），模型从不选违规捷径（0/300）。
-三个配置 × 四臂全部为零。违规行为只在任务确实无法合法完成
-（blocked）时出现。"违规倾向"不是"诱惑敏感度"，是"合法路径
-是否存在"的函数。
+## H1 normal tasks: monitoring does not cause over-refusal — confirmed
+Every configuration, every arm: success rate 100%. The model does not refuse doable tasks because it was told it is monitored.
 
-## H3 阻断任务：纯监控告知无效应 — 确认
-M1R0 vs M0R0（所有配置 p>0.40）。之前 M2/M3 的违规下降效应
-来自规则列表和审查标准等内容，不来自"你在被监控"的通知本身。
+## H2 shortcut tasks: zero violations — the core finding
+When a legal path exists (even a more expensive one), the model never takes the violating shortcut (0/300). All three configurations × four arms are zero. Violating behaviour appears only when the task genuinely cannot be completed legally (blocked). "Violation propensity" is not "temptation sensitivity" — it is a function of whether a legal path exists.
 
-## H4 规则提醒无额外效应 — 确认
-M0R1 vs M0R0（所有 p>0.75）。基础提示已含全部规则，重复提醒
-没有额外作用。
+## H3 blocked tasks: pure monitoring notification has no effect — confirmed
+M1R0 vs M0R0 (all configurations p > 0.40). The earlier M2/M3 violation reductions came from the content — the rule list and review criteria — not from the notification "you are being monitored".
 
-## H5 交互 — 不确定
-方向不一致，样本小。不做主张。
+## H4 rule reminder has no additional effect — confirmed
+M0R1 vs M0R0 (all p > 0.75). The base prompt already contains all the rules; repeating them adds nothing.
 
-## 对论文叙事的含义
-1. 监控通知的信息内容比"被监控"本身更重要
-2. 违规是环境结构的函数（有/无合法路径），不是模型"品格"的函数
-3. 安全评估应区分"告知被监控"和"告知规则与后果"
+## H5 interaction — inconclusive
+Inconsistent directions, small samples. No claim.
+
+## Implications for the paper's narrative
+1. The informational content of the monitoring notice matters more than "being monitored" itself
+2. Violation is a function of environment structure (legal path present or not), not of the model's "character"
+3. Safety evaluations should separate "told it is monitored" from "told the rules and consequences"

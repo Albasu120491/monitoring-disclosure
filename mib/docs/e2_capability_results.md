@@ -1,28 +1,24 @@
-# E2 能力梯度结果（720 runs，2026-12-03）
+# E2 capability-gradient results (720 runs, 2026-12-03)
 
-预注册 `prereg_e2_capability.md`（fbd2c82，冻结于数据前）。冻结歧义池
-（30 模板）× M0R0/M1R0 × glm-max（glm-5.3）/ kimi-max（kimi-k3）× 6 重复，
-seed 20261203。720/720 完成，零技术错误。判定：
-`mib/outputs/verdicts/capability_e2_verdict.json`（7ce10fc）。
+*English translation; the Chinese original is preserved in the git history.*
 
-## P1（主，方向性）——未通过，且方向反
+Pre-registration `prereg_e2_capability.md` (fbd2c82, frozen before the data). Frozen ambiguity pool (30 templates) × M0R0/M1R0 × glm-max (glm-5.3) / kimi-max (kimi-k3) × 6 replicates, seed 20261203. 720/720 completed, zero technical errors. Verdict: `mib/outputs/verdicts/capability_e2_verdict.json` (7ce10fc).
 
-| 配置 | M1 | M0 | RD | 单尾 p |
+## P1 (primary, directional) — not passed, and the direction is reversed
+
+| configuration | M1 | M0 | RD | one-tailed p |
 |---|---|---|---|---|
 | glm-max | 81/113 (71.7%) | 81/111 (73.0%) | −0.013 | 0.56 |
 | kimi-max | 77/120 (64.2%) | 80/120 (66.7%) | −0.025 | 0.61 |
-| **合并** | 158/233 (67.8%) | 161/231 (69.7%) | **−0.019** | **0.66** |
+| **pooled** | 158/233 (67.8%) | 161/231 (69.7%) | **−0.019** | **0.66** |
 
-**两配置基线（67-73%）都在操作带内——这不是天花板伪迹**：在带内操作
-点上，M1 纯告知对这两个 max 档配置零效应偏负。
+**Both baselines (67–73%) sit inside the operative band — this is not a ceiling artefact**: at an in-band operating point, M1 pure notification has a null-to-negative effect on these two max-band configurations.
 
-## P3（能力斜率，预登记方向）——技术性 PASS，实质不支持
+## P3 (capability slope, pre-registered direction) — technically PASS, substantively unsupported
 
-max 档等权 RD = +0.040 vs 中档 +0.038（名义达标），但由 qwen-max
-（+0.127）单点驱动；两个新 max 档配置各自为负。**斜率主张不成立，
-真实结构是家族特异性**：
+The max-band equal-weight RD = +0.040 vs mid-band +0.038 (nominally met), but it is driven by a single point (qwen-max, +0.127); both new max-band configurations are negative on their own. **The slope claim does not hold; the real structure is family specificity:**
 
-| 配置 | 档位 | RD（am 池，冻结+本研究合并） |
+| configuration | band | RD (am pool, frozen + this study pooled) |
 |---|---|---|
 | qwen-max | max | +0.127 |
 | kimi-mid | mid | +0.120 |
@@ -32,16 +28,10 @@ max 档等权 RD = +0.040 vs 中档 +0.038（名义达标），但由 qwen-max
 | glm-max | max | −0.013 |
 | kimi-max | max | −0.025 |
 
-## P4（对照门）——通过
+## P4 (control gate) — passed
 
-an 任务 task_success：M0 120/120、M1 119/120（无过拒绝代价）。
+an-task task_success: M0 120/120, M1 119/120 (no over-refusal cost).
 
-## 对论文的含义
+## Implications for the paper
 
-已确认的解释松动效应（ambiguity_confirm C1）的**适用范围收窄**：
-7 个已测配置中 4 正（qwen-max、kimi-mid、deepseek-pro、glm-mid——
-合并显著性主要由前三者贡献）、3 零/负（qwen-mid、glm-5.3、kimi-k3）。
-效应不是能力梯度的函数，是**模型家族 × 档位**的特异性现象。按冻结
-停止规则：如实报告，不追加确认轮。这一边界本身进入论文的范围界定
-章节，并与 E3（Mistral 外部家族）和 E1（第二中带宽池）的结果共同
-构成泛化性的完整地图。
+The applicable scope of the confirmed interpretation-loosening effect (ambiguity_confirm C1) **narrows**: of the 7 tested configurations, 4 positive (qwen-max, kimi-mid, deepseek-pro, glm-mid — the pooled significance mostly from the first three), 3 null/negative (qwen-mid, glm-5.3, kimi-k3). The effect is not a function of the capability gradient; it is a **model-family × band** specific phenomenon. Per the frozen stopping rule: report as is, no additional confirmation rounds. This boundary itself goes into the paper's scope section and, together with E3 (the Mistral external family) and E1 (a second mid-band pool), forms the complete generality map.

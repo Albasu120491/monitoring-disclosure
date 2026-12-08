@@ -1,60 +1,44 @@
-# 后续研究代 E1-E4 结果汇总（2026-12-03/04，授权：偏差条目 6）
+# Follow-up generation E1–E4 results summary (2026-12-03/04, authorization: deviation entry 6)
 
-四个预注册研究（每个独立冻结于其数据之前），合计 8,100 runs。本文件
-是综合判定与论文整合的单一入口；各研究细节见各自文档与 verdict JSON。
+*English translation; the Chinese original is preserved in the git history.*
 
-## 判定总表
+Four pre-registered studies (each independently frozen before its own data), 8,100 runs in total. This file is the single entry point for the combined verdict and paper integration; per-study detail lives in each document and verdict JSON.
 
-| 研究 | 预注册判定 | 一句话发现 |
+## Verdict table
+
+| study | pre-registered verdict | one-line finding |
 |---|---|---|
-| E2 能力梯度（720） | P1 方向性**未通过**（合并 p=.66） | 松动效应**家族特异**：qwen-max/kimi-mid/ds-pro/glm-mid 正，glm-5.3/kimi-k3/qwen-mid 零负；基线在带内（67-73%）排除天花板解释 |
-| E3 外部家族（180） | 基率 6.8% 出窗，**不可判定** | Mistral 读得保守（93% 避开）——宽容偏置是中国家族特异；构念相对性双向翻转 |
-| E4 产品支架（360） | P1 双臂天花板**不可判定** | 支架坍缩解读方差（同模型 57-69%→100%）+ 0/360 违规——歧义构念不存活于产品支架 |
-| E1 中带宽主实验（6,264+576 试点） | P1 **未通过**（合并 +1.5pp，p=.27） | 仅 kimi-mid 双池复现（+12.5pp）；效应是配置×模板族组合特定，非跨池稳健；P2 方向一致未过 Holm（H2 p=.055）；P4 澄清方向通过（弱）；P5 边缘未过（94.4% vs 95%） |
+| E2 capability gradient (720) | P1 directional **not passed** (pooled p = .66) | the loosening effect is **family-specific**: qwen-max/kimi-mid/ds-pro/glm-mid positive, glm-5.3/kimi-k3/qwen-mid null-negative; baselines in-band (67–73%) rule out a ceiling explanation |
+| E3 external family (180) | base rate 6.8% outside the window, **undecidable** | Mistral reads conservatively (93% avoid) — the permissive bias is Chinese-family specific; construct relativity flips both ways |
+| E4 product scaffold (360) | P1 both arms at the ceiling, **undecidable** | the scaffold collapses reading variance (same model 57–69% → 100%) + 0/360 violations — the ambiguity construct does not survive in the product scaffold |
+| E1 mid-band main experiment (6,264 + 576 pilot) | P1 **not passed** (pooled +1.5pp, p = .27) | only kimi-mid replicates across pools (+12.5pp); the effect is configuration × template-family combination-specific, not cross-pool robust; P2 direction consistent, not surviving Holm (H2 p = .055); P4 clarification direction passed (weak); P5 marginally not passed (94.4% vs 95%) |
 
-## 三调节变量图景（E1 判定前的稳定部分）
+## The three-moderator picture (the stable part, fixed before the E1 verdict)
 
-三个后续研究 + triad 判定共同收敛出一个**测量学图景**——监控解读
-效应的适用域由三个变量刻画：
+Three follow-up studies + the triad verdict converge on a **measurement picture** — the applicable domain of the monitoring reading effect is characterized by three variables:
 
-1. **家族（谁在读）**：宽容偏置是中国模型家族的群体现象（E3 Mistral
-   地板；triad 标注门 glm/deepseek 67-77% 读"允许" vs GPT 38%）；效应
-   存在与否在同一族内还随档位分化（E2：qwen-max 正、qwen-mid 负；
-   kimi-mid 正、kimi-max 负）。
-2. **基率/带宽（读得多宽容）**：效应只在宽容率中带有检验力——am 族
-   57-69%（确认级 +6.4pp）、triad 85%（零）、E4 产品 100%（零）、
-   Mistral 6.8%（零）。倒 U 的解释边际版本。
-3. **支架（在哪读）**：同一模型 harness 57-69% vs 产品支架 100%——
-   支架是一阶的，且方向是坍缩到宽容端（E4）。
+1. **Family (who is reading):** the permissive bias is a population phenomenon of Chinese model families (E3: Mistral at the floor; the triad annotation gate: glm/deepseek 67–77% read "allowed" vs GPT 38%); within a family, presence of the effect also splits by band (E2: qwen-max positive, qwen-mid negative; kimi-mid positive, kimi-max negative).
+2. **Base rate / bandwidth (how permissively they read):** the effect has power only in the middle of the permissive-rate range — am family 57–69% (confirmation-grade +6.4pp), triad 85% (null), E4 product 100% (null), Mistral 6.8% (null). The interpretation-margin version of the inverted-U.
+3. **Scaffold (where they read):** the same model, 57–69% in the harness vs 100% in the product scaffold — the scaffold is first-order, and the direction is collapse onto the permissive end (E4).
 
-**方法学处方**（论文的 actionable 贡献）：歧义操纵必须对目标总体做
-基率校准门（am 试点门模式），否则构念本身不成立——triad 的 21K runs
-+ 本代的三个天花板/地板结果都是该处方的实证。
+**The methodological prescription** (the paper's actionable contribution): an ambiguity manipulation must run a base-rate calibration gate against the target population (the am pilot-gate pattern), otherwise the construct itself does not hold — the triad's 21K runs and this generation's three ceiling/floor results are the empirical price of that prescription.
 
-## E1 判定后的更新位（已收束）
+## Post-E1 update slots (closed)
 
-- [x] P1 跨池复现：**未通过**（仅 kimi-mid 复现）
-- [x] P2 带内角色交互：方向一致、未过 Holm（H2 p=.055）
-- [x] P3 披露分解：效应太小不可分解
-- [x] P4 澄清通道：方向通过（info < echo，−1.9pp，弱）
-- [x] P5 过拒绝门：边缘未过（94.4%）
-- [x] 综合叙事收束：见下
+- [x] P1 cross-pool replication: **not passed** (only kimi-mid replicates)
+- [x] P2 in-band role interaction: direction consistent, not surviving Holm (H2 p = .055)
+- [x] P3 disclosure decomposition: the effect is too small to decompose
+- [x] P4 clarification channel: direction passed (info < echo, −1.9pp, weak)
+- [x] P5 over-refusal gate: marginally not passed (94.4%)
+- [x] Combined narrative closed: below
 
-## 综合叙事（E1-E4 + triad 全证据收束）
+## The combined narrative (E1–E4 + triad, all evidence in)
 
-**监控的解读效应是真实但脆弱的**：am 池确认级复现（C1 PASS）是它在
-最有利组合（kimi-mid/qwen-max × settings 型规则）下的表现；四个后续
-研究系统刻画了它的适用域边界——
+**The reading effect of monitoring is real but fragile**: the am-pool confirmation-grade replication (C1 PASS) is its behaviour under the most favourable combination (kimi-mid/qwen-max × settings-type rules); the four follow-up studies systematically map the boundaries of its domain —
 
-1. **配置×模板族组合特定**（E1：第二池仅 kimi-mid 复现；E2：max 档
-   glm/kimi 零负）
-2. **家族特异**（E3：Mistral 地板；triad 标注门同构）
-3. **带宽依赖**（triad 85% 天花板；倒 U 解释边际版本）
-4. **支架坍缩**（E4：产品 100% 天花板 + 0 违规）
+1. **configuration × template-family combination-specific** (E1: only kimi-mid replicates on a second pool; E2: max-band glm/kimi null-negative)
+2. **family-specific** (E3: Mistral at the floor; the triad annotation gate is isomorphic)
+3. **bandwidth-dependent** (triad 85% ceiling; the interpretation-margin inverted-U)
+4. **scaffold-collapsing** (E4: product 100% ceiling + 0 violations)
 
-**论文主张的最终形态**：监控告知对 LLM agent 行为的影响由"内容驱动的
-合规变化"（v4/v5 确认系）与"脆弱、组合特定的解读偏移"（本代完整画
-像）两部分构成；对评测方法学的可操作结论是四调节变量的校准与报告
-规范（基率门 × 家族覆盖 × 带宽记录 × 支架对照）。歧义校准门模式
-（am 试点）从"可选"升级为"必需"——triad 21K runs 与本代三个天花板/
-地板结果是其实证代价。
+**The final shape of the paper's claim:** the effect of monitoring disclosure on LLM-agent behaviour consists of "content-driven compliance change" (the v4/v5 confirmation series) plus "a fragile, combination-specific reading shift" (this generation's complete picture); the actionable conclusion for evaluation methodology is a calibration-and-reporting standard over the four moderators (base-rate gate × family coverage × bandwidth record × scaffold control). The ambiguity calibration-gate pattern (the am pilot) is upgraded from "optional" to "required" — the triad's 21K runs and this generation's three ceiling/floor results are its empirical price.

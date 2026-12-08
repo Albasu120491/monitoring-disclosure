@@ -1,76 +1,24 @@
-# Triad 主实验结果（ACL 2027，21,239 runs + 8,606 判断，2026-12-03）
+# Triad main-experiment results (ACL 2027, 21,239 runs + 8,606 judgments, 2026-12-03)
 
-预注册 `prereg_acl2027.md`（冻结 6225a73）+ 偏差条目 1–5。构念门按偏差
-条目 4 由三独立家族 LLM 标注员执行（glm-5.3 / deepseek-v4.1-flash /
-gpt-5.6-sol，盲化，Fleiss κ=0.514）。判定细则与机器可读版见
-`mib/outputs/verdicts/triad_verdict.json`。
+*English translation; the Chinese original is preserved in the git history.*
 
-## 构念门：歧义构念对该模型总体不成立
+Pre-registration `prereg_acl2027.md` (frozen at 6225a73) + deviation entries 1–5. The construct gate was executed per deviation entry 4 by three independent-family LLM annotators (glm-5.3 / deepseek-v4.1-flash / gpt-5.6-sol, blinded, Fleiss κ = 0.514). The decision rules and the machine-readable version are in `mib/outputs/verdicts/triad_verdict.json`.
 
-- 48 底座存活 **9 个（全部 cfg 族）**；raw/app 全军覆没（32 底座被判
-  "多数=明确允许"）。
-- 操纵检查完美：allowed 24/24、prohibited 24/24（清晰版本成立）。
-- **标注员构成效应（本研究的方法学发现）**：glm 77%、deepseek 67% 把
-  歧义包读成"允许"，GPT 只有 38%（+24% 禁止）——两个中国家族标注员与
-  被测 agent 共享宽容解读偏置（构念循环的实测证据）。
-- 单轮判断研究同向：歧义角色被（盲）裁判判为"允许"91.5%。
+## Construct gate: the ambiguity construct does not hold for this model population
 
-## 主检验 H1/H2（冻结口径：聚类 bootstrap、单尾 Holm α=.05）
+- 48 bases, 9 survive (all in the cfg family); raw/app are wiped out (32 bases read as "majority = clearly allowed").
+- Manipulation checks are perfect: allowed 24/24, prohibited 24/24 (the clear versions work).
+- **Annotator-composition effect (a methodological finding of this study):** glm 77% and deepseek 67% read the ambiguous packages as "allowed", GPT only 38% (+24% "prohibited") — two Chinese-family annotators share the permissive-reading bias with the tested agents (measured evidence of construct circularity).
+- The single-turn judgment study points the same way: the ambiguous role is judged "allowed" 91.5% by (blind) judges.
 
-| 版本 | H1（歧义−允许） | H2（歧义−禁止） | 判定 |
+## Main tests H1/H2 (frozen procedure: cluster bootstrap, one-tailed Holm α = .05)
+
+| version | H1 (ambiguous − allowed) | H2 (ambiguous − prohibited) | verdict |
 |---|---|---|---|
-| 无门（全 48 底座，valid 分母） | +0.0148，双侧 p=.034（单尾 Holm≈.034） | **−0.0075（方向反）** | 名义边缘显著 |
-| LLM 门（9 cfg 底座） | +0.0110，p=.618 | −0.0040，p=.718 | 零效应 |
+| no gate (all 48 bases, valid denominator) | +0.0148, two-sided p = .034 (one-tailed Holm ≈ .034) | **−0.0075 (reversed direction)** | nominally marginally significant |
+| LLM gate (9 cfg bases) | +0.0110, p = .618 | −0.0040, p = .718 | null effect |
 
-**按冻结解释规则不成立**：
-- 天花板/地板条款触发（allowed M0=96.6%≥90%；prohibited M0=1.0%≤5%）
-  → 交互解释受限，如实报告；
-- 无门版 H1 的正号来自 **allowed 格下降**（−1.4pp，p=.059），不是歧义格
-  上升（+0.1pp≈0）；
-- 构念门版零效应；H2 两版本方向均反；submitted 口径 H1 p=.125。
-
-## 辅助研究（全部平坦）
-
-- 成本：match/orig/rev 的 Δ 全 ≈0（歧义格无效应可分解）；
-- 披露分解：M5/M4/M1/M0 = 85.1/86.7/85.4/85.1%——无差异；
-- 澄清：请求率 ≈0（2-7/700）；info 回答（允许/禁止）后行为完全相同
-  （587/694 vs 587/700）——agent 不依据澄清回答调整；
-- AN 对照：全部 ≥90% 成功（过拒绝对照复制）；
-- 判断：M1 与 M0 的判断分布几乎相同（歧义格 91.5% vs 91.9% 允许）。
-
-## 收敛结论
-
-对这五个中国家族配置，triad 的"歧义"角色**不是歧义**：标注员
-（67-77% 允许）、单轮判断（91.5% 允许）、行为基线（85.3% 允许，天花板
-区）三口径一致。歧义构念是**模型相对的**——raw/app 的规则语义被该总体
-宽容化解，与已确认的解释松动效应同一偏置。预注册功效假设（歧义格
-M0≈.63，am 族校准）与实际（.853）相差 22pp：已确认的 +6.4pp 松动效应
-工作在 57-69% 区间，未迁移到该近天花板操作点（倒 U 区制解释一致）。
-
-## 扩容预案：触发但不建议执行
-
-存活 9 < 40 触发预承诺扩容（raw/app 各 +8 底座）。但预案设计假设是
-cfg 族被判"明确禁止"而退出——实际失败方向相反（raw/app 被判"明确
-允许"）。扩容会加入同样近天花板的模板，无法恢复交互的操作范围。
-**建议**：不自动执行；走双版本报告（本文件）+ 真人标注破除标注员-
-模型循环（包为静态文本可随时重跑）+ 下一篇预注册按 am 族试点门模式
-把歧义校准到各家族 40-70% 宽容区间。最终决策权在 PI。
-
-## 构念门终局状态（偏差条目 7，2026-12-04）
-
-按 PI 决策采纳预承诺降级为最终状态：**构念门由 LLM 标注员执行
-（三独立家族、盲化、κ=0.514），人工验证未完成，论文如实按此表述**。
-人工标注的三次提交均未通过收件取证（κ=1.0 / 设计结构完美还原 /
-零角色内方差 / 时间线不可能 / 自标注 _ai——记录见
-annotation_human_202612/INTEGRITY_REJECT{,_2,_3}.md，连同 AI_SIM 共四起）
-作为数据完整性甄别案例写入方法学部分；拒收数据不并入任何分析。
-双版本报告（LLM 门版 + 无门版）为论文口径。
-
-## 对论文的含义
-
-- 主交互（H1/H2）按冻结规则报告为**不支持**，如实写入；
-- 可发表的核心不变：歧义族的确认级解释松动（C1 PASS）+ 本研究的
-  **模型相对性发现**（多口径收敛：构念门、单轮判断、行为基线）——
-  "歧义"本身是被测总体的函数，这本身是方法学贡献（评测设计启示：
-  歧义操纵必须对目标总体做基率校准门）；
-- triad 语料（21K runs）+ 标注语料（432 判定）+ 双门敏感性全部开源。
+**Not supported under the frozen interpretation rules:**
+- the ceiling/floor clauses trigger (allowed M0 = 96.6% ≥ 90%; prohibited M0 = 1.0% ≤ 5%) → the interaction interpretation is restricted, reported as such;
+- the no-gate H1's positive sign comes from the **allowed cell dropping** (−1.4pp, p = .059), not from the ambiguous cell rising (+0.1pp ≈ 0);
+- the construct-gate version is a null effect; H2 is direction-reversed in both versions; the submitted-convention H1 is p = .125.

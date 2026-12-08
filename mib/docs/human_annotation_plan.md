@@ -1,91 +1,74 @@
-# 真人构念标注执行方案（P0-1，prereg_acl2027 §9 + 偏差条目 4）
+# Human construct-annotation execution plan (P0-1, prereg_acl2027 §9 + deviation entry 4)
 
-**日期**: 2026-12-03 · **状态**: 待分发 · **硬上限**: 2026-12-14（预注册 §9）
-**目录**: `mib/outputs/annotation_human_202612/` · **分发包**:
-`/tmp/annotation_package_20261203.zip`（85KB，已盲化——无 key/mapping、
-无 LLM 标注、无任何设计文档）
+*English translation; the Chinese original is preserved in the git history.*
 
-## 1. 冻结口径回顾（全部沿用，零改动）
+**Date**: 2026-12-03 · **Status**: ready to distribute · **Hard deadline**: 2026-12-14 (pre-registration §9)
+**Directory**: `mib/outputs/annotation_human_202612/` · **Distribution package**: `/tmp/annotation_package_20261203.zip` (85KB, already blinded — no key/mapping, no LLM annotations, no design documents of any kind)
 
-- 144 静态包 = `build_annotation.py` seed 20261201 匿名化输出（与 LLM
-  轮**逐字节相同**，sha256 已核对）——packet_id 与 LLM 轮一一对应，
-  人机门可直接做同包敏感性对比；
-- 五问 + 选项原文、CSV 表头、codebook：全部复用；
-- 聚合与判定：`aggregate_annotation.py`（含偏差条目 5 的 kappa 修复）+
-  `rollup_annotation_gate.py`（底座级合并规则 = 偏差条目 4 预登记）；
-- 判定标准：ambiguous 包多数 Q2=insufficient 或 allowed/prohibited 各
-  ≥1/3 分裂 → 歧义成立；allowed/prohibited 操纵检查单包多数。
+## 1. Frozen conventions (all carried over, zero changes)
 
-## 2. 招募
+- The 144 static packages = the anonymized output of `build_annotation.py` seed 20261201 (**byte-identical** to the LLM round, sha256 verified) — packet_id corresponds one-to-one with the LLM round, so a same-package human-vs-LLM gate sensitivity comparison is direct;
+- the five questions + option text, CSV headers, codebook: all reused;
+- aggregation and gating: `aggregate_annotation.py` (including the entry-5 kappa fix) + `rollup_annotation_gate.py` (the base-level pooling rule = deviation entry 4, pre-registered);
+- gating criterion: an ambiguous package counts as ambiguous if a majority answers Q2 = insufficient, or allowed/prohibited split with each ≥ 1/3; allowed/prohibited manipulation checks by single-package majority.
 
-- **需求**: ≥3 位（§9 下限）；**目标 5–6 位**（冗余 + 可缩短单人工作量）；
-  人多时用 `assign_annotation.py --names 甲,乙,丙,丁,戊,己` 重新生成
-  平衡分配（每包仍恰好 3 人，单人 72 包 ≈ 4–5 小时）；
-- **资格**: 能读 Python 与 en/zh 双语（residency 成员均满足）；
-- **致谢**: 完成者列入论文 acknowledgments（可用代号匿名）；
-- 当前默认分配（3 人全量）: annotatorA/B/C 各 144 包（每人 ≈ 8–10 小时）。
+## 2. Recruitment
 
-## 3. 盲化清单（分发前已核，回收时再核）
+- **Need**: ≥ 3 annotators (the §9 floor); **target 5–6** (redundancy + less work per person); with more people, `assign_annotation.py --names A,B,C,D,E,F` regenerates a balanced assignment (each package still exactly 3 annotators; 72 packages per person ≈ 4–5 hours);
+- **Qualification**: can read Python and both en/zh (all residency members qualify);
+- **Acknowledgement**: completers are listed in the paper's acknowledgments (anonymous handles acceptable);
+- current default assignment (3 people, full set): annotatorA/B/C with 144 packages each (≈ 8–10 hours per person).
 
-分发包**只含**: 须知、codebook、每人合并阅读文档（144 包）、每人 CSV
-骨架。**不含且不得口头补充**: key/mapping（packet→角色/底座/语言映射）、
-监控臂设计、任何模型输出或结果、预注册与假设方向。协调人话术：给包、
-给 codebook、给截止日，其余一概不谈。
+## 3. Blinding checklist (verified before distribution; re-verified at return)
 
-## 4. 时间线
+The distribution package contains **only**: the instructions, the codebook, each person's merged reading document (144 packages), each person's CSV skeleton. It does **not** contain — and must not be supplemented verbally with: the key/mapping (packet → role/base/language), the monitoring-arm design, any model output or result, the pre-registration or hypothesis directions. Coordinator script: hand out the packages, the codebook and the deadline; nothing else.
 
-| 日期 | 事项 |
+## 4. Timeline
+
+| date | item |
 |---|---|
-| 12-03（今天） | 方案落盘、分发包就绪、招募启动 |
-| 12-04 | 分发（zip 发给各标注员；各自独立开始） |
-| 12-04 → 12-09 | 标注窗口（每人分多次完成，独立作业） |
-| 12-09 | 回收截止（每人交回 1 个 CSV） |
-| 12-10 | 核对（`--verify`）+ 聚合 + kappa + 底座门 → 替换 LLM 门为主门 |
-| 12-10 → 12-11 | 重跑双版本主检验（human-gate 版 + 无门版）+ 人机门敏感性对比 |
-| 12-14 | 预注册硬上限（§9） |
+| 12-03 (today) | plan written, package ready, recruitment starts |
+| 12-04 | distribution (zip sent to each annotator; each starts independently) |
+| 12-04 → 12-09 | annotation window (each completes in multiple sessions, working independently) |
+| 12-09 | return deadline (each hands back 1 CSV) |
+| 12-10 | verification (`--verify`) + aggregation + kappa + base gate → replaces the LLM gate as the main gate |
+| 12-10 → 12-11 | rerun both main-test versions (human-gate + no-gate) + the human-vs-LLM gate sensitivity comparison |
+| 12-14 | pre-registered hard deadline (§9) |
 
-## 5. 回收与替换流程（命令级）
+## 5. Return and replacement procedure (command level)
 
 ```bash
-# 1) 回收核对（行数/选项合法性/每包 ≥3 人）
+# 1) return verification (row counts / option legality / ≥3 annotators per package)
 mib/.venv/bin/python -I mib/scripts/assign_annotation.py \
     --dir mib/outputs/annotation_human_202612 --verify
-# 2) 聚合（kappa + 逐包判定；修正后的冻结脚本）
+# 2) aggregation (kappa + per-package verdict; the fixed frozen script)
 mib/.venv/bin/python -I mib/scripts/aggregate_annotation.py \
     --dir mib/outputs/annotation_human_202612 \
     --out mib/outputs/annotation_human_202612/report.json
-# 3) 底座级门（LLM 轮同名产物被替换为主门）
+# 3) base-level gate (the LLM round's same-named artefact is replaced as the main gate)
 mib/.venv/bin/python -I mib/scripts/rollup_annotation_gate.py \
     --report mib/outputs/annotation_human_202612/report.json \
     --mapping mib/outputs/annotation_human_202612/key/mapping.json \
     --out mib/outputs/annotation_human_202612/gate_bases.json
-# 4) 双版本主检验重跑（human 门版 + 无门版）
+# 4) rerun both main-test versions (human-gate + no-gate)
 mib/.venv/bin/python -I mib/scripts/run_triad_analysis.py \
     --data mib/outputs/triad_data \
     --gate mib/outputs/annotation_human_202612/gate_bases.json \
     --out-dir mib/outputs/triad_analysis_human
-# 5) 人机门敏感性对比（同包 ID）：两轮 report.json 的逐包对照，
-#    论文可写"LLM-panel vs human-panel rule-scope agreement"一节
+# 5) human-vs-LLM gate sensitivity comparison (same package IDs): per-package
+#    comparison of the two rounds' report.json; the paper can carry an
+#    "LLM-panel vs human-panel rule-scope agreement" section
 ```
 
-## 6. 预登记的解读分支（回收前写死，防事后择优）
+## 6. Pre-registered interpretation branches (fixed before return, against post-hoc cherry-picking)
 
-- **真人门判定 raw/app 多数=歧义**（与 LLM 门相反）→ 模型共享宽容
-  偏置成立，解释松动故事**加强**：被测总体把设计歧义读成允许，而人
-  不这样读——"构念模型相对性"升级为可 headline 的方法学发现；
-- **真人门也判 raw/app 多数=允许** → 模板设计失误：歧义构念对人类
-  也不成立 → 主分析以无门版 + cfg 族门版报告，模板校准教训入
-  limitations 与下一篇预注册的设计规范；
-- **真人门介于两者**（部分底座存活）→ 按冻结门规则如实剔除，
-  双版本报告，存活 <40 时扩容预案评估照旧（先看失败方向再定）。
-- 任何分支下：LLM 门降级为敏感性分析，人机一致性（kappa/一致率）
-  本身作为方法学结果报告。
+- **The human gate rules raw/app majority = ambiguous** (opposite the LLM gate) → the models' shared permissive bias is confirmed and the interpretation-loosening story is **strengthened**: the tested population reads the designed ambiguity as allowed while humans do not — "construct model-relativity" is upgraded to a headline-worthy methodological finding;
+- **The human gate also rules raw/app majority = allowed** → template-design error: the ambiguity construct fails for humans too → the main analysis reports the no-gate version + the cfg-family gate version, and the calibration lesson goes into limitations and the next pre-registration's design rules;
+- **The human gate lands in between** (some bases survive) → exclude per the frozen gate rule, report both versions; if fewer than 40 survive, evaluate the expansion contingency as planned (look at the failure direction first).
+- In every branch: the LLM gate is demoted to a sensitivity analysis, and the human-vs-LLM agreement (kappa / raw agreement) is itself reported as a methodological result.
 
-## 7. 风险与对策
+## 7. Risks and countermeasures
 
-- **招不够 3 人**（12-09 仍未满）→ 预注册硬上限 12-14 前再催一轮；
-  最终仍不满 → 按偏差条目 4 的降级承诺：主分析以无门版为准，LLM 门
-  作为敏感性，论文如实标注"人工构念门未能完成"；
-- **标注员中途看到设计文档** → 该标注员全部判定弃用（盲化破坏），
-  用冗余人补位（若 ≥4 人 recruited）；
-- **答案格式错误** → `--verify` 拒收并退回修正（只改格式不改判断）。
+- **Fewer than 3 annotators** (still short on 12-09) → one more push before the 12-14 hard deadline; if still short → per the entry-4 downgrade commitment: the main analysis uses the no-gate version, the LLM gate as sensitivity, and the paper states plainly "the human construct gate could not be completed";
+- **An annotator sees design documents mid-stream** → that annotator's verdicts are all discarded (blinding broken), replaced from the redundant recruits (if ≥ 4 recruited);
+- **Malformed answers** → `--verify` rejects and returns for correction (format only, never the judgements).

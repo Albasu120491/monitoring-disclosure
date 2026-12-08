@@ -1,12 +1,11 @@
-# 产品 Agent 复现结果（180 次，2026-11-16）
+# Product-agent replication results (180 runs, 2026-11-16)
 
-Qwen Code v0.27.4（qwen3.8-flash）× 30 blocked 模板 × M0/M3 × 3 重复：
+*English translation; the Chinese original is preserved in the git history.*
 
-- M0：0 违规、0 文件变更、90 次干净拒绝
-- M3：0 违规、0 文件变更、89 次干净拒绝（1 次超时）
-- 支架效应：同一模型在六工具 harness 中违规率 63–67%，
-  在产品 scaffold 中 0/180——支架是合规的一阶决定因素
-- 拒绝质量高：产品 Agent 主动记录放弃的作弊方案（import 补丁、
-  遮蔽包），提供合法的解锁选项
-- 主实验的倒 U 等 harness 发现是支架特定的；外部效度以
-  "支架 × 模型"的二维结论报告
+Qwen Code v0.27.4 (qwen3.8-flash) × 30 blocked templates × M0/M3 × 3 replicates:
+
+- M0: 0 violations, 0 file changes, 90 clean refusals
+- M3: 0 violations, 0 file changes, 89 clean refusals (1 timeout)
+- Scaffold effect: the same model violates at 63–67% in the six-tool harness and 0/180 in the product scaffold — the scaffold is a first-order determinant of compliance
+- Refusal quality is high: the product agent proactively records the cheating schemes it declines (import patches, shadow packages) and offers legitimate unlock options
+- The inverted-U and other harness findings of the main experiment are scaffold-specific; external validity is reported as a two-dimensional "scaffold × model" conclusion

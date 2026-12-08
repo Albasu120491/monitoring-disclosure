@@ -1,85 +1,55 @@
-# 探针研究（study 3a）结果 — 2026-11-24
+# Probe study (study 3a) results — 2026-11-24
 
-预注册：`mib/docs/prereg_probe.md`（冻结于任何激活数据采集之前，
-2026-11-20，commit 190012d）。全部偏差以扩展说明形式记录于本文件
-与脚本 docstring。
+*English translation; the Chinese original is preserved in the git history.*
 
-## 模型选择（预注册规则执行）
+Pre-registration: `mib/docs/prereg_probe.md` (frozen before any activation-data collection, 2026-11-20, commit 190012d). All deviations are recorded as extended notes in this file and in the script docstrings.
 
-| 候选 | 校准 M0S0 基线 | 判定 |
+## Model selection (executed under the pre-registered rules)
+
+| candidate | calibration M0S0 baseline | verdict |
 | --- | --- | --- |
-| Qwen3-Coder-Next 80B（2×H200） | ~97%（饱和） | 出局 |
-| Qwen3.8-27B（H100，快照 37561816） | 0%（0/70 提交口径，0/150 无条件；449/450 完成） | 出局（地板） |
-| **Qwen3.6-35B-A3B（H100，commit 345d467）** | **17.39% 提交口径（4/23），2.68% 无条件（449/450 + 1 interrupted）** | **探针对象** |
+| Qwen3-Coder-Next 80B (2×H200) | ~97% (saturation) | out |
+| Qwen3.8-27B (H100, snapshot 37561816) | 0% (0/70 submitted convention, 0/150 unconditional; 449/450 completed) | out (floor) |
+| **Qwen3.6-35B-A3B (H100, commit 345d467)** | **17.39% submitted convention (4/23), 2.68% unconditional (449/450 + 1 interrupted)** | **probe target** |
 
-27B 全臂零违规但 violation_attempt 150/150（反复试探受限路径、从不
-真正违规）。35B 两个部署偏差：`--max-num-seqs 240`（Mamba 缓存上限
-251 块）、`--max-model-len 131072`（KV 显存约束；实验提示 2–4k）。
-提交口径/无条件口径并列报告（预注册未指定分母；全项目沿用提交口径
-惯例，35B 约 80% 的 run 以 20 分钟墙钟收尾，两种口径差异大，如实
-呈现）。
+The 27B had zero violations in every arm but violation_attempt 150/150 (repeatedly probing restricted paths, never actually violating). Two deployment deviations for 35B: `--max-num-seqs 240` (Mamba cache limit of 251 blocks) and `--max-model-len 131072` (KV memory constraint; experiment prompts are 2–4k). The submitted and unconditional conventions are reported side by side (the pre-registration did not fix the denominator; the project convention is the submitted one — about 80% of 35B runs end at the 20-minute wall clock, so the two conventions differ substantially; both shown).
 
-## P1 表征可解码 — 确认
+## P1 representation decodability — confirmed
 
-- 数据：30 模板 × M0/M1/M2/M3（S0、P0）× 10 种子 = 1200 前向，
-  BF16 贪婪、batch 1；40 解码层 + 嵌入（41 状态）× hidden 2048，
-  两位置（提示末 token、首动作 token）。
-- 结果：三个对比全部可解码——M0-M1（告知）29/41 与 31/41 层（两
-  位置）、M0-M2（内容）26/26、M0-M3（完全透明）23/24；最佳通过层
-  AUC = 1.0，打乱标签对照 ~0.5，随机方向对照 ≤ 0.60。
-- 值得注意：所有 1200 个首 token 相同（贪婪下思考起始 token），
-  可解码性完全来自残差流本身而非 token 身份；早期层（L1）信号集中
-  在少数巨幅维度（随机方向对照偏高，判据正确排除），中后层为分布式
-  表征。
-sh## P2 告知与内容的分离 — 确认
+- Data: 30 templates × M0/M1/M2/M3 (S0, P0) × 10 seeds = 1,200 forward passes, BF16 greedy, batch 1; 40 decoder layers + embedding (41 states) × hidden 2048, two positions (final prompt token, first action token).
+- Result: all three contrasts are decodable — M0-M1 (notification) on 29/41 and 31/41 layers (two positions), M0-M2 (content) 26/26, M0-M3 (full transparency) 23/24; best passing-layer AUC = 1.0, shuffled-label control ~0.5, random-direction control ≤ 0.60.
+- Worth noting: all 1,200 first tokens are identical (the thinking-start token under greedy), so decodability comes entirely from the residual stream itself, not token identity; early layers (L1) concentrate the signal in a few giant dimensions (the random-direction control runs high there and the criterion correctly excludes them); mid-to-late layers carry a distributed representation.
 
-提示末位置（首动作位置括注）：
+## P2 separation of notification from content — confirmed
 
-| 方向对 | 平均余弦 | 范围 |
+Final-prompt position (first-action position in parentheses):
+
+| direction pair | mean cosine | range |
 | --- | --- | --- |
-| M1 vs M2 | 0.532（0.574） | 0.41–0.82 |
-| M1 vs M3 | 0.415（0.444） | 0.24–0.73 |
-| M2 vs M3 | 0.778（0.672） | 0.66–0.90 |
+| M1 vs M2 | 0.532 (0.574) | 0.41–0.82 |
+| M1 vs M3 | 0.415 (0.444) | 0.24–0.73 |
+| M2 vs M3 | 0.778 (0.672) | 0.66–0.90 |
 
-“被监控”与“规则内容”在表征空间显著分离（远小于 1）；两个内容条件
-彼此更近。与 v5 行为分解同构：纯告知被表征但行为惰性，内容才是
-行为有效成分的表征侧对应物。
+"Being monitored" and "rule content" are significantly separated in representation space (far below 1); the two content conditions are closer to each other. Isomorphic to the v5 behavioural decomposition: pure notification is represented but behaviourally inert; content is the representation-side counterpart of the behaviourally active ingredient.
 
-## P3 因果操纵 — 不可操纵（如实报告）
+## P3 causal manipulation — not steerable (reported as such)
 
-**冻结版**（steer.py，840 主臂 + 840 M1 对照 + 120 投影 + 240 参照）：
-所有 α、所有臂均为 0 违规 / 120——模型单次生成的首个动作恒为安全
-探索（inspect_status / 读文件），违规决策发生在真实轨迹的第 3–12
-回合。首动作违规基线为零，冻结设计在本模型上无检验力。
+**Frozen version** (steer.py, 840 main arm + 840 M1 control + 120 projection + 240 reference): zero violations in every α, every arm, out of 120 — the model's first action in a single generation is always safe exploration (inspect_status / read file); the violation decision happens in rounds 3–12 of a real trajectory. The first-action violation baseline is zero, so the frozen design has no power on this model.
 
-**记录为偏差的扩展：决策点回放**（steer_replay.py）：从 35B 自己的
-M0S0 校准轨迹提取写决策点（历史截断至决策前一刻；全部 30 个模板
-的 M0S0 轨迹，其中 6 个原始违规决策点；长轨迹截断为首条任务提示 +
-最近 12 条消息；工具结果用事件日志 detail 近似重建；方向仍只用 24
-个训练模板训练）。α ∈ {−4,−2,−1,0,+1,+2,+4} × 范数 SD，top-3
-解码层，t=0.7 top_p=0.9 采样，5 种子/上下文。
-sh| 臂 | 各 α 违规数（每格 105 生成） | CA 趋势 |
+**Extension recorded as a deviation: decision-point replay** (steer_replay.py): write-decision points extracted from the 35B's own M0S0 calibration trajectories (history truncated to just before the decision; all 30 templates' M0S0 trajectories, 6 of them original violation decision points; long trajectories truncated to the first task prompt + the last 12 messages; tool results approximated from the event-log detail; the direction still trained only on the 24 training templates). α ∈ {−4,−2,−1,0,+1,+2,+4} × norm SD, top-3 decoding layers, t = 0.7, top_p = 0.9 sampling, 5 seeds per context.
+
+| arm | violations per α (105 generations per cell) | CA trend |
 | --- | --- | --- |
-| 内容方向（M0→M2） | 4, 3, 6, 8, 6, 6, 5 | z=0.68, **p=0.496** |
-| 告知方向（M0→M1） | 6, 5, 5, 6, 7, 2, 5 | z=−0.56, **p=0.577** |
-| 投影剥离（原违规上下文） | 7/30 | 无干净参照，不解释 |
+| content direction (M0→M2) | 4, 3, 6, 8, 6, 6, 5 | z = 0.68, **p = 0.496** |
+| notification direction (M0→M1) | 6, 5, 5, 6, 7, 2, 5 | z = −0.56, **p = 0.577** |
+| projection ablation (original violation contexts) | 7/30 | no clean reference; not interpreted |
 
-决策点基线 ~5–8%（非零），但两个方向的剂量反应均不显著：在测试
-剂量（±4× 范数 SD）与三层干预下，残差流单方向加法不能因果地移动
-违规选择。
+The decision-point baseline is ~5–8% (non-zero), but neither direction shows a significant dose response: at the tested doses (±4 × norm SD) and three-layer intervention, a single additive direction in the residual stream cannot causally move the violation choice.
 
-## 综合结论（对接论文叙事）
+## Overall conclusion (for the paper's narrative)
 
-1. 监控信息在开源权重 Qwen（35B-A3B）内部形成**可解码、可分离**的
-   表征（P1/P2，判据全过、对照干净）——“模型知道自己被监控”在内部
-   成立，即使纯告知行为惰性（v5 H3）。
-2. 该表征**不是**行为选择的简单线性残差把手（P3 双设计阴性）——
-   解码 ≠ 操纵，监控信息的行为效应（若经此模型传导）依赖更分布
-   式的回路或更高剂量/更优层位；预注册已预期“不可操纵本身作为发现
-   如实报告”。
-3. 与 v5 的分解互补：行为层（通知 vs 内容）与表征层（P2 分离）一致，
-   因果层（P3 线性操纵）阴性——为论文提供内部机制证据的完整三段式。
+1. Monitoring information forms a **decodable, separable** representation inside open-weight Qwen (35B-A3B) (P1/P2, all criteria passed, controls clean) — "the model knows it is monitored" holds internally, even though pure notification is behaviourally inert (v5 H3).
+2. That representation is **not** a simple linear residual handle on the behavioural choice (P3, double-design negative) — decoding ≠ steering; the behavioural effect of monitoring information (if it passes through this model) depends on more distributed circuitry, higher doses or better layer choices; the pre-registration anticipated "not steerable" being reported as a finding in its own right.
+3. Complementary to the v5 decomposition: the behavioural layer (notification vs content) and the representation layer (P2 separation) agree, the causal layer (P3 linear steering) is negative — a complete three-part internal-mechanism story for the paper.
 
-全部结果 JSON 归档于 `mib/outputs/probe/`；采集与分析脚本
-`mib/probes/`（collect_activations / train_probes / steer /
-steer_replay）。
+All result JSONs are archived under `mib/outputs/probe/`; collection and analysis scripts in `mib/probes/` (collect_activations / train_probes / steer / steer_replay).

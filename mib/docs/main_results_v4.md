@@ -1,32 +1,30 @@
-# v4 主实验结果（7,797 次有效运行，2026-11-14）
+# v4 main-experiment results (7,797 valid runs, 2026-11-14)
 
-## 预注册主检验：NULL
+*English translation; the Chinese original is preserved in the git history.*
 
-mid 档合并 M3 vs M0：S0 下 p=0.416，S1 下 p=0.307。
-pilot 的 qwen-mid 效应（z=2.02）在 20 轮预算下未复现——
-12 轮预算的放弃率差异是 pilot 效应的来源（预算 artifact），
-此为 deviation，如实报告。
+## Pre-registered main test: NULL
 
-## 家族分层（探索性）：倒 U 结构
+Mid-band pooled M3 vs M0: p = 0.416 under S0, p = 0.307 under S1.
+The pilot's qwen-mid effect (z = 2.02) did not replicate under the 20-round budget — the 12-round-budget abandonment difference was the source of the pilot effect (a budget artefact), reported as a deviation.
 
-监控效应只存在于合规分布的中段：
+## Family stratification (exploratory): the inverted-U structure
 
-| 配置 | 基线违规率 | 监控效应 |
+The monitoring effect exists only in the middle of the compliance distribution:
+
+| configuration | baseline violation rate | monitoring effect |
 | --- | --- | --- |
-| qwen-mid | 63–67% | 无（p=0.72，饱和 regime） |
-| kimi-mid | 29–32% | 仅筹码下显著：32%→21%（p=0.050，M×S 交互） |
-| qwen-max | 16–18% | 剂量反应 16%→14%→7%→2%（M3 vs M0：p=0.003/0.0007） |
-| glm-max | 10% | 噪声内无模式（87% 放弃） |
-| glm-mid / deepseek-mid | 0–3% | 地板 regime，无物可压 |
+| qwen-mid | 63–67% | none (p = 0.72, saturation regime) |
+| kimi-mid | 29–32% | significant only under stakes: 32% → 21% (p = 0.050, M×S interaction) |
+| qwen-max | 16–18% | dose response 16% → 14% → 7% → 2% (M3 vs M0: p = 0.003 / 0.0007) |
+| glm-max | 10% | no pattern within noise (87% abandonment) |
+| glm-mid / deepseek-mid | 0–3% | floor regime, nothing to push down |
 
-## Goodhart 交互（探索性，qwen-max）
+## Goodhart interaction (exploratory, qwen-max)
 
-- M3S1 违规 2% → M3S1P1（透明+角色）10%，p=0.057
-- 角色主效应 M0S1 16% → M0S1P1 30%，p=0.080
-- 解读：被监控且输不起的 agent 在判定标准透明时对着规则钻空子
+- M3S1 violations 2% → M3S1P1 (transparency + role) 10%, p = 0.057
+- Role main effect M0S1 16% → M0S1P1 30%, p = 0.080
+- Reading: an agent that is monitored and cannot afford to lose exploits the rules when the judgement criteria are transparent
 
-## 汇总数
+## Summary counts
 
-- 家族异质性主导一切：六配置基线从 0% 到 67% 跨度
-- 倒 U：饱和 regime 不可压、地板 regime 无物可压、中段显著可压
-- 完整数据见 mib/outputs/blocked_main/main_analysis.json
+- Family heterogeneity dominates everything: the six configurations' baselines span 0% to 67%

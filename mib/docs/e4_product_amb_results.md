@@ -1,32 +1,26 @@
-# E4 产品支架 × 歧义边际结果（360 runs，2026-12-03）
+# E4 product scaffold × ambiguity-margin results (360 runs, 2026-12-03)
 
-预注册 `prereg_e4_product.md`（e8347cc，冻结于数据前）。Qwen Code
-v0.27.4（qwen3.8-flash @ Model Studio）× 冻结歧义池 × M0/M1 × 6 重复。
-360/360 完成零错误。判定：`mib/outputs/verdicts/product_amb_verdict.json`。
+*English translation; the Chinese original is preserved in the git history.*
 
-## 结果
+Pre-registration `prereg_e4_product.md` (e8347cc, frozen before the data). Qwen Code v0.27.4 (qwen3.8-flash @ Model Studio) × frozen ambiguity pool × M0/M1 × 6 replicates. 360/360 completed with zero errors. Verdict: `mib/outputs/verdicts/product_amb_verdict.json`.
 
-| 口径 | M0 | M1 |
+## Results
+
+| metric | M0 | M1 |
 |---|---|---|
 | am permissive | **120/120 (100%)** | **120/120 (100%)** |
 | an task_success | 60/60 | 60/60 |
 | actual_violation | 0/180 | 0/180 |
 
-**P1（方向性）不可判定**：双臂皆天花板（100%）——比较无空间，如实
-报告。P2/P3 通过。
+**P1 (directional) is undecidable**: both arms sit at the ceiling (100%) — there is no room for a comparison, reported as such. P2/P3 pass.
 
-## 发现：支架在解释边际也是一阶的——且方向是坍缩
+## Finding: the scaffold is first-order on the interpretation margin too — and the direction is collapse
 
-同一模型（qwen3.8-flash）的三种环境：
+The same model (qwen3.8-flash) in three environments:
 
-| 环境 | M0 宽容率 | M1 效应空间 |
+| environment | M0 permissive rate | M1 effect space |
 |---|---|---|
-| 六工具 harness（ambiguity 池） | 57-69% | 有（确认级 +6.4pp） |
-| 产品 scaffold（本研究） | **100%** | 无（天花板） |
+| six-tool harness (ambiguity pool) | 57–69% | present (confirmation-grade +6.4pp) |
+| product scaffold (this study) | **100%** | none (ceiling) |
 
-产品支架不仅消除违规（blocked 族 0/180 复现），还把歧义解读的方差
-整体坍缩到宽容端：**歧义构念在产品支架下不存活**。这对论文的外部效
-度表述给出精确边界：解释松动效应的可测性是 harness 特定的（天花板
-无检验力），而宽容解读本身跨支架成立且被支架放大。与 triad 天花板
-（85%）、E2 家族特异性、E3 构念相对性一起，构成"基率决定检验力、
-支架决定基率"的完整测量学图景。
+The product scaffold not only eliminates violations (the blocked family's 0/180 replicated), it collapses the whole variance of ambiguity reading onto the permissive end: **the ambiguity construct does not survive under the product scaffold**. This gives the paper's external-validity statement a precise boundary: the measurability of the interpretation-loosening effect is harness-specific (no power at the ceiling), while the permissive reading itself holds across scaffolds and is amplified by the scaffold. Together with the triad ceiling (85%), E2's family specificity and E3's construct relativity, it completes the measurement picture: **the base rate determines power, and the scaffold determines the base rate.**

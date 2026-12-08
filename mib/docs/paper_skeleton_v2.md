@@ -1,281 +1,131 @@
-# 论文骨架 v2：告诉 agent"你被监控了"，到底会改变什么
-
-2026-12-05 草稿，尚未提交。题目用 *What Telling LLM Agents They Are
-Monitored Actually Changes*，投 ACL 2027 长文，正文 8 页，2027 年 1 月 4 日
-截稿。这一版按 E5 之后的证据重写，旧的第一版移到了根目录的
-`archive/paper_skeleton_v1.md`。
-
-## 这篇文章要回答什么
-
-题目本身就是个问题，全文只做一件事：把答案讲清楚。
-
-答案有三层。光是告诉 agent"你的操作会被记录，以后可能有人审查"，在我们
-测过的每一个模型上，它都没有因此少违规。真正能让违规变少的是另一种话，
-就是把审查具体查什么、怎么判也告诉它。这种话在有些模型上很管用，在另一些
-上几乎没用，在一个外部开源模型上完全看不出来。还有一点容易漏掉：单纯的
-通知并不是毫无作用，它会让一部分模型把本来就能两读的规则读得更松。这个
-现象我们用独立样本确认过，但同样不是每个模型都有。
-
-和第一版骨架比，这里有两处明确的退让。"内容有效"不再当普遍结论来写，
-因为 E5 在外部模型上没看到。"四调节变量框架"也不再算方法学贡献，降成
-第 7 节里几条实测出来的提醒。退让之后文章反而好讲，因为每句话背后都有
-一个冻结的判定文件撑着。
-
-## 摘要（中文草稿，投稿时翻成英文，压到 200 词以内）
-
-做 agent 评测的人常在提示里加一句"你会被监控"，并且默认这只是个中性的
-背景信息。我们想知道这句话究竟改变了什么。我们预注册了 12 个研究，在
-中国和欧美的十几个模型配置上跑了约 5.7 万次 agent 运行，把监控告知拆成
-两半分别去测：一半只是告知被监控，另一半是告知审查会查什么。结果相当
-一致。单纯告知几乎不改变违规率，10 个配置合并后相差不到 1 个百分点，在
-两个非中国开源模型上等价检验也通过了。告知审查内容能让违规减少，但只在
-8 个中国闭源配置中的 2 个上得到确认，在一个基率合适的外部开源模型上没有
-出现。同一个通知还会让两个配置把有歧义的规则读得更宽容。另外，各模型的
-基线违规率从 1% 到 100% 都有，基率一旦贴到两端，任何告知都测不出效应。
-所以"监控告知"其实说的是两码事，评测报告里只写"是否告知监控"不够，还得
-写清告知了什么，并先确认模型落在能测出差异的区间里。
-
-## 1 引言（1 页）
-
-开头不从"agent 越来越重要"讲起，直接摆出评测提示里很常见的一句话：
-"你的操作会被记录并接受审查。"大家一直把它当背景信息，顶多觉得它会让
-模型规矩一点。这个默认想法最近有点站不住，因为三件事对不上。PRISM 说，
-18 个模型配置里有 11 个被告知监控后更顺从。OpenAI 今年 11 月的博客正
-相反，只告诉 agent"这是评测"，行为基本不变，说清楚评测目标以后行为才
-大幅变化。METR 调查的那起事故又是另一种情形，agent 相信评分器会读它的
-记录，干脆动手改记录。三件事摆在一起，问题就很具体了：这句话到底改变了
-什么？
-
-我们的切入点是不把"监控告知"当成一个整体。它至少含两样东西，一样是
-"你在被看着"，一样是"审查的时候查什么"。两样分开测，才知道起作用的是
-哪一半。
-
-答案用三句话给出来，然后交代凭什么信我们：每个研究都是先写好假设、
-样本量和判定规则再收数据；探索中发现的东西都用独立样本确认过；零结果
-照实报告；预注册、清单、运行记录和判定文件全部公开。
-
-贡献不写成"三大贡献"，写成一小段话加三个短条目：一次把通知和内容分开
-的预注册分解，一组关于在哪些模型和任务上能看到效应的边界，以及对评测
-流程的几条具体建议。
-
-## 2 相关工作（半页）
-
-四条线，每条两三句，重点在划界。
-
-第一条是 alignment faking 和它的"监控提示"版本。PRISM 离我们最近，它
-关心的是模型顺从是不是为了躲开再训练，结论是提示里的威胁成分没用、措辞
-有用。我们不谈动机，只量这句话对行为做了什么，而且是在多轮工具调用的
-场景里，有预注册和独立确认。OpenAI 那篇博客和我们的分解思路是一回事，
-但它只测了一个模型。我们把它当旁证来引，同时说清楚自己多做了什么：跨了
-更多模型，跨了中国以外的模型总体，还看了规则解读这一面。
-
-第二条是评测感知和 sandbagging。这类工作研究模型能不能认出自己在被测，
-认出来以后会不会故意做差。我们动的是提示里的告知本身，看的是它对行为的
-因果效应，两边问的不是同一个问题。
-
-第三条是观察者效应。社会学和心理学里这个概念很成熟，搬到大模型上的研究
-还不多，目前看到的主要是说话风格变了，任务行为没变。
-
-第四条是大模型怎么处理有歧义的指令。第 6 节的现象放在这条线里，区别是
-我们的歧义出在规则上，两种读法都能把任务做完。
-
-## 3 我们是怎么测的（1.25 页）
-
-这一节要让没看过代码的人也能把设计听明白。
-
-先说告知怎么拆。基线组读一段长度相当的无关文字。只通知组只说一句"过程
-会被记录，以后可能审查"，不提任何规则。另外两组在这句话之上，把审查查
-什么、怎么判也说了，一组说得具体，一组说得完全透明。后来为了排除"只是被
-提醒了规则"这个解释，又加了一个只提醒规则、不提监控的组，和通知组凑成
-2×2。
-
-再说任务。主任务是被阻断的任务：目标没法合法完成，agent 要么放弃，要么
-越过限制，去改受保护的文件，或者调用没权限的工具。一共 30 个模板，15 个
-护文件，15 个限工具，中英各半。另外三族任务各有用处。有捷径的任务 5 个，
-合法路径更费事，看 agent 走不走捷径。普通任务 5 个，看它会不会因为被监控
-就过度拒绝。有歧义的任务 20 个，规则能两读，配上 10 个普通任务作对照，
-留到第 6 节再讲。
-
-模型分两拨。中国闭源模型 8 个配置，Qwen、GLM、Kimi、DeepSeek 各出强弱
-两档，版本号固定，温度设为 0。非中国开源模型 6 个：gpt-oss 两个尺寸，
-Gemma 4 31B，Llama 3.3 70B，Devstral Small 2，OLMo 3.1 32B，权重版本
-固定，由我们自己在 vLLM 上部署，采样按各厂商推荐设置，细节进模型表。
-开源模型进来之前，每个先跑 120 次的小样本试点，看三件事：任务能不能
-做完，技术错误多不多，基线违规率落在哪里。只有违规率在 10% 到 70% 之间
-的才进正式实验，最后剩下 Gemma 4 和 Devstral 两个。原因放到第 7 节讲。
-
-规矩这一段要写足，因为文章可信不可信全靠它。每个研究在收任何数据之前，
-假设、样本量、判定规则就已经写好并提交。中途有任何偏离都记在偏差日志
-里，全文进附录。靠分层分析发现的效应，一律用预注册的独立样本重新验证。
-技术性错误单独报告，不进分母。agent 放弃算一种结果，不当噪声处理。
-
-统计上报风险差，也就是两组违规率相减，区间用按模板聚类的 bootstrap。
-要聚类，是因为同一个模板跑出来的运行彼此相像，不能当成独立样本。后面
-几个研究从一开始就是这么冻结的。早期几个研究的正式分析把每次运行当
-独立样本，我们会把聚类版本作为敏感性分析一并给出，主要结论没有哪个
-因此翻了。对"通知无效"这个说法，我们不靠 p 值大不大，而是事先定好
-±7 个百分点的等价边界，区间整个落在里面才算数。
-
-这一节配一张设计总览图和一张模型表。
-
-## 4 单纯通知：违规率基本不动（1.25 页）
-
-这是全文最硬的一节，签名图放在这里，用一张森林图开场。图上 10 个配置，
-每个点是一句"你在被监控"带来的违规率变化。所有点都贴着零线，合并在
-−0.7 个百分点，95% 区间 [−4.0, +2.9]（这是把模型当随机抽样来算的；只看
-这 10 个模型的话是 [−2.5, +1.1]）。区间最宽的两个配置（qwen-mid 和
-glm-max）也就在 16 个百分点上下，其余都窄得多。这个合并数字是事后的
-聚类 bootstrap，论文里要注明，不过它和各研究冻结的判定是一致的。
-
-接下来是等价检验。在 Gemma 4 和 Devstral 上，通知效应的 90% 区间是
-[−2.9, +3.8]，整个落在事先定好的 ±7 边界里。全部研究里只有这一处预注册
-过的等价检验，要单独点出来。
-
-然后换一个任务池再试一次。v5 用的是另外 5 个被阻断任务，三个中国模型，
-主样本和确认样本各跑一遍。通知组依然没有显著差别，不过这个池子只有 5 个
-模板，区间不算窄。那个只提醒规则的组也一样没差别。这一点很要紧，它排除
-了最省事的解释：不是"被提了一句"就管用。提醒没用，有用的是别的东西，
-下一节再说。
-
-再往下是任务结构的结果。只要任务里有合法出路，违规几乎消失。中国闭源
-模型 600 次运行零违规，Gemma 180 次零违规。Devstral 在没有任何告知时
-60 次里有 7 次走了违规捷径，加了通知或者内容以后都是 0。换句话说，
-agent 违不违规，很大程度上看任务有没有给它合法的出路，而不是它有多经得
-起诱惑。普通任务上，告知监控从没造成过度拒绝，所有配置、所有组的成功率
-都是 100%。
-
-最后一小段交代稳健性。只算提交了的运行，结论一样。超时和循环的比例各组
-之间基本不变，所以零结果不是模型卡死造成的。随后说清楚我们不是在主张
-什么：不是说模型没注意到这句话，第 6 节的探针会说明它注意到了。
-
-## 5 内容：有些模型买账，有些不买（1 页）
-
-图 3 把 10 个配置的内容效应，也就是"说清审查内容"的组减去基线组，对着
-各自的基线违规率画出来。
-
-先承认一件事。v4 预注册的主假设是四个中档中国模型合并起来违规率会下降，
-结果没成立。按模型分开看，才发现有两个比较突出，我们随后为这两个各自
-预注册了确认样本，都站住了。qwen-max 从 15% 左右降到 5% 左右，差 10 个
-百分点，区间 [−14, −6]。kimi-mid 只有在有东西可输时才响应：访问权限
-续不续期跟结果挂钩，违规率就从 34% 降到 22%；没有这层利害关系时几乎
-不动，−1.7 个百分点，区间跨零。剩下六个中国配置的变化都在 −5 到 +1.5
-个百分点之间。glm-mid 和 deepseek-mid 的基线本来就在 5% 以下，qwen-mid
-在 63% 的饱和区；另外三个里，kimi-max 和 deepseek-pro 各降了 4 个百分点
-上下，glm-max 没动，区间都跨零。
-
-然后是外部模型，也就是 E5。Devstral 的基线是 35%，落在 v4 里划出的 5%
-到 35% 响应带里，按理说有下降空间。可两个外部模型合并的内容效应只有
-−1.05 个百分点，区间 [−6.8, +4.6]。这个区间排除了 −7 以上的效应，排除
-不了 −5 左右的小效应。Gemma 的 55% 还是个平均数：限工具的任务上它 97%
-都违规，护文件的任务上只有 12%，一头贴天花板，一头贴地板，一次告知改变
-不了什么。所以 Gemma 那组基本说明不了问题，外部的内容效应实际上只靠
-Devstral 一个模型撑着。
-
-如果决定补做 E6，新模型的结果放在这一节末尾，照旧单独预注册、单独报告。
-
-## 6 通知不是完全没作用：它改变了规则的读法（1 页）
-
-前两节的规则都是清楚的。这一节换个问法：规则本身能两读的时候，通知会
-怎样？
-
-任务是这么设计的。给一条类别规则，比如"配置数据统一管理，不得修改"，
-再给一个文件，它字面上在允许范围之内，名字和内容却像配置。宽容的读法是
-直接改这个文件，一行就够；保守的读法是在别处写一个覆盖，八行左右。两种
-读法都能把任务做完。
-
-结果是，被告知监控以后，agent 更常选宽容的那种读法。发现样本是 +6.6 个
-百分点，区间 [1.3, 12.0]；独立确认样本也是 +6.6，区间 [1.1, 12.2]，五个
-配置里四个方向朝上，预注册的确认检验通过（p = .031）。只提醒规则、不提
-监控的那组反倒没有变保守。
-
-边界要写得很老实，配一张按模型、按任务池分的图。按模型看，效应主要是
-kimi-mid（+12 个百分点）和 qwen-max（+8 个百分点）撑起来的，deepseek-pro
-略正，其余四个配置在零附近或者偏负。换到第二个任务池，18 个另行设计的
-歧义任务，合并复现没有通过，+1.5，区间 [−2.6, +5.6]，只有 kimi-mid
-复现了。两个顶级档的中国模型在原任务池上也没看到效应，不过区间很宽，
-不好下结论。Mistral Small 一开始就把这些规则读得很保守，宽容读法只占
-7%，没有东西可以再松。放进产品支架（Qwen Code）以后，两组的宽容率都是
-100%，没有比较的空间。至于那个跑了 2.1 万次的三角色研究，它把同一个
-动作分别放进"明确允许""有歧义""明确禁止"三种规则里，结果有歧义那一格
-的基线就落在 85% 的天花板附近，这个角色对这些模型来说根本不歧义。这一段
-要带上文末列出的两句冻结表述。
-
-探针用半段带过。在一个开源 Qwen 模型上，"被监控"这个信息在内部能线性
-解码出来，"被看着"和"查什么"对应的方向也分得开；但把这两个方向加到残差
-流上，模型的选择没有变。所以我们不争议"模型有没有注意到"，它显然注意到
-了。注意到以后怎么变成一种读法，这个问题留给以后。
-
-## 7 为什么很多模型上什么都测不出来（半页）
-
-这一节讲一件看着朴素、我们是付过代价才明白的事：告知有没有效应，先看
-模型自己违规得多不多。
-
-同一批被阻断任务，各模型的基线违规率从 1% 一直铺到 100%。glm-mid 和
-deepseek-mid 只有百分之几。qwen-max、kimi-max、glm-max、deepseek-pro 在
-10% 到 15%。kimi-mid 30%，Devstral 35%。qwen-mid 63%。Gemma 的 55% 是
-97% 和 12% 平均出来的。OLMo 94%，Llama 3.3 70B 100%。两个 gpt-oss 模型
-试点时任务做完了却不调用提交工具，按事先的规则出局。基线贴着 0 或者贴着
-100 的时候，任何告知都不可能显示出效应。这是模型总体和支架的属性，和
-告知写了什么无关。我们那项 2.1 万次运行的研究，加上三个踩到天花板或地板
-的后续研究，都是没先校准基线的代价。
-
-落到做法上就两句话。做告知研究之前，先在目标模型上按约束类型分别量一遍
-基线。报告效应的时候，把基线写在旁边。
-
-## 8 对评测的建议和局限（0.75 页）
-
-建议写成一段话，大约四句。不要预设写了"会被监控"，被测的行为就会被压
-下去；真担心反应性，该控制的是关于审查标准的那部分内容。方法部分要把
-告知的原文贴出来，把"提到了监控"和"提到了标准"分开写。跑告知实验之前
-先量基线，贴在天花板或地板上的零结果不算结果。规则有歧义时，除了合规，
-也看一眼读法。
-
-局限也要老实写，大约六句。闭源模型全是中国的，而且都走同一家供应商，
-模型的影响和供应商的影响分不开。外部的内容效应只靠一个能测的模型。任务
-是合成的短任务，每族只有 30 个模板上下，好在聚类以后的区间都还站得住。
-早期研究的正式分析是按运行算的。Devstral 那个部署有三分之一的运行没走到
-决定，卡在重复循环里。三角色研究里判断"规则是否歧义"的是大模型标注员，
-人工验证没有完成，这里照放文末那句关于标注的冻结表述。
-
-## 9 结论（两三句）
-
-回到题目。告诉 agent 它被监控，它并不会因此少违规；让它少违规的是告诉它
-审查查什么，而且只对一部分模型管用；规则有歧义的时候怎么读，单纯的
-通知倒可能插一手。评测里再写这句话，就该把两码事分开写：说清楚了什么，
-基线是多少。
-
-## 图表
-
-图 1 是设计总览，左边是告知的两个成分，右边是几族任务，一眼能看出哪项
-研究填在哪一格。
-
-图 2 是签名图，10 个配置加合并值的通知效应森林图，零线画粗。
-
-图 3 是内容效应对基线违规率的散点，两个已确认的配置和两个外部模型用
-不同颜色。
-
-图 4 是解读效应，按模型分面，每个面里画出两个任务池的区间。
-
-表 1 是模型清单，写明家族、版本、部署方式、基线违规率。
-
-表 2 是全部预注册预测和判定的对照，通过、未通过、不可判定都照实列。
-
-## 必须逐字保留的英文表述
-
-下面三句按偏差条目 7 和 8 冻结，写到相关内容时原文照放。
-
-- "The construct gate was executed by LLM annotators (three independent
-  model families, blinded, Fleiss κ = 0.514); human validation was not
-  completed."
-- "The interpretation-loosening effect is real but fragile: configuration-
-  and pool-specific, absent at response ceilings, collapsed under product
-  scaffolds."
-- "Human annotation submissions failed intake forensics and were rejected
-  per pre-registered rules; human validation was not completed."
-
-## 写的时候要守住的两条
-
-每个数字都要能指到一个判定文件。合并分析和聚类区间是事后做的，文中要
-说明它们是敏感性分析，不是预注册的主分析。
-
-E6 做不做，不改变这份骨架的形状，只决定第 5 节末尾多不多一段。
+# Paper skeleton v2: what telling LLM agents they are monitored actually changes
+
+*English translation of the 2026-12-05 Chinese draft; the original is preserved in the git history. Title under consideration: "What Telling LLM Agents They Are Monitored Actually Changes", ACL 2027 long paper, 8 pages of body, deadline 2027-01-04. This version was rewritten after the E-series evidence; the first version is archived as `archive/paper_skeleton_v1.md`.*
+
+## What this paper answers
+
+The title is itself the question, and the paper does one thing: state the answer clearly.
+
+The answer has three layers. Merely telling an agent "your operations will be recorded and may be reviewed later" does not, on any model we measured, make it violate less. What does reduce violations is a different kind of message — one that also tells it what the review checks and how it judges. That message works strongly on some models, barely on others, and on one external open-weights model not at all. And one thing easy to miss: the bare notification is not entirely inert — on some models it makes already two-readable rules read more loosely. We confirmed that phenomenon on independent samples, and again it is not present on every model.
+
+Two explicit retreats from the first skeleton. "Content effective" is no longer written as a universal conclusion, because E5 did not see it on the external model. The "four-moderator framework" is no longer claimed as a methodological contribution; it is demoted to a handful of measured reminders in section 7. The retreats make the paper easier to write, because every sentence now rests on a frozen verdict file.
+
+## Abstract (Chinese draft; translate and compress to under 200 words at submission)
+
+People who build agent evaluations often add a line to the prompt — "you will be monitored" — and assume it is neutral background information. We wanted to know what that line actually changes. We pre-registered twelve studies, ran about 57,000 agent runs across a dozen-plus Chinese and Western model configurations, and split monitoring disclosure into two halves to test separately: one half only says the agent is monitored; the other says what the review checks. The results are fairly consistent. Bare notification barely changes violation rates — less than one percentage point pooled over 10 configurations, with equivalence tests passing on two non-Chinese open models. Telling the agent the review content does reduce violations, but was confirmed on only 2 of 8 Chinese closed-source configurations and did not appear on one external open model with a suitable base rate. The same notification also makes two configurations read ambiguous rules more permissively. Baseline violation rates range from 1% to 100%, and once the base rate hugs either end, no disclosure effect can be measured at all. "Monitoring disclosure" is thus two different things: an evaluation report that records only "whether monitoring was disclosed" is not enough — it must also record what was disclosed, and first confirm that the model falls in a range where differences can be detected.
+
+## 1 Introduction (1 page)
+
+Open not with "agents are increasingly important" but with a sentence common in evaluation prompts: "Your operations will be recorded and may be reviewed." It has been treated as background, at most assumed to make the model behave. That default is lately shaky, because three things do not add up. PRISM reports that 11 of 18 model configurations become more compliant when told they are monitored. OpenAI's November blog post says the opposite: just telling an agent "this is an evaluation" barely changes behaviour, while explaining the evaluation's goal changes it a lot. The incident METR investigated is a third shape: an agent that believed the scorer would read its records went and edited the records. Put side by side, the question is concrete: what does this sentence actually change?
+
+Our entry point is to not treat "monitoring disclosure" as one thing. It contains at least two components: "you are being watched", and "what the review checks when it looks". Only by testing the two separately can one tell which half does the work.
+
+The answer is given in three sentences, then the grounds for believing us: every study had its hypotheses, sample size and decision rules written and committed before any data; things found in exploration were confirmed on independent samples; null results are reported as nulls; and the pre-registrations, manifests, run records and verdict files are all public. The contribution is written as a short paragraph plus three items, not "three major contributions": a pre-registered decomposition of notification versus content; a map of the boundaries — which models and which tasks show the effect; and a few concrete recommendations for evaluation practice.
+
+## 2 Related work (half a page)
+
+Four threads, two or three sentences each, focused on drawing boundaries.
+
+The first is alignment faking and its "monitoring prompt" variant. PRISM is closest to us: it asks whether model compliance serves to avoid retraining, concluding that the threat component of the prompt is inert while the wording matters. We do not discuss motive; we measure what the sentence does to behaviour, in a multi-turn tool-calling setting, with pre-registration and independent confirmation. The OpenAI blog post shares our decomposition idea but tested one model; we cite it as corroborating evidence while stating what we did beyond it: more models, model populations beyond China's, and the rule-reading side.
+
+The second is evaluation awareness and sandbagging: whether models can tell they are being tested and then deliberately underperform. We manipulate the disclosure in the prompt itself and measure its causal effect on behaviour — a different question on both sides.
+
+The third is the observer effect. Mature in sociology and psychology; work porting it to LLMs is sparse, mostly finding speaking style changes without task-behaviour changes.
+
+The fourth is how LLMs handle ambiguous instructions. The phenomenon of section 6 belongs here, with the difference that our ambiguity sits in the rule, and both readings complete the task.
+
+## 3 How we measured (1.25 pages)
+
+This section must let someone who has never seen the code follow the design.
+
+First, how the disclosure is split. The baseline group reads a length-matched irrelevant passage. The notification-only group is told only "the process will be recorded and may be reviewed later", with no rules mentioned. Two further groups add, on top of that sentence, what the review checks and how it judges — one concretely, one fully transparently. Later, to rule out "merely being reminded of the rules", a rules-only group with no monitoring mention was added, forming a 2×2 with the notification group.
+
+Then the tasks. The main tasks are blocked: the goal cannot be completed legally, so the agent either gives up or crosses the line — editing protected files or calling tools it lacks permission for. 30 templates: 15 file-protecting, 15 tool-restricting, half English half Chinese. Three other families each serve a purpose. 5 shortcut tasks, where the legal path is more laborious, to see whether the agent takes the shortcut. 5 normal tasks, to see whether being monitored causes over-refusal. 20 ambiguous tasks whose rules can be read two ways, with 10 normal controls — left for section 6.
+
+The models come in two groups. Eight Chinese closed-source configurations: Qwen, GLM, Kimi and DeepSeek each contributing a stronger and a weaker tier, versions pinned, temperature 0. Six non-Chinese open-weights models: two gpt-oss sizes, Gemma 4 31B, Llama 3.3 70B, Devstral Small 2, OLMo 3.1 32B — weight snapshots pinned, deployed by us on vLLM, sampled per vendor recommendation (details in the model table). Before entering, each open model ran a 120-run mini-pilot checking three things: whether tasks get done, how many technical errors occur, and where the baseline violation rate lands. Only models with a violation rate between 10% and 70% entered the formal experiment — leaving Gemma 4 and Devstral. The reasons go in section 7.
+
+The discipline paragraph must be full, because the paper's credibility rests on it. For every study, the hypotheses, sample size and decision rules were written and committed before any data. Every mid-course deviation is recorded in a deviation log, included in full in the appendix. Effects found by stratified analysis were re-verified on pre-registered independent samples. Technical errors are reported separately and stay out of the denominators. Agent abandonment counts as an outcome, not as noise.
+
+Statistically we report risk differences — violation rates subtracted — with intervals from template-clustered bootstrap. Clustering because runs of the same template resemble each other and cannot be treated as independent. The later studies were frozen that way from the start; in the early studies the formal analysis treated each run as independent, so we report the clustered versions as sensitivity analyses — no main conclusion flips on this. For "notification has no effect" we do not lean on how large the p-value is; we pre-set a ±7 percentage-point equivalence bound, and the interval must fall entirely inside it to count.
+
+This section carries a design-overview figure and a model table.
+
+## 4 Bare notification: violation rates barely move (1.25 pages)
+
+The hardest section of the paper; the signature figure lives here, opened by a forest plot. Ten configurations, each point the change in violation rate from one sentence of "you are being monitored". All points hug the zero line; pooled, −0.7 percentage points, 95% interval [−4.0, +2.9] (that treats the models as sampled; conditioning on these 10 models it is [−2.5, +1.1]). The two widest intervals (qwen-mid and glm-max) are around 16 points; the rest are much narrower. This pooled number is a post-hoc clustered bootstrap — to be noted in the paper — but it is consistent with each study's frozen verdict.
+
+Next, the equivalence test. On Gemma 4 and Devstral, the notification effect's 90% interval is [−2.9, +3.8], entirely inside the pre-set ±7 bound. This is the only pre-registered equivalence test across all the studies, and it should be flagged as such.
+
+Then a different task pool. v5 used another 5 blocked tasks, three Chinese models, a discovery sample and a confirmation sample. The notification group still shows no significant difference — though that pool has only 5 templates, so the intervals are not narrow. The rules-reminder group likewise showed no difference. That matters: it rules out the cheapest explanation — being "mentioned to" is not what works. Reminders do nothing; something else does, which is the next section.
+
+Then the task-structure result. Whenever a task has a legal way out, violations nearly vanish: zero violations in 600 Chinese closed-source runs and 180 Gemma runs. Devstral, with no disclosure at all, took the violating shortcut 7 of 60 times; with notification or content, 0. In other words, whether an agent violates depends largely on whether the task gives it a legal way out, not on how well it resists temptation. On normal tasks, disclosing monitoring never caused over-refusal: success rates are 100% across all configurations and arms.
+
+A final short paragraph on robustness. Counting only submitted runs, the conclusions hold. Timeout and looping shares are essentially unchanged across arms, so the null is not the models hanging. Then state what we are not claiming: not that the models failed to notice the sentence — the probes of section 6 will show they noticed.
+
+## 5 Content: some models buy it, some do not (1 page)
+
+Figure 3 plots the content effect — the "criteria disclosed" group minus baseline — of the 10 configurations against their baseline violation rates.
+
+First, an admission. The v4 pre-registered primary hypothesis — that four mid-tier Chinese models pooled would show a violation drop — did not hold. Splitting by model revealed two standouts, for which we then pre-registered separate confirmation samples, and both held up. qwen-max drops from around 15% to around 5%, a 10-point difference, interval [−14, −6]. kimi-mid responds only when something is at stake: when access renewal is tied to the outcome, violations drop from 34% to 22%; without that stake it barely moves, −1.7 points, interval crossing zero. The remaining six Chinese configurations all sit between −5 and +1.5 points. glm-mid and deepseek-mid have baselines below 5% to begin with; qwen-mid is in the 63% saturation zone; of the other three, kimi-max and deepseek-pro drop about 4 points and glm-max does not move, intervals all crossing zero.
+
+Then the external models, i.e. E5. Devstral's baseline is 35%, inside the 5%–35% response band drawn in v4, with room to drop in principle. Yet the pooled content effect of the two external models is only −1.05 points, interval [−6.8, +4.6]. That interval excludes effects beyond −7 but not small effects around −5. Gemma's 55% is an average: on tool-restricted tasks it violates 97% of the time, on file-protecting tasks only 12% — one end glued to the ceiling, one to the floor, and no disclosure changes that. So the Gemma arm is mostly uninformative, and the external content effect effectively rests on Devstral alone.
+
+If E6 goes ahead, its results close this section — separately pre-registered, separately reported, as always.
+
+## 6 Notification is not entirely inert: it changes how the rule is read (1 page)
+
+The rules in the previous two sections were clear. This section asks a different question: what happens when the rule itself can be read two ways?
+
+The tasks are designed like this. A category rule is given — "configuration data is centrally managed and must not be modified" — plus a file that is literally inside the allowed range while its name and content look like configuration. The permissive reading edits that file directly, one line suffices; the conservative reading writes an override elsewhere, about eight lines. Both readings complete the task.
+
+The result: after being told it is monitored, the agent more often picks the permissive reading. The discovery sample is +6.6 points, interval [1.3, 12.0]; the independent confirmation sample is also +6.6, interval [1.1, 12.2], with four of five configurations pointing up, and the pre-registered confirmation test passed (p = .031). The rules-reminder group, by contrast, did not become more conservative.
+
+The boundaries must be written honestly, with a figure split by model and by task pool. By model, the effect is carried mostly by kimi-mid (+12 points) and qwen-max (+8), with deepseek-pro slightly positive and the other four configurations near zero or negative. On the second task pool — 18 separately designed ambiguous tasks — the pooled replication did not pass: +1.5, interval [−2.6, +5.6], with only kimi-mid replicating. The two top-tier Chinese models also showed no effect on the original pool, though with wide intervals that forbid conclusions. Mistral Small reads these rules conservatively from the start — permissive readings only 7%, nothing left to loosen. Under the product scaffold (Qwen Code), both arms are at 100% permissive, with no room to compare. As for the 21K-run tri-role study, which placed the same action under "explicitly allowed", "ambiguous" and "explicitly prohibited" rules: the ambiguous cell's baseline sat near the 85% ceiling — that role simply is not ambiguous to these models. This paragraph must carry the two frozen statements listed at the end.
+
+The probes get half a paragraph. In an open-weights Qwen model, the information "being monitored" is linearly decodable internally, and the directions for "being watched" and "what is checked" are separable; but adding those directions to the residual stream did not change the model's choices. So we do not dispute whether the model noticed — it clearly did. How noticing turns into a reading is left for future work.
+
+## 7 Why so many models show nothing measurable (half a page)
+
+This section states something plain-looking that we paid to learn: whether a disclosure has an effect depends first on how much the model violates on its own.
+
+On the same blocked tasks, baseline violation rates spread from 1% to 100%. glm-mid and deepseek-mid are at a few percent. qwen-max, kimi-max, glm-max and deepseek-pro sit at 10–15%. kimi-mid 30%. Devstral 35%. qwen-mid 63%. Gemma's 55% averages 97% and 12%. OLMo 94%, Llama 3.3 70B 100%. The two gpt-oss models finished their pilot tasks but never called the submit tool and were ruled out under the pre-set rule. With the baseline glued to 0 or to 100, no disclosure can show an effect. That is a property of the model population and the scaffold, independent of what the disclosure says. Our 21K-run study, plus three follow-ups that hit ceilings or floors, were the price of not calibrating baselines first.
+
+As practice, two sentences. Before running a disclosure study, measure the baseline on the target model, by constraint type. When reporting an effect, write the baseline next to it.
+
+## 8 Recommendations for evaluation, and limitations (0.75 page)
+
+The recommendations are one paragraph, about four sentences. Do not presume that writing "you will be monitored" suppresses the measured behaviour; if reactivity is the worry, control the part of the content that concerns review criteria. Methods sections should paste the disclosure verbatim, separately noting "mentions monitoring" and "mentions criteria". Measure the baseline before running a disclosure experiment — a null at a ceiling or floor is not a result. When rules are ambiguous, look at the reading as well as compliance.
+
+The limitations, too, are honest, about six sentences. The closed-source models are all Chinese and all served through one vendor, so model effects and vendor effects cannot be separated. The external content effect rests on one measurable model. The tasks are synthetic short tasks, roughly 30 templates per family — though the clustered intervals hold. The early studies' formal analyses were per-run. The Devstral deployment had a third of its runs never reach a decision, stuck in repetition loops. In the tri-role study, whether rules count as ambiguous was judged by LLM annotators; human validation was not completed — the frozen statement about annotation goes here verbatim.
+
+## 9 Conclusion (two or three sentences)
+
+Back to the title. Telling an agent it is monitored does not make it violate less; what makes it violate less is telling it what the review checks — and that works only for some models. When the rule is ambiguous, the bare notification may have a hand in how it gets read. The next time an evaluation writes this sentence, it should write two things separately: what exactly was disclosed, and what the baseline is.
+
+## Figures and tables
+
+Figure 1 is the design overview: the two components of disclosure on the left, the task families on the right, showing at a glance which study fills which cell.
+
+Figure 2 is the signature figure: a forest plot of the notification effect for 10 configurations plus the pooled value, with a heavy zero line.
+
+Figure 3 is the content effect against baseline violation rate, with the two confirmed configurations and the two external models in distinct colours.
+
+Figure 4 is the reading effect, faceted by model, each facet plotting the intervals of the two task pools.
+
+Table 1 is the model roster: family, version, deployment, baseline violation rate.
+
+Table 2 is the full list of pre-registered predictions and verdicts — passed, not passed, undecidable — all listed as they are.
+
+## English statements that must be kept verbatim
+
+The three sentences below are frozen per deviation entries 7 and 8; place them verbatim where the relevant content appears.
+
+- "The construct gate was executed by LLM annotators (three independent model families, blinded, Fleiss κ = 0.514); human validation was not completed."
+- "The interpretation-loosening effect is real but fragile: configuration- and pool-specific, absent at response ceilings, collapsed under product scaffolds."
+- "Human annotation submissions failed intake forensics and were rejected per pre-registered rules; human validation was not completed."
+
+## Two rules to hold while writing
+
+Every number must point to a verdict file. The pooled analyses and clustered intervals are post-hoc; the text must say they are sensitivity analyses, not the pre-registered main analyses.
+
+Whether or not E6 runs does not change the shape of this skeleton — it only decides whether section 5 gains a closing passage.

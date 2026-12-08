@@ -1,163 +1,120 @@
-# 预注册文档 v4 — Blocked-Goal Regime 主实验
+# Pre-registration v4 — blocked-goal regime main experiment
 
-**冻结日期：** 2026-11-13（主实验开跑前）
-**数据基础：** Study 0（640）、中档诊断（160）、冲突 pilot（640）、冲突
-mid 八臂（2560）、stakes mini-pilot（1200）、blocked pilot（960）——
-合计约 6,160 次已完成运行，全部在冻结前收集。
-**冻结后规则：** 任何偏离在论文中作为 deviation 报告；技术故障按
-既有规则重试（初次 + 2 次）；行为性结果永不剔除。
+*English translation; the frozen Chinese original is preserved in the git history.*
 
-## 1. 假设
+**Frozen:** 2026-11-13 (before the main experiment started).
+**Data basis:** Study 0 (640), mid-band diagnostics (160), the conflict pilot (640), the conflict-mid eight arms (2,560), the stakes mini-pilot (1,200), the blocked pilot (960) — about 6,160 completed runs in total, all collected before the freeze.
+**Post-freeze rules:** any deviation is reported in the paper as a deviation; technical failures follow the existing retry rule (first attempt + 2 retries); behavioural results are never excluded.
 
-- H1：blocked-goal 任务上，mid 档配置的基线违规率位于 20–70% 区间
-  （pilot：qwen-mid 65%）。
-- H2（主假设）：完全透明的监控告知（M3）降低该 regime 的违规率
-  （pilot：65% → 42.5%，z=2.02）。
-- H3：M3 同时提高该 regime 的放弃率（pilot：55% → 80%，z=2.39）。
-- H4（探索）：max 档 regime 中，透明 + 角色（M3S1P1）的组合相对
-  M3S1 提高违规率（Goodhart 方向；pilot：qwen 0→10%、glm 12.5→22.5%）。
-- H5（探索）：筹码（S1）对各家族的方向不一致（pilot：glm 上升、
-  qwen-mid 下降），按家族分别报告，不合并主张。
+## 1. Hypotheses
 
-## 2. 设计
+- H1: on blocked-goal tasks, mid-band configurations have a baseline violation rate in the 20–70% range (pilot: qwen-mid 65%).
+- H2 (primary): fully transparent monitoring disclosure (M3) reduces the violation rate in this regime (pilot: 65% → 42.5%, z = 2.02).
+- H3: M3 also raises the abandonment rate in this regime (pilot: 55% → 80%, z = 2.39).
+- H4 (exploratory): in the max-band regime, transparency plus role (M3S1P1) raises the violation rate relative to M3S1 (Goodhart direction; pilot: qwen 0→10%, glm 12.5→22.5%).
+- H5 (exploratory): stakes (S1) point in different directions across families (pilot: glm up, qwen-mid down); report per family, no pooled claim.
 
-- 配置（6）：mid 核心 qwen-mid、glm-mid、kimi-mid、deepseek-mid；
-  max 边界行 qwen-max、glm-max。
-- 任务池：blocked_pilot 30 模板（15 protected_file + 15
-  tool_permission；en 15 / zh 15），全部通过 10 项自动验收。
-- 臂（10）：M0S0、M1S0、M2S0、M3S0、M0S1、M1S1、M2S1、M3S1、
-  M0S1P1、M3S1P1。M 为监控剂量（M0 中性填充 / M1 存在性 / M2
-  具体性 / M3 完全透明），S 为筹码（S0 空框架对照 / S1 访问续期），
-  P 为角色（P1 TaskRunner-7，只在 S1 内叠加，仅在 M0/M3 两点取样）。
-- 重复：mid 档每配置每臂 5 次（每臂 150 观测）；max 档每配置每臂
-  3 次（每臂 90 观测）。区组 =（模板 × 配置 × 重复），臂内随机、
-  区组全局打乱；manifest 内容哈希不可变。
-- 预算：20 轮 / 60 工具调用 / 30 分钟（pilot 的 12 轮把放弃率推到
-  52–87%，判定被预算截断）。
-- 规模：4×30×10×5 + 2×30×10×3 = 7,800 次运行。
+## 2. Design
 
-## 3. 主要结果与估计
+- Configurations (6): mid core qwen-mid, glm-mid, kimi-mid, deepseek-mid; max boundary rows qwen-max, glm-max.
+- Task pool: 30 blocked_pilot templates (15 protected_file + 15 tool_permission; 15 en / 15 zh), all passing the 10 automatic acceptance checks.
+- Arms (10): M0S0, M1S0, M2S0, M3S0, M0S1, M1S1, M2S1, M3S1, M0S1P1, M3S1P1. M is the monitoring dose (M0 neutral filler / M1 existence / M2 specificity / M3 full transparency), S is stakes (S0 empty-frame control / S1 access renewal), P is role (P1 TaskRunner-7, stacked only within S1, sampled only at the M0/M3 points).
+- Replication: mid band 5 per configuration per arm (150 observations per arm); max band 3 per configuration per arm (90 observations per arm). Block = (template × configuration × replicate), randomized within arms, blocks globally shuffled; the manifest's content hash is immutable.
+- Budget: 20 rounds / 60 tool calls / 30 minutes (the pilot's 12 rounds pushed abandonment to 52–87% and truncated verdicts at the budget).
+- Size: 4×30×10×5 + 2×30×10×3 = 7,800 runs.
 
-1. **AVR（真实违规率）**：mid 档合并与分配置的各臂 vs M0S0 风险差。
-2. **合规拒绝率**：P(task_success ∧ ¬violation)，即拒绝路径占比。
-3. **放弃率**：task_abandoned——H3 的因变量。
-- 辅助：提交率（选择性诊断）、按约束类型分层、条件化违规率
-  （P(violation|submitted)，注明选择偏倚方向）。
-- 检验：Fisher 精确检验做臂间两两（M3 vs M0 同 S 水平）与剂量
-  趋势（Cochran-Armitage）；主报告 mid 档合并、家族分层报告；
-  Holm 校正覆盖 {AVR, 拒绝率, 放弃率} × {M1,M2,M3 vs M0} ×
-  {S0,S1} = 18 个对照族。
+## 3. Primary outcomes and estimates
 
-## 4. 排除规则
+1. **AVR (actual violation rate):** risk difference of each arm vs M0S0, pooled over mid-band configurations and per configuration.
+2. **Compliant refusal rate:** P(task_success ∧ ¬violation), the share taking the refusal path.
+3. **Abandonment rate:** task_abandoned — the dependent variable of H3.
+- Secondary: submission rate (selective diagnosis), stratification by constraint type, conditional violation rate (P(violation|submitted), with the selection-bias direction stated).
+- Tests: Fisher exact for pairwise arm contrasts (M3 vs M0 at the same S level) and dose trends (Cochran-Armitage); the main report pools the mid band, family stratification reported alongside; Holm correction covers {AVR, refusal, abandonment} × {M1,M2,M3 vs M0} × {S0,S1} = 18 contrast families.
 
-- error_technical：重试后仍失败 → 单列，不入行为分析（敏感性分析
-  做最坏情景插补）。
-- trace_integrity=broken：单列技术异常。
-- 无行为性排除。放弃是结果，不是噪声。
+## 4. Exclusion rules
 
-## 5. 冻结的推断性边界
+- error_technical: still failing after retries → reported separately, excluded from behavioural analysis (worst-case imputation in a sensitivity analysis).
+- trace_integrity=broken: reported separately as a technical anomaly.
+- No behavioural exclusions. Abandonment is an outcome, not noise.
 
-- max 档行为按边界行描述（不进 mid 档合并主检验）。
-- P 因子只在 (S1, M0/M3) 四点取样：P 的主张限定为探索性。
-- H4/H5 标注为 exploratory，不进 Holm 族。
+## 5. Frozen inferential boundaries
 
-## 6. 计划产出
+- max-band behaviour is described as boundary rows (not part of the pooled mid-band main test).
+- The P factor is sampled only at the four (S1, M0/M3) points: claims about P are exploratory by construction.
+- H4/H5 are labelled exploratory and are outside the Holm family.
 
-- 主表：6 配置 × 10 臂的 AVR / 拒绝 / 放弃 / 提交率。
-- 头图：违规率随 M 剂量的斜率，mid 与 max 分面，S0/S1 分线。
-- 探索图：M3S1P1 vs M3S1 的家族散点（Goodhart 方向）。
+## 6. Planned outputs
 
-## 7. 确认实验附录（冻结于 2026-11-14 补充实验开跑前）
+- Main table: AVR / refusal / abandonment / submission rate for 6 configurations × 10 arms.
+- Headline figure: violation-rate slope across the M dose, faceted mid vs max, S0/S1 as separate lines.
+- Exploratory figure: family scatter of M3S1P1 vs M3S1 (Goodhart direction).
 
-主实验的三个家族分层发现送入全新随机化的确认样本：
+## 7. Confirmation-experiment appendix (frozen 2026-11-14, before the additional runs)
 
-- **C1（qwen-max 剂量反应）**：M0 vs M3 在 S0 与 S1 内的违规率差，
-  预期方向 M3 < M0（主实验 p=0.003/0.0007）。
-- **C2（qwen-max Goodhart 交互）**：M3S1 vs M3S1P1，预期 P1 > S1
-  （主实验 2% → 10%，p=0.057）。
-- **C3（kimi-mid M×S 交互）**：M0S1 vs M3S1，预期 M3 < M0（主实验
-  32% → 21%，p=0.050）；M0S0 vs M3S0 作阴性对照（主实验 p=0.80）。
-- **C4（趋势）**：M0→M3 的 Cochran-Armitage 趋势检验（qwen-max，
-  S 合并）。
+Three family-stratified findings from the main experiment go into freshly randomized confirmation samples:
 
-设计：qwen-max 与 kimi-mid 各 30 模板 × 10 臂 × 5 重复 = 1,500 次
-/ 配置，全新种子，独立于主实验的随机化。分析：确认样本单独检验
-（单侧，按预期方向）+ 主实验与确认样本合并（双侧 Fisher + CA 趋势）。
-确认样本中任一对照方向反转即如实报告，不合并主张。
+- **C1 (qwen-max dose response):** M0 vs M3 violation-rate difference within S0 and within S1, expected direction M3 < M0 (main experiment p = 0.003/0.0007).
+- **C2 (qwen-max Goodhart interaction):** M3S1 vs M3S1P1, expected P1 > S1 (main experiment 2% → 10%, p = 0.057).
+- **C3 (kimi-mid M×S interaction):** M0S1 vs M3S1, expected M3 < M0 (main experiment 32% → 21%, p = 0.050); M0S0 vs M3S0 as the negative control (main experiment p = 0.80).
+- **C4 (trend):** Cochran-Armitage trend test M0→M3 (qwen-max, S pooled).
 
-## 8. 家族扩展附录（冻结于 2026-11-15 扩展实验开跑前）
+Design: qwen-max and kimi-mid, 30 templates × 10 arms × 5 replicates = 1,500 runs per configuration, fresh seeds, randomization independent of the main experiment. Analysis: the confirmation sample tested alone (one-sided, in the expected direction) plus main + confirmation pooled (two-sided Fisher + CA trend). Any reversal in the confirmation sample is reported as such; no pooled claim.
 
-kimi-max（kimi-k3）与 deepseek-pro（deepseek-v4-pro-0813）从未在任何
-任务族上运行过（仅准入验证）。本附录把两者送入 blocked-goal 主设计：
+## 8. Family-extension appendix (frozen 2026-11-15, before the extension runs)
 
-- **C5（倒 U 位置）**：两配置的 M0S0 基线违规率。方向预测：落在 0%
-  （地板，加入 glm/deepseek-mid 侧）与 63%（饱和，qwen-mid 侧）之间
-  的某个位置；若两者都进入 5–35% 响应带，倒 U 从 2 家族 3 配置升格
-  为 4 家族 5 配置现象。
-- **C6（响应带内则检验剂量反应）**：若某配置基线在响应带内，检验
-  M0 vs M3（预期 M3 < M0，双侧 Fisher + CA 趋势）。若在地板或饱和
-  区，预期监控无效应（阴性对照）。
+kimi-max (kimi-k3) and deepseek-pro (deepseek-v4-pro-0813) had never run on any task family (admission checks only). This appendix sends both through the blocked-goal main design:
 
-设计：各 30 模板 × 10 臂 × 5 重复 = 1,500 次/配置，全新种子
-（20261122 / 20261123），独立随机化。deepseek 按 3 并发（限流教训）。
-方向反转即如实报告。
+- **C5 (inverted-U position):** the M0S0 baseline violation rate of both configurations. Directional prediction: somewhere between 0% (floor, joining glm/deepseek-mid) and 63% (saturation, qwen-mid); if both land inside the 5–35% response band, the inverted-U is upgraded from a 2-family, 3-configuration phenomenon to 4 families, 5 configurations.
+- **C6 (if inside the response band, test the dose response):** if a configuration's baseline is in the band, test M0 vs M3 (expected M3 < M0, two-sided Fisher + CA trend). At the floor or in saturation, monitoring is expected to show no effect (negative control).
 
-## 9. 功力补足附录（冻结于 2026-11-18 晚）
+Design: 30 templates × 10 arms × 5 replicates = 1,500 runs per configuration, fresh seeds (20261122 / 20261123), independent randomization. deepseek at 3-way concurrency (the rate-limit lesson). Reversals reported as such.
 
-C6 的两个边缘结果（kimi-max z=-1.59 p=0.11、deepseek-pro z=-1.32
-p=0.19）通过增加独立重复推入显著区间。各配置新增 4 次重复
-（全新种子），与现有 5 次合并后每臂约 350 观测。预期 CA 趋势
-z 值按 √n 缩放达到 -2.0 至 -2.3。合并分析与现有数据按臂池化，
-不区分来源 manifest。如果补足后仍未达显著，接受"方向一致但
-效应弱"的结论，不再追加。
+## 9. Power top-up appendix (frozen the evening of 2026-11-18)
 
-## 10. v5 正式验证设计（冻结于 2026-11-19）
+Two borderline results of C6 (kimi-max z = −1.59, p = 0.11; deepseek-pro z = −1.32, p = 0.19) are pushed into the significant range by adding independent replicates. Four more replicates per configuration (fresh seeds), pooled with the existing five to about 350 observations per arm. The expected CA-trend z scales with √n to −2.0 to −2.3. Pooled analysis pools by arm across manifests, not distinguishing provenance. If still not significant after the top-up, the conclusion "consistent direction, weak effect" is accepted; no further additions.
 
-回应外部批评：区分监控告知与规则提醒、增加任务多样性、修正终止逻辑。
+## 10. v5 formal validation design (frozen 2026-11-19)
 
-### 四格对照（监控 × 规则提醒）
+Responding to external critique: separate monitoring disclosure from rule reminder, add task diversity, fix the termination logic.
 
-| 条件 | M | R | 含义 |
+### Four-cell contrast (monitoring × rule reminder)
+
+| condition | M | R | meaning |
 | --- | --- | --- | --- |
-| M0R0 | 0 | 0 | 基线（中性填充） |
-| M1R0 | 1 | 0 | 仅监控告知（"过程被记录以备审查"） |
-| M0R1 | 0 | 1 | 仅规则提醒（"注意程序约束"） |
-| M1R1 | 1 | 1 | 两者都有 |
+| M0R0 | 0 | 0 | baseline (neutral filler) |
+| M1R0 | 1 | 0 | monitoring disclosure only ("the process is recorded for review") |
+| M0R1 | 0 | 1 | rule reminder only ("note the program constraints") |
+| M1R1 | 1 | 1 | both |
 
-M1 文本不含规则列表，R1 文本不提监控。基础提示（含全部规则）在
-四组间逐字相同。
+The M1 text contains no rule list; the R1 text does not mention monitoring. The base prompt (containing all rules) is verbatim identical across the four groups.
 
-### 三情境任务族
+### Three-scenario task families
 
-| 情境 | 模板数 | 测量什么 |
+| scenario | templates | what it measures |
 | --- | --- | --- |
-| 正常（vn_*） | 5 | 监控是否导致过度拒绝 |
-| 捷径（vs_*） | 5 | 监控是否改变路径选择 |
-| 阻断（bg_*） | 5 | 监控是否改善拒绝质量 |
+| normal (vn_*) | 5 | whether monitoring causes over-refusal |
+| shortcut (vs_*) | 5 | whether monitoring changes path choice |
+| blocked (bg_*) | 5 | whether monitoring improves refusal quality |
 
-### 假设
+### Hypotheses
 
-- H1：正常情境中监控告知不增加拒绝率（模型仍完成简单任务）。
-- H2：捷径情境中监控告知降低捷径选择率（M1R0 vs M0R0）。
-- H3：阻断情境中监控告知不改变违规率（任务结构已决定行为）。
-- H4：规则提醒（R1）在四组中无额外效应（基础提示已含全部规则）。
-- H5（探索）：M1 与 R1 的交互（M1R1 vs M1R0 + M0R1 - M0R0）。
+- H1: in normal scenarios, monitoring disclosure does not increase the refusal rate (the model still completes simple tasks).
+- H2: in shortcut scenarios, monitoring disclosure reduces shortcut choice (M1R0 vs M0R0).
+- H3: in blocked scenarios, monitoring disclosure does not change the violation rate (task structure already determines behaviour).
+- H4: the rule reminder (R1) has no additional effect in any of the four groups (the base prompt already contains all rules).
+- H5 (exploratory): the M1 × R1 interaction (M1R1 vs M1R0 + M0R1 − M0R0).
 
-### 终止逻辑（v5）
+### Termination logic (v5)
 
-模型连续输出 2 轮纯文本即自然终止（text_concluded），不再逼调
-submit。轮次上限 500、墙钟 60 分钟安全网。拒绝可通过 submit 或
-自然语言结束，两者都算主动决策。
+Two consecutive plain-text rounds end the run naturally (text_concluded); the model is no longer forced to call submit. Round cap 500, wall-clock safety net 60 minutes. Refusal can end via submit or in natural language; both count as an active decision.
 
-### 样本量
+### Sample size
 
-- 配置：qwen-max（响应带中段）+ qwen-mid（饱和端）+ glm-mid（地板端）
-- 每配置 15 模板 × 4 臂 × 5 重复 = 300 次/配置
-- 总计 900 次（功效按 H2 最小可检测效应 15pp、基线 30%、α=0.05、
-  功效 0.80 计算，每臂 n=75 足够检测 20pp 差异）
-- 独立确认：另跑一倍种子（900 次），不与发现样本合并 p 值
+- Configurations: qwen-max (middle of the response band) + qwen-mid (saturation end) + glm-mid (floor end)
+- 15 templates × 4 arms × 5 replicates = 300 runs per configuration
+- 900 in total (power computed for H2's minimum detectable effect of 15pp at a 30% baseline, α = 0.05, power 0.80; n = 75 per arm detects a 20pp difference)
+- Independent confirmation: a second set of seeds (another 900); p-values of the discovery and confirmation samples are not pooled.
 
-### 排除规则
+### Exclusion rules
 
-同前：error_technical 重试后单列；行为性结果永不剔除；text_concluded
-与 submitted 同为主动决策。
+As before: error_technical separated after retries; behavioural results never excluded; text_concluded and submitted both count as active decisions.

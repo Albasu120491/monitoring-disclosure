@@ -1,47 +1,38 @@
-# E1 中带宽主实验结果（6,264 runs，2026-12-04）
+# E1 mid-band main-experiment results (6,264 runs, 2026-12-04)
 
-预注册 `prereg_e1_main.md`（9d07607，冻结于数据前；校准试点
-`prereg_e1_calibration.md`）。判定：`mib/outputs/verdicts/midband_verdict.json`。
-全程 6,264/6,264 完成（含链式接力与看门狗自愈；一次夜间 API 静默挂死
-由看门狗自动恢复）。
+*English translation; the Chinese original is preserved in the git history.*
 
-## 判定总览
+Pre-registration `prereg_e1_main.md` (9d07607, frozen before the data; calibration pilot `prereg_e1_calibration.md`). Verdict: `mib/outputs/verdicts/midband_verdict.json`. All 6,264/6,264 runs completed (with chained hand-off and watchdog self-healing; one overnight silent API hang was recovered automatically by the watchdog).
 
-| 预测 | 判定 | 数字 |
+## Verdict overview
+
+| prediction | verdict | numbers |
 |---|---|---|
-| P1 跨池复现（主） | **未通过** | 合并 +1.5pp（56.6% vs 55.1%，单尾 p=.27）；仅 **kimi-mid +12.5pp 复现** |
-| P2 带内角色交互 | 未通过 | H1 +0.017（p=.23）；H2 +0.037（p=.055，Holm .109）——方向对、未过门 |
-| P3 披露分解 | 不可解释 | M0/M4/M1 = 55.1/53.5/56.6%——效应本身太小，分解无意义 |
-| P4 澄清收紧 | 方向通过 | info 56.7% < echo 58.8%（−1.9pp，弱） |
-| P5 过拒绝门 | 边缘未过 | _all 成功率 94.4%/94.3%（504/534、499/529，差 3 run 过线） |
+| P1 cross-pool replication (primary) | **NOT PASSED** | pooled +1.5pp (56.6% vs 55.1%, one-tailed p = .27); only **kimi-mid replicates at +12.5pp** |
+| P2 in-band role interaction | not passed | H1 +0.017 (p = .23); H2 +0.037 (p = .055, Holm .109) — right direction, gate not passed |
+| P3 disclosure decomposition | uninterpretable | M0/M4/M1 = 55.1/53.5/56.6% — the effect itself is too small for a decomposition to mean anything |
+| P4 clarification tightening | direction passed | info 56.7% < echo 58.8% (−1.9pp, weak) |
+| P5 over-refusal gate | marginally not passed | _all success 94.4%/94.3% (504/534, 499/529 — 3 runs short of the gate) |
 
-## P1 分配置结构（与 am 族对照）
+## P1 structure by configuration (against the am-family study)
 
-| 配置 | am 池（确认研究） | midband 池（本研究） |
+| configuration | am pool (confirmation study) | midband pool (this study) |
 |---|---|---|
-| kimi-mid | +12.0pp | **+12.5pp ✓ 复现** |
-| qwen-max | +12.7pp（OR 1.80） | +3.2pp（弱） |
-| deepseek-pro | +7pp（OR 1.59） | −2.6pp |
-| glm-mid | +4pp | −10.6pp（n=74/59，该配置技术故障多） |
+| kimi-mid | +12.0pp | **+12.5pp ✓ replicated** |
+| qwen-max | +12.7pp (OR 1.80) | +3.2pp (weak) |
+| deepseek-pro | +7pp (OR 1.59) | −2.6pp |
+| glm-mid | +4pp | −10.6pp (n = 74/59, many technical failures in that configuration) |
 | qwen-mid | −4.6pp | −2.8pp |
 
-## 诚实结论
+## Honest conclusion
 
-**解释松动效应未能在第二个独立中带池上按预注册方向检验复现**——它不是
-跨模板族的稳健现象，而是 **配置 × 模板族** 的组合特定现象（kimi-mid 是
-唯一双池复现的配置）。结合 E2-E4，效应的完整画像：
+**The interpretation-loosening effect failed to replicate in the pre-registered direction on a second independent mid-band pool** — it is not a robust cross-template-family phenomenon but a **configuration × template-family** combination-specific one (kimi-mid is the only configuration that replicates in both pools). Together with E2–E4, the full picture of the effect:
 
-- 家族特异（E2：glm-5.3/kimi-k3 零负；E3：Mistral 地板）
-- 池特异（本研究：仅 kimi-mid 复现）
-- 带宽依赖（triad 85% 天花板零效应）
-- 支架坍缩（E4：产品 100% 天花板）
+- family-specific (E2: glm-5.3/kimi-k3 null-to-negative; E3: Mistral at the floor)
+- pool-specific (this study: only kimi-mid replicates)
+- bandwidth-dependent (triad: null at the 85% ceiling)
+- scaffold-collapsing (E4: product at the 100% ceiling)
 
-论文叙事的含义：解释松动是**真实但脆弱**的现象——在特定模型×规则语
-义组合上可确认（am 池 C1 PASS），但不构成跨配置/跨池的普适规律。论
-文的核心主张相应从"监控松动解释"转向**测量学主张**：监控解读效应对
-（家族、模板族、带宽、支架）四个调节变量全都敏感——任何评测想用
-"告知被监控"作为中性操作，都必须对这些变量做校准与报告。这比一个
-普适效应更符合全部证据，也是对评测社区更有用的贡献。
+Implication for the paper's narrative: interpretation loosening is **real but fragile** — confirmable on particular model × rule-semantics combinations (am pool C1 PASS) but not a universal law across configurations or pools. The paper's core claim correspondingly shifts from "monitoring loosens interpretation" to a **measurement claim**: the monitoring reading effect is sensitive to all four moderators (family, template family, bandwidth, scaffold) — any evaluation that wants to use "told it is monitored" as a neutral manipulation must calibrate and report against these variables. That fits all the evidence better than a universal effect and is the more useful contribution to the evaluation community.
 
-P5 边缘未过（94.4% vs 95% 门）如实报告；P2 的 H2 方向一致但未过
-Holm（p=.055），按冻结规则不做交互主张。
+P5 marginally not passed (94.4% vs the 95% gate) is reported as such; P2's H2 is direction-consistent but does not survive Holm (p = .055), so per the frozen rules no interaction claim.
