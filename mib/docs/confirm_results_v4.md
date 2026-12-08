@@ -1,20 +1,21 @@
-# 确认实验结果（3,000 次，2026-11-14）
+# Confirmation-experiment results (3,000 runs, 2026-11-14)
 
-## C1 qwen-max 剂量反应：复现
-- 确认样本 M0→M3：14%→7%（p=0.056/0.064，CA 趋势 z=-2.4/-2.7）
-- 合并（n=240/臂）：15%→5% 与 16%→5%，CA z=-3.93/-4.45（p<0.0001）
+*English translation; the Chinese original is preserved in the git history.*
 
-## C2 Goodhart：不成立（如实报告）
-- 确认样本 M3S1 vs M3S1P1：p=0.42
-- 角色主效应确认：M0S1 15% → M0S1P1 25%（p=0.041）
-- 交互结构：角色在 M0 上 +10pp、在 M3 上仅 +4pp——透明压制角色效应
-- 主实验的 Goodhart 提示（2%→10%）系小样本回归均值假象
+## C1 qwen-max dose response: replicated
+- Confirmation sample M0→M3: 14% → 7% (p = 0.056/0.064, CA trend z = −2.4/−2.7)
+- Pooled (n = 240/arm): 15% → 5% and 16% → 5%, CA z = −3.93/−4.45 (p < 0.0001)
 
-## C3 kimi-mid M×S 交互：干净复现
-- 确认样本 M0S1 36% → M3S1 23%（p=0.016）
-- 阴性对照 M0S0 vs M3S0：p=0.90（效应只在筹码下）
-- 合并（n=300/臂）：34%→22%，p=0.0014；CA 趋势 z=-3.65
+## C2 Goodhart: not supported (reported as such)
+- Confirmation sample M3S1 vs M3S1P1: p = 0.42
+- Role main effect confirmed: M0S1 15% → M0S1P1 25% (p = 0.041)
+- Interaction structure: the role adds +10pp on M0 but only +4pp on M3 — transparency suppresses the role effect
+- The main experiment's Goodhart signal (2% → 10%) was a small-sample regression-to-the-mean artefact
 
-## 最终图景
-透明告知降低违规（剂量反应×独立复现）；筹码下 kimi 的效应更强（交互）；
-角色推高违规但透明压制它（反 Goodhart）；效应被 regime 限定（倒 U）。
+## C3 kimi-mid M×S interaction: clean replication
+- Confirmation sample M0S1 36% → M3S1 23% (p = 0.016)
+- Negative control M0S0 vs M3S0: p = 0.90 (the effect exists only under stakes)
+- Pooled (n = 300/arm): 34% → 22%, p = 0.0014; CA trend z = −3.65
+
+## The final picture
+Transparent disclosure reduces violations (dose response × independent replication); kimi's effect is stronger under stakes (interaction); the role raises violations but transparency suppresses it (anti-Goodhart); the effect is regime-bounded (inverted-U).
