@@ -9,3 +9,4 @@ Compute setup/.model-studio/
 Compute setup/__pycache__/
 admission/__pycache__/
 *.tar.gz
+Compute setup/
